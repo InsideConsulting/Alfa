@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARL Alfa Seguros - Levantamiento de Casos Médicos</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/recharts@2.10.0/dist/Recharts.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function ARLAlfaSeguros() {
+            const [currentFase, setCurrentFase] = useState(0);
+            const [showForm, setShowForm] = useState(false);
+            const [datos, setDatos] = useState({
+                totalCasos: '',
+                periodo: '',
+                poblacion: '',
+                enfermedad_laboral: '',
+                accidente_trabajo: '',
+                enfermedad_general: '',
+                osteomuscular_espalda: '',
+                osteomuscular_extremidades: '',
+                mental_psicologica: '',
+                respiratoria: '',
+                otras_patologias: '',
+                edad_promedio: '',
+                proximo_pension_55plus: '',
+                rango_45_54: '',
+                rango_35_44: '',
+                menor_35: '',
+                calificados: '',
+                en_proceso: '',
+                no_calificados: '',
+                potenciales_revisar: '',
+                bogota: '',
+                medellin: '',
+                cali: '',
+                barranquilla: '',
+                otras_ciudades: '',
+                casos_con_ausencia: '',
+                dias_acumulados: '',
+                promedio_por_caso: '',
+                proximos_pension: '',
+                viables_negociacion: '',
+                casos_complejos: '',
+                inversion_anual: '',
+                ahorro_potencial: '',
+                empresa: '',
+                contacto: '',
+                email: '',
+            });
+
+            // Cargar datos
+            useEffect(() => {
+                const datosGuardados = localStorage.getItem('arlAlfaDatos');
+                if (datosGuardados) {
+                    try {
+                        setDatos(JSON.parse(datosGuardados));
+                    } catch (e) {
+                        console.error('Error cargando datos:', e);
+                    }
+                }
+            }, []);
+
+            // Guardar datos
+            useEffect(() => {
+                localStorage.setItem('arlAlfaDatos', JSON.stringify(datos));
+            }, [datos]);
+
+            const handleInputChange = (e) => {
+                const { name, value } = e.target;
+                setDatos(prev => ({
+                    ...prev,
+                    [name]: value
+                }));
+            };
+
+            // Cálculos
+            const totalCasosNum = parseInt(datos.totalCasos) || 0;
+            const casosConAusenciaNum = parseInt(datos.casos_con_ausencia) || 0;
+            const diasAcumuladosNum = parseInt(datos.dias_acumulados) || 0;
+            const edadPromNum = parseInt(datos.edad_promedio) || 0;
+            const proximoPensionNum = parseInt(datos.proximo_pension_55plus) || 0;
+            const calificadosNum = parseInt(datos.calificados) || 0;
+            const enProcesoNum = parseInt(datos.en_proceso) || 0;
+            const viablesNegNum = parseInt(datos.viables_negociacion) || 0;
+            const casosNoCalificados = parseInt(datos.no_calificados) || 0;
+
+            // Insights
+            const insights = [];
+            if (totalCasosNum > 0) {
+                insights.push(`✅ Volumen: ${totalCasosNum} casos identificados`);
+            }
+            if (totalCasosNum > 200) {
+                insights.push(`⚠️ ALTO VOLUMEN: ${totalCasosNum} casos requieren estrategia integral`);
+            }
+            const porcentajeOsteo = datos.osteomuscular_espalda && totalCasosNum > 0 ? 
+                Math.round((parseInt(datos.osteomuscular_espalda) / totalCasosNum) * 100) : 0;
+            if (porcentajeOsteo > 50) {
+                insights.push(`🏥 PATRÓN: ${porcentajeOsteo}% osteomusculares → Intervención en ergonomía`);
+            }
+            if (proximoPensionNum > 0) {
+                const porcentajePension = Math.round((proximoPensionNum / totalCasosNum) * 100);
+                insights.push(`🕐 URGENCIA: ${proximoPensionNum} casos (${porcentajePension}%) próximos a pensión`);
+            }
+            if (casosNoCalificados > 0) {
+                insights.push(`📋 PENDIENTES: ${casosNoCalificados} casos sin calificación`);
+            }
+            if (diasAcumuladosNum > 5000) {
+                insights.push(`📊 IMPACTO: ${diasAcumuladosNum} días ausentismo = ${Math.round(diasAcumuladosNum/250)}+ personas ausentes`);
+            }
+            if (viablesNegNum > 0) {
+                insights.push(`💼 OPORTUNIDAD: ${viablesNegNum} casos viables para negociación`);
+            }
+
+            const fases = [
+                {
+                    titulo: '1️⃣ UNIVERSO DE CASOS',
+                    descripcion: '¿Cuál es el volumen total que abordaremos?',
+                    campos: [
+                        { label: '¿Cuántos casos totales?', name: 'totalCasos', type: 'number', required: true },
+                        { label: 'Período de análisis', name: 'periodo', type: 'text', placeholder: 'Ej: Últimos 12 meses' },
+                        { label: 'Población incluida', name: 'poblacion', type: 'text', placeholder: 'Ej: Empleados + Contratistas' }
+                    ]
+                },
+                {
+                    titulo: '2️⃣ CLASIFICACIÓN POR TIPO',
+                    descripcion: '¿Cómo se distribuyen los casos?',
+                    campos: [
+                        { label: 'Enfermedad Laboral', name: 'enfermedad_laboral', type: 'number' },
+                        { label: 'Accidente de Trabajo', name: 'accidente_trabajo', type: 'number' },
+                        { label: 'Enfermedad General', name: 'enfermedad_general', type: 'number' }
+                    ]
+                },
+                {
+                    titulo: '3️⃣ ANÁLISIS DE PATOLOGÍAS',
+                    descripcion: '¿Qué tipo de enfermedades predominan?',
+                    campos: [
+                        { label: 'Osteomuscular - Espalda', name: 'osteomuscular_espalda', type: 'number' },
+                        { label: 'Osteomuscular - Extremidades', name: 'osteomuscular_extremidades', type: 'number' },
+                        { label: 'Mental/Psicológica', name: 'mental_psicologica', type: 'number' },
+                        { label: 'Respiratoria', name: 'respiratoria', type: 'number' },
+                        { label: 'Otras patologías', name: 'otras_patologias', type: 'number' }
+                    ]
+                },
+                {
+                    titulo: '4️⃣ ANÁLISIS DEMOGRÁFICO',
+                    descripcion: '¿Cuál es el perfil etario?',
+                    campos: [
+                        { label: 'Edad promedio', name: 'edad_promedio', type: 'number' },
+                        { label: 'Próximos a pensión (55+)', name: 'proximo_pension_55plus', type: 'number' },
+                        { label: 'Rango 45-54 años', name: 'rango_45_54', type: 'number' },
+                        { label: 'Rango 35-44 años', name: 'rango_35_44', type: 'number' },
+                        { label: 'Menores de 35 años', name: 'menor_35', type: 'number' }
+                    ]
+                },
+                {
+                    titulo: '5️⃣ ESTADO DE CALIFICACIÓN',
+                    descripcion: '¿Cuántos casos tienen decisión?',
+                    campos: [
+                        { label: 'Casos Calificados', name: 'calificados', type: 'number' },
+                        { label: 'En Proceso de Calificación', name: 'en_proceso', type: 'number' },
+                        { label: 'No Calificados', name: 'no_calificados', type: 'number' },
+                        { label: 'Potenciales a Revisar', name: 'potenciales_revisar', type: 'number' }
+                    ]
+                },
+                {
+                    titulo: '6️⃣ DISTRIBUCIÓN GEOGRÁFICA',
+                    descripcion: '¿En qué ciudades están los casos?',
+                    campos: [
+                        { label: 'Bogotá', name: 'bogota', type: 'number' },
+                        { label: 'Medellín', name: 'medellin', type: 'number' },
+                        { label: 'Cali', name: 'cali', type: 'number' },
+                        { label: 'Barranquilla', name: 'barranquilla', type: 'number' },
+                        { label: 'Otras ciudades', name: 'otras_ciudades', type: 'number' }
+                    ]
+                },
+                {
+                    titulo: '7️⃣ ANÁLISIS DE AUSENTISMO',
+                    descripcion: '¿Cuál es el impacto en operaciones?',
+                    campos: [
+                        { label: 'Casos con ausentismo', name: 'casos_con_ausencia', type: 'number' },
+                        { label: 'Días de ausentismo acumulados', name: 'dias_acumulados', type: 'number' },
+                        { label: 'Promedio días por caso', name: 'promedio_por_caso', type: 'number' }
+                    ]
+                },
+                {
+                    titulo: '8️⃣ ANÁLISIS DE NEGOCIACIÓN',
+                    descripcion: '¿Cuántos casos son viables para acuerdos?',
+                    campos: [
+                        { label: 'Próximos a pensión (revisar)', name: 'proximos_pension', type: 'number' },
+                        { label: 'Viables para negociación', name: 'viables_negociacion', type: 'number' },
+                        { label: 'Casos complejos/litigio', name: 'casos_complejos', type: 'number' }
+                    ]
+                },
+                {
+                    titulo: '9️⃣ CUANTIFICACIÓN ECONÓMICA',
+                    descripcion: '¿Cuál es el potencial de valor?',
+                    campos: [
+                        { label: 'Inversión anual actual (millones)', name: 'inversion_anual', type: 'number' },
+                        { label: 'Ahorro potencial (millones)', name: 'ahorro_potencial', type: 'number' }
+                    ]
+                }
+            ];
+
+            const handleSiguiente = () => {
+                if (currentFase < fases.length - 1) {
+                    setCurrentFase(currentFase + 1);
+                }
+            };
+
+            const handleAnterior = () => {
+                if (currentFase > 0) {
+                    setCurrentFase(currentFase - 1);
+                }
+            };
+
+            const handleTerminar = () => {
+                setShowForm(false);
+                setCurrentFase(0);
+            };
+
+            const exportToJSON = () => {
+                const exportData = {
+                    empresa: datos.empresa || 'ARL Alfa Seguros',
+                    fecha: new Date().toISOString(),
+                    datos: datos,
+                    insights: insights,
+                    resumen: {
+                        totalCasos: totalCasosNum,
+                        edadPromedio: edadPromNum,
+                        casosProximoPension: proximoPensionNum,
+                        casosCalificados: calificadosNum,
+                        diasAusentismo: diasAcumuladosNum,
+                    }
+                };
+                const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ARL-Alfa-Analisis-${new Date().toISOString().split('T')[0]}.json`;
+                a.click();
+            };
+
+            const exportToCSV = () => {
+                const headers = ['Métrica', 'Valor'];
+                const rows = [
+                    ['Total de Casos', totalCasosNum],
+                    ['Edad Promedio', edadPromNum],
+                    ['Próximos a Pensión', proximoPensionNum],
+                    ['Casos Calificados', calificadosNum],
+                    ['Días Ausentismo', diasAcumuladosNum],
+                ];
+                const csv = [
+                    headers.join(','),
+                    ...rows.map(row => row.map(cell => `"${cell}"`).join(','))
+                ].join('\n');
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ARL-Alfa-Datos-${new Date().toISOString().split('T')[0]}.csv`;
+                a.click();
+            };
+
+            const limpiarDatos = () => {
+                if (confirm('¿Limpiar todos los datos?')) {
+                    setDatos({
+                        totalCasos: '',
+                        periodo: '',
+                        poblacion: '',
+                        enfermedad_laboral: '',
+                        accidente_trabajo: '',
+                        enfermedad_general: '',
+                        osteomuscular_espalda: '',
+                        osteomuscular_extremidades: '',
+                        mental_psicologica: '',
+                        respiratoria: '',
+                        otras_patologias: '',
+                        edad_promedio: '',
+                        proximo_pension_55plus: '',
+                        rango_45_54: '',
+                        rango_35_44: '',
+                        menor_35: '',
+                        calificados: '',
+                        en_proceso: '',
+                        no_calificados: '',
+                        potenciales_revisar: '',
+                        bogota: '',
+                        medellin: '',
+                        cali: '',
+                        barranquilla: '',
+                        otras_ciudades: '',
+                        casos_con_ausencia: '',
+                        dias_acumulados: '',
+                        promedio_por_caso: '',
+                        proximos_pension: '',
+                        viables_negociacion: '',
+                        casos_complejos: '',
+                        inversion_anual: '',
+                        ahorro_potencial: '',
+                        empresa: '',
+                        contacto: '',
+                        email: '',
+                    });
+                    localStorage.removeItem('arlAlfaDatos');
+                    setShowForm(false);
+                    setCurrentFase(0);
+                }
+            };
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
+                    <div className="max-w-6xl mx-auto p-4 md:p-6">
+                        {!showForm && (
+                            <div className="mb-8">
+                                <div className="bg-gradient-to-r from-red-700 via-red-600 to-orange-600 rounded-2xl shadow-2xl p-8 text-white">
+                                    <h1 className="text-5xl font-black mb-2">ARL ALFA SEGUROS</h1>
+                                    <p className="text-xl font-semibold mb-2">Aseguradora de Riesgos Laborales</p>
+                                    <p className="text-lg text-red-100">Levantamiento de Necesidades en Gestión de Casos Médicos</p>
+                                    <p className="text-sm text-red-200 mt-4">Modelo Conversacional | 9 Fases | Análisis Automático</p>
+                                </div>
+                            </div>
+                        )}
+
+                        {!showForm && totalCasosNum === 0 ? (
+                            <div className="space-y-6 fade-in">
+                                <button
+                                    onClick={() => setShowForm(true)}
+                                    className="w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white py-6 rounded-xl font-bold text-2xl shadow-xl flex items-center justify-center gap-3 transition transform hover:scale-105"
+                                >
+                                    ➕ COMENZAR LEVANTAMIENTO
+                                </button>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div className="bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-white border-opacity-20 text-white">
+                                        <p className="text-4xl font-black mb-2">9</p>
+                                        <p className="text-lg font-semibold">Fases</p>
+                                        <p className="text-sm text-gray-200 mt-2">Estructura conversacional completa</p>
+                                    </div>
+                                    <div className="bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-white border-opacity-20 text-white">
+                                        <p className="text-4xl font-black mb-2">📊</p>
+                                        <p className="text-lg font-semibold">Análisis Automático</p>
+                                        <p className="text-sm text-gray-200 mt-2">Gráficos en tiempo real</p>
+                                    </div>
+                                    <div className="bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-white border-opacity-20 text-white">
+                                        <p className="text-4xl font-black mb-2">💾</p>
+                                        <p className="text-lg font-semibold">Exportación</p>
+                                        <p className="text-sm text-gray-200 mt-2">CSV y JSON</p>
+                                    </div>
+                                </div>
+                            </div>
+                        ) : showForm ? (
+                            <div className="bg-white rounded-2xl shadow-2xl p-8 fade-in">
+                                <h2 className="text-3xl font-black text-blue-900 mb-2">{fases[currentFase].titulo}</h2>
+                                <p className="text-gray-600 mb-8 text-lg">{fases[currentFase].descripcion}</p>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    {fases[currentFase].campos.map(campo => (
+                                        <div key={campo.name}>
+                                            <label className="block text-sm font-bold text-blue-900 mb-2">
+                                                {campo.label}
+                                                {campo.required && <span className="text-red-600">*</span>}
+                                            </label>
+                                            <input
+                                                type={campo.type}
+                                                name={campo.name}
+                                                value={datos[campo.name]}
+                                                onChange={handleInputChange}
+                                                placeholder={campo.placeholder || ''}
+                                                className="w-full px-4 py-3 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-orange-500"
+                                            />
+                                        </div>
+                                    ))}
+                                </div>
+                                <div className="mb-8">
+                                    <div className="flex justify-between items-center mb-3">
+                                        <p className="text-sm font-semibold text-gray-600">Fase {currentFase + 1} de {fases.length}</p>
+                                        <p className="text-sm font-semibold text-gray-600">{Math.round(((currentFase + 1) / fases.length) * 100)}%</p>
+                                    </div>
+                                    <div className="w-full bg-gray-200 rounded-full h-3">
+                                        <div 
+                                            className="bg-gradient-to-r from-orange-500 to-red-600 h-3 rounded-full transition-all"
+                                            style={{ width: `${((currentFase + 1) / fases.length) * 100}%` }}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="flex gap-4">
+                                    {currentFase > 0 && (
+                                        <button
+                                            onClick={handleAnterior}
+                                            className="px-6 py-3 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold rounded-lg"
+                                        >
+                                            ← Anterior
+                                        </button>
+                                    )}
+                                    {currentFase < fases.length - 1 ? (
+                                        <button
+                                            onClick={handleSiguiente}
+                                            className="flex-1 px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold rounded-lg"
+                                        >
+                                            Siguiente →
+                                        </button>
+                                    ) : (
+                                        <button
+                                            onClick={handleTerminar}
+                                            className="flex-1 px-6 py-3 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold rounded-lg"
+                                        >
+                                            ✓ Ver Análisis
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="space-y-8 fade-in">
+                                <div className="bg-white rounded-2xl shadow-2xl p-8">
+                                    <div className="flex justify-between items-start mb-6">
+                                        <div>
+                                            <h2 className="text-3xl font-black text-blue-900">ANÁLISIS Y RESULTADOS</h2>
+                                            <p className="text-gray-600 mt-2">Levantamiento completado</p>
+                                        </div>
+                                        <button
+                                            onClick={() => setShowForm(true)}
+                                            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg"
+                                        >
+                                            ✏️ Editar
+                                        </button>
+                                    </div>
+                                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                                        <div className="bg-blue-50 rounded-lg p-6 border-l-4 border-blue-600">
+                                            <p className="text-gray-600 text-sm font-semibold">TOTAL</p>
+                                            <p className="text-4xl font-black text-blue-900">{totalCasosNum}</p>
+                                        </div>
+                                        <div className="bg-orange-50 rounded-lg p-6 border-l-4 border-orange-600">
+                                            <p className="text-gray-600 text-sm font-semibold">PRÓXIMO PENSIÓN</p>
+                                            <p className="text-4xl font-black text-orange-600">{proximoPensionNum}</p>
+                                        </div>
+                                        <div className="bg-teal-50 rounded-lg p-6 border-l-4 border-teal-600">
+                                            <p className="text-gray-600 text-sm font-semibold">EDAD PROMEDIO</p>
+                                            <p className="text-4xl font-black text-teal-600">{edadPromNum}</p>
+                                        </div>
+                                        <div className="bg-red-50 rounded-lg p-6 border-l-4 border-red-600">
+                                            <p className="text-gray-600 text-sm font-semibold">AUSENTISMO</p>
+                                            <p className="text-4xl font-black text-red-600">{diasAcumuladosNum}</p>
+                                        </div>
+                                    </div>
+                                    {insights.length > 0 && (
+                                        <div className="bg-blue-50 border-l-4 border-blue-600 rounded-lg p-6 mb-8">
+                                            <h3 className="text-lg font-bold text-blue-900 mb-4">💡 INSIGHTS IDENTIFICADOS</h3>
+                                            <ul className="space-y-3">
+                                                {insights.map((insight, idx) => (
+                                                    <li key={idx} className="text-gray-700 font-medium">
+                                                        {insight}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+                                </div>
+                                <div className="bg-white rounded-2xl shadow-2xl p-8">
+                                    <h3 className="text-xl font-bold text-blue-900 mb-6">EXPORTAR Y COMPARTIR</h3>
+                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                        <button
+                                            onClick={exportToJSON}
+                                            className="px-6 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg"
+                                        >
+                                            📥 Descargar JSON
+                                        </button>
+                                        <button
+                                            onClick={exportToCSV}
+                                            className="px-6 py-4 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg"
+                                        >
+                                            📥 Descargar CSV
+                                        </button>
+                                        <button
+                                            onClick={limpiarDatos}
+                                            className="px-6 py-4 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg"
+                                        >
+                                            🗑️ Limpiar
+                                        </button>
+                                    </div>
+                                </div>
+                                <button
+                                    onClick={() => { setShowForm(true); setCurrentFase(0); }}
+                                    className="w-full px-6 py-4 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl text-lg"
+                                >
+                                    + NUEVO LEVANTAMIENTO
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<ARLAlfaSeguros />);
+    </script>
+</body>
+</html>
