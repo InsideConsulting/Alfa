@@ -95,6 +95,17 @@ body.pres .why{display:block}
 .pcard{padding:18px;border-radius:16px;background:rgba(16,26,63,.72);border:1px solid rgba(247,245,240,.14)}
 .pcard p{margin:.4em 0 0}
 .pcard .src{display:block;margin-top:10px}
+/* evidencia */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 16px}
+.kpis div{padding:14px 16px;border-radius:16px;background:rgba(16,26,63,.7);border:1px solid rgba(247,245,240,.14)}
+.kpis b{display:block;font:800 clamp(30px,3.4vw,48px)/1 Poppins,sans-serif;color:var(--or);letter-spacing:-.03em}
+.kpis span{font-size:14px;color:var(--mut)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:6px;align-items:start}
+.cases button{border:1px solid rgba(247,245,240,.16);background:rgba(16,26,63,.7);border-radius:14px;padding:12px 14px;text-align:left;min-height:44px;transition:.25s}
+.cases button b{font:800 22px/1.1 Poppins,sans-serif;color:var(--ye);margin-right:8px}
+.cases button small{display:none;margin-top:8px;font-size:14px;color:var(--mut)}
+.cases button[aria-expanded=true]{border-color:var(--or);background:rgba(26,46,110,.9)}
+.cases button[aria-expanded=true] small{display:block}
 /* recap */
 .rc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .rc button{border:1px solid rgba(247,245,240,.16);background:rgba(16,26,63,.7);border-radius:16px;padding:16px;text-align:left;min-height:44px;transition:.25s}
@@ -130,6 +141,8 @@ body.pres .why{display:block}
  .calc{grid-template-columns:minmax(0,1fr)}
  .frames{grid-template-columns:minmax(0,1fr)}
  .rc{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kpis{gap:8px}.kpis div{padding:10px}.kpis span{font-size:13px}
+ .cases{grid-template-columns:minmax(0,1fr)}
  .seg button{padding:8px 10px;font-size:13px}
  .top{gap:8px}
  .top img{height:26px}
@@ -277,6 +290,18 @@ body.pres .why{display:block}
   </div>
 </section>
 
+<!-- 6b · EVIDENCIA -->
+<section class="s f" id="evidencia" data-name="Evidencia">
+  <div class="col">
+    <h2 class="rv">La prueba: resultados medidos, no horas de formación.</h2>
+    <div class="kpis rv" id="kpis"></div>
+    <p class="src rv">Toque cada resultado para ver de dónde sale.</p>
+    <div class="cases rv" id="cases"></div>
+    <p class="so rv" data-t="so6"></p>
+    <div class="why"><b>Principio: autoridad y evidencia.</b> La evidencia medida en organizaciones parecidas reduce el riesgo percibido de decidir (Cialdini, 2009). Va después de que el cliente vivió los principios, no antes: primero la experiencia, luego la prueba.</div>
+  </div>
+</section>
+
 <!-- 7 · RUTA -->
 <section class="s f" id="ruta" data-name="Su ruta">
   <div class="col panel rv">
@@ -292,8 +317,8 @@ body.pres .why{display:block}
 <!-- 8 · REVELACIÓN -->
 <section class="s f" id="recap" data-name="Revelación">
   <div class="col">
-    <h2 class="rv">Esta presentación aplicó nueve principios en usted.</h2>
-    <p class="lead rv">Ninguna lámina fue decoración. Toque cada principio para ver dónde lo vivió. El décimo llega en la siguiente lámina.</p>
+    <h2 class="rv">Esta presentación aplicó diez principios en usted.</h2>
+    <p class="lead rv">Ninguna lámina fue decoración. Toque cada principio para ver dónde lo vivió. El undécimo llega en la siguiente lámina.</p>
     <div class="rc" id="rc"></div>
   </div>
 </section>
@@ -335,6 +360,7 @@ const SEG = {
   so2:'La conducta en planta, en el punto de venta o en la oficina ocurre en Sistema 1. Por eso Inside entrena el contexto, no solo el conocimiento.',
   so4:'Mostrar lo que ya hacen bien sus equipos mueve más que repetir la norma.',
   so5:'En su organización, el camino fácil es la conducta que más se repite. Inside rediseña los valores por defecto: el elemento de protección a la mano, la pausa en la agenda, el reporte en un clic.',
+  so6:'Para una empresa, eso se traduce en menos accidentes y ausencias, y en líderes que sostienen la conducta cuando nadie mira.',
   who7:'en su empresa', close:'Ya vivió en usted cómo cambia una conducta. Ahora diseñemos cómo cambia en su gente.',
   fx:'Costo del ausentismo = trabajadores × días de ausencia × salario ÷ 30.',
   gain:'Reducir el ausentismo podría liberar al año', loss:'Cada mes sin intervenir, el ausentismo se lleva',
@@ -345,6 +371,7 @@ const SEG = {
   so2:'El accidente casi nunca ocurre por no saber la norma: ocurre en Sistema 1, en piloto automático. Por eso Inside interviene el contexto donde se decide.',
   so4:'En seguridad y salud en el trabajo, contar cuántos ya reportan condiciones inseguras invita a reportar más que exigir el reporte.',
   so5:'La conducta segura tiene que ser la opción por defecto: el permiso de trabajo prellenado, el elemento de protección en el punto de uso, la pausa activa ya agendada.',
+  so6:'Para una ARL, eso es siniestralidad que baja en las afiliadas y un argumento medible ante cada empresa. El siguiente paso natural es un piloto medido en tres afiliadas.',
   who7:'en sus empresas afiliadas', close:'Ya vivió en usted cómo cambia una conducta. Ahora diseñemos cómo cambia en sus empresas afiliadas.',
   fx:'Costo de la accidentalidad = trabajadores × accidentes por cada 100 ÷ 100 × costo promedio por accidente.',
   gain:'Bajar la accidentalidad podría ahorrar al año', loss:'Cada mes sin intervenir, la accidentalidad se lleva',
@@ -355,6 +382,7 @@ const SEG = {
   so2:'La atención en ventanilla y en territorio ocurre en Sistema 1. Por eso Inside entrena el contexto, no solo el procedimiento.',
   so4:'Mostrar cuántos servidores ya cumplen un buen hábito acelera a los demás más que recordar la norma.',
   so5:'En una entidad, el trámite por defecto marca la conducta. Inside rediseña los valores por defecto para que lo correcto sea lo más fácil.',
+  so6:'Para una entidad, eso es una intervención con línea base, indicadores y reporte, coherente con lo que se contrata.',
   who7:'en su entidad', close:'Ya vivió en usted cómo cambia una conducta. Ahora diseñemos cómo cambia en su entidad.',
   fx:'Costo del ausentismo = servidores × días de ausencia × salario ÷ 30.',
   gain:'Reducir el ausentismo podría liberar al año', loss:'Cada mes sin intervenir, el ausentismo se lleva',
@@ -371,6 +399,12 @@ const PHASES = [
  {n:'Evaluate', c:'#F7F5F0', t:'Medimos conductas, no asistencia.', d:'Indicadores de conducta antes y después, para saber qué funcionó y ajustar a tiempo.', s:'Base: evaluación de intervenciones conductuales.'},
  {n:'Consultoría de Inmersión', c:'#5F7FE0', t:'Estamos adentro, donde ocurre la conducta.', d:'La Consultoría de Inmersión envuelve las cuatro fases: trabajamos en el turno, en la obra, en la ventanilla o en el punto de venta.', s:'Así hackeamos la cultura desde adentro.'}
 ];
+const EVID = {kpi:[[100, '+', 'organizaciones intervenidas'], [5000, '+', 'líderes formados'], [5, '', 'años de operación continua']],
+ cases:[['−42 %', 'de accidentalidad', 'Sector eléctrico, más de 600 trabajadores. Antes, 31 accidentes que en libros «costaban» $63 M tenían un costo real cercano a $56.000 M.'],
+  ['+85 %', 'de confiabilidad humana', 'Empresa del sector industrial.'],
+  ['+27 %', 'de cultura SST en un año', 'Empresa del sector servicios.'],
+  ['82 → 95 %', 'de confiabilidad operacional', 'Medición antes y después de la intervención.'],
+  ['92 %', 'de satisfacción', 'Intervención de riesgo psicosocial.']]};
 const LEVERS = ['Liderazgo que cuida', 'Rediseño del entorno', 'Normas visibles', 'Hábitos y rutinas', 'Reconocimiento inmediato', 'Medición de conductas'];
 const RECAP = [
  ['Relevancia personal', 'Eligió desde dónde mirar y todo se adaptó a usted.', 'Rogers, Kuiper y Kirker, 1977', 'inicio'],
@@ -381,12 +415,15 @@ const RECAP = [
  ['Prueba social', 'Activó la norma y la multitud cambió de color.', 'Goldstein, Cialdini y Griskevicius, 2008', 'norma'],
  ['Opción por defecto', 'Cambió una casilla y cambió la conducta de un país.', 'Johnson y Goldstein, 2003', 'defecto'],
  ['Fragmentación', 'Trajo al frente una fase del modelo a la vez.', 'Sweller, 1988', 'modelo'],
+ ['Autoridad y evidencia', 'Vio resultados medidos después de vivir los principios.', 'Cialdini, 2009', 'evidencia'],
  ['Efecto IKEA', 'Armó su ruta, y ahora la siente suya.', 'Norton, Mochon y Ariely, 2012', 'ruta']
 ];
 
 /* ---------------- Render de controles ---------------- */
 $('#phases').innerHTML = PHASES.map((p, i) => `<button style="--c:${p.c}" data-ph="${i}" aria-pressed="${i ? 'false' : 'true'}">${p.n}</button>`).join('');
 $('#levers').innerHTML = LEVERS.map((l, i) => `<button class="chip" data-lv="${i}" aria-pressed="false">${l}</button>`).join('');
+$('#kpis').innerHTML = EVID.kpi.map((k, i) => `<div><b data-kpi="${i}">${k[1]}${nf(k[0])}</b><span>${k[2]}</span></div>`).join('');
+$('#cases').innerHTML = EVID.cases.map((c, i) => `<button data-case="${i}" aria-expanded="false"><b>${c[0]}</b>${c[1]}<small>${c[2]}</small></button>`).join('');
 $('#rc').innerHTML = RECAP.map((r, i) => `<button data-rc="${i}" aria-pressed="false"><b><em>${i + 1}</em>${r[0]}</b><span>${r[1]}</span><small>${r[2]}</small></button>`).join('');
 const secs = $$('main .s');
 $('.dots').innerHTML = secs.map((s, i) => `<button data-go="${i}" aria-label="${s.dataset.name}"><span>${s.dataset.name}</span></button>`).join('');
@@ -497,8 +534,9 @@ function crowdForm(){ const f = F(), cols = mobile ? 12 : 16, rows = mobile ? 7 
 function boxesForm(){ const f = F(), M = mobile ? 14000 : 26000; const edge = (cx) => { for (let i = 0; i < 2600; i++) { const e = Math.random() * 12 | 0, t = Math.random() * 2 - 1, s = .62; const v = [[t, -1, -1], [t, 1, -1], [t, -1, 1], [t, 1, 1], [-1, t, -1], [1, t, -1], [-1, t, 1], [1, t, 1], [-1, -1, t], [1, -1, t], [-1, 1, t], [1, 1, t]][e]; put(f, cx + v[0] * s, v[1] * s, v[2] * s, C.c, -1, .5); } }; edge(-.85); edge(.85); for (let i = 0; i < M; i++) put(f, -.85 + rnd(1.1), rnd(1.1), rnd(1.1), C.t, Math.random(), .9); f.labels = [{id:'bxa', t:'Donantes', x:-.85, y:-.95, z:0}, {id:'bxb', t:'No donantes', x:.85, y:-.95, z:0}]; return dust(f); }
 function helixForm(sel){ const f = F(), M = mobile ? 14000 : 30000, L = 2.7, R = .62, turns = 2.2; const pc = PHASES.map(p => hex(p.c)); for (let i = 0; i < M; i++) { const t = Math.random(), y = -L / 2 + L * t, a = t * turns * 6.283, ph = Math.min(3, t * 4 | 0); const on = sel === ph || sel === 4, br = on ? 1 : .28; const kind = Math.random(); if (kind < .78) { const off = kind < .39 ? 0 : Math.PI; put(f, Math.cos(a + off) * R + rnd(.05), y + rnd(.03), Math.sin(a + off) * R + rnd(.05), pc[ph], -1, br); } else { const tt = Math.round(t * 34) / 34, aa = tt * turns * 6.283, u = Math.random() * 2 - 1; put(f, Math.cos(aa) * R * u, -L / 2 + L * tt, Math.sin(aa) * R * u, pc[ph], -1, br * .7); } } const ib = sel === 4 ? .85 : .22; for (let i = 0; i < (mobile ? 5000 : 10000); i++) { const a = Math.random() * 6.283, yy = (Math.random() * 2 - 1) * 1.55, r = 1.18 + rnd(.06); put(f, Math.cos(a) * r, yy, Math.sin(a) * r, pc[4], -1, ib * (Math.random() < .3 ? 1 : .35)); } f.labels = PHASES.slice(0, 4).map((p, i) => ({t:p.n, x:1.55, y:-L / 2 + L * (i + .5) / 4, z:0, nr:1, c:p.c})).reverse(); return dust(f); }
 function routeForm(chosen){ const f = F(), n = LEVERS.length, pos = LEVERS.map((_, i) => { const a = i / n * 6.283 + .5; return [Math.cos(a) * 1.45, Math.sin(a) * .95, Math.sin(a * 2) * .2]; }); pos.forEach((p, i) => { const on = chosen.includes(i); sphere(f, p[0], p[1], p[2], on ? .2 : .14, mobile ? 1200 : 2400, on ? pick(C.o, C.y) : C.g, -1, on ? 1 : .45); }); sphere(f, 0, 0, 0, .3, mobile ? 2000 : 4000, pick(C.c, C.o), -1, .8); const pts = [[0, 0, 0], ...chosen.map(i => pos[i])]; if (chosen.length) { const S = mobile ? 8000 : 16000, segs = pts.length - 1; for (let i = 0; i < S; i++) { const u = Math.random() * segs, si = Math.min(segs - 1, u | 0), t = u - si, a = pts[si], b = pts[si + 1]; const bend = Math.sin(t * Math.PI) * .35; put(f, a[0] + (b[0] - a[0]) * t + rnd(.03), a[1] + (b[1] - a[1]) * t + bend + rnd(.03), a[2] + (b[2] - a[2]) * t + rnd(.03), C.y, u / segs, .9); } } f.labels = pos.map((p, i) => ({t:LEVERS[i], x:p[0], y:p[1] - .34, z:p[2], nr:1, dim:!chosen.includes(i)})); return dust(f); }
+function orgsForm(){ const f = F(), per = mobile ? 150 : 300; sphere(f, 0, 0, 0, .32, mobile ? 3000 : 6000, pick(C.o, C.y, C.c), -1, .95); for (let i = 0; i < 100; i++) { const a = i * 2.39996, r = .7 + Math.sqrt(i / 100) * 1.25, x = Math.cos(a) * r, z = Math.sin(a) * r, y = Math.sin(i * 1.7) * .14; sphere(f, x, y, z, .055 + (i % 7 === 0 ? .03 : 0), per, i % 3 ? C.t : C.o, -1, .9); const S = mobile ? 30 : 60; for (let j = 0; j < S; j++) { const t = Math.random(); put(f, x * t + rnd(.01), y * t + rnd(.01), z * t + rnd(.01), C.b, -1, .35); } } f.labels = [{t:'Cada punto es una organización intervenida', x:0, y:-1.5, z:0, nr:1}]; return dust(f); }
 let CONST = null;
-function constForm(sel){ const f = F(); if (!CONST) CONST = RECAP.map((_, i) => { const y = 1 - (i + .5) / 9 * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [Math.cos(a) * r * 1.5, y * 1.2, Math.sin(a) * r * 1.5]; }); sphere(f, 0, 0, 0, .28, mobile ? 2500 : 5000, pick(C.o, C.y), -1, .9); CONST.forEach((p, i) => { const on = sel === i; sphere(f, p[0], p[1], p[2], on ? .22 : .15, mobile ? 1300 : 2600, on ? C.y : pick(C.o, C.t, C.c), -1, sel < 0 || on ? .95 : .4); const S = mobile ? 700 : 1500; for (let j = 0; j < S; j++) { const t = Math.random(); put(f, p[0] * t + rnd(.02), p[1] * t + rnd(.02), p[2] * t + rnd(.02), on ? C.y : C.t, t, on ? 1 : .5); } }); f.labels = CONST.map((p, i) => ({t:String(i + 1), x:p[0], y:p[1] + .3, z:p[2]})); return dust(f); }
+function constForm(sel){ const f = F(); if (!CONST) CONST = RECAP.map((_, i) => { const y = 1 - (i + .5) / RECAP.length * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [Math.cos(a) * r * 1.5, y * 1.2, Math.sin(a) * r * 1.5]; }); sphere(f, 0, 0, 0, .28, mobile ? 2500 : 5000, pick(C.o, C.y), -1, .9); CONST.forEach((p, i) => { const on = sel === i; sphere(f, p[0], p[1], p[2], on ? .22 : .15, mobile ? 1300 : 2600, on ? C.y : pick(C.o, C.t, C.c), -1, sel < 0 || on ? .95 : .4); const S = mobile ? 700 : 1500; for (let j = 0; j < S; j++) { const t = Math.random(); put(f, p[0] * t + rnd(.02), p[1] * t + rnd(.02), p[2] * t + rnd(.02), on ? C.y : C.t, t, on ? 1 : .5); } }); f.labels = CONST.map((p, i) => ({t:String(i + 1), x:p[0], y:p[1] + .3, z:p[2]})); return dust(f); }
 function hex(h){ return [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255); }
 
 /* ---------------- Configuración por lámina ---------------- */
@@ -510,6 +548,7 @@ const CFG = {
   norma:{f:crowdForm, bg:.18, rot:'sway', amp:.35, tilt:.62, mode:2, sc:.72, hi:[.2, .85, .74], ex:[1.9, 1.0]},
   defecto:{f:boxesForm, bg:.2, rot:'sway', amp:.45, tilt:.25, mode:3, sc:.75, hi:C.t, split:1.7, ex:[1.6, 1.1]},
   modelo:{f:() => helixForm(ui.ph), bg:.22, rot:'spin', spd:.32, tilt:.15, sc:.62, ex:[1.9, 1.6]},
+  evidencia:{f:orgsForm, bg:.22, rot:'spin', spd:.1, tilt:.55, sc:.62, ex:[2.05, 1.0]},
   ruta:{f:() => routeForm(ui.lv), bg:.2, rot:'sway', amp:.25, tilt:.2, mode:6, sc:.68, ex:[1.9, 1.35]},
   recap:{f:() => constForm(ui.rc), bg:.24, rot:'spin', spd:.12, tilt:.2, sc:.62, ex:[1.75, 1.45], cx:.66, aw:.3},
   cierre:{f:() => logoForm(true), bg:.8, rot:'sway', amp:.3, tilt:.12, sc:.66, ex:[2.25, 1.0]}
@@ -604,6 +643,7 @@ function enter(id){
   if (id === 'norma') { ui.fillT = normOn ? .441 : .351; }
   if (id === 'defecto') { ui.fillT = defOn ? .9998 : .12; }
   if (id === 'perdida') calcRun();
+  if (id === 'evidencia') kpiRun();
 }
 const go = d => { const i = Math.max(0, Math.min(secs.length - 1, secs.findIndex(s => s.id === st.id) + d)); secs[i].scrollIntoView({behavior:RM ? 'auto' : 'smooth'}); };
 dots.forEach(d => d.onclick = () => secs[+d.dataset.go].scrollIntoView({behavior:RM ? 'auto' : 'smooth'}));
@@ -648,6 +688,11 @@ $$('[data-def]').forEach(b => b.onclick = () => { defOn = b.dataset.def === '1';
 function phaseCard(){ const p = PHASES[ui.ph]; $('#pcard').innerHTML = `<h3 style="color:${p.c}">${p.n}: ${p.t}</h3><p>${p.d}</p><span class="src">${p.s}</span>`; }
 $$('[data-ph]').forEach(b => b.onclick = () => { ui.ph = +b.dataset.ph; $$('[data-ph]').forEach(x => x.setAttribute('aria-pressed', x === b)); phaseCard(); if (st.id === 'modelo') recolor(); });
 phaseCard();
+
+/* ---------------- Evidencia ---------------- */
+$$('[data-case]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-expanded') !== 'true'; $$('[data-case]').forEach(x => x.setAttribute('aria-expanded', 'false')); b.setAttribute('aria-expanded', on); });
+let kpiDone = false;
+function kpiRun(){ if (kpiDone) return; kpiDone = true; $$('[data-kpi]').forEach(el => { const k = EVID.kpi[+el.dataset.kpi]; countTo(el, k[0], v => k[1] + nf(Math.round(v)), 1600); }); }
 
 /* ---------------- Ruta ---------------- */
 function routeTxt(){ const l = ui.lv.map(i => LEVERS[i]); const o = $('#routeOut'); if (l.length < 3) { o.textContent = l.length ? `Lleva ${l.length} de 3: ${l.join(' → ')}.` : 'Elija tres palancas.'; } else o.innerHTML = `<b>Su ruta:</b> ${l.join(' → ')}. Es suya: la usaremos como punto de partida de la conversación.`; $('#myRoute').textContent = l.length === 3 ? `Su ruta: ${l.join(' → ')}.` : ''; $$('[data-lv]').forEach(b => b.setAttribute('aria-pressed', ui.lv.includes(+b.dataset.lv))); }

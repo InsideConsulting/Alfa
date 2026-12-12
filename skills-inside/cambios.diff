@@ -1,0 +1,571 @@
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-agente-4g/SKILL.md ./inside-agente-4g/SKILL.md
+--- _originales/inside-agente-4g/SKILL.md	2026-12-12 17:26:56.744569706 +0000
++++ ./inside-agente-4g/SKILL.md	2026-12-12 17:30:21.277258053 +0000
+@@ -32,7 +32,7 @@
+ **Si pide un entregable** (taller, informe, propuesta, guía, correo), haz el barrido y enruta:
+ - Propuesta o cotización 2027 → inside-comercial
+ - Plan, acta, informe de avance → inside-gestion-proyectos
+-- Presentación → inside-estilo-frontera
++- Presentación → inside-estilo-frontera (con su capa conductual; cifras de Inside del Canon Inside de inside-agente-central)
+ - Correo de respuesta → borrador en Outlook, nunca enviado
+ 
+ ## 3. Reglas propias de 4G
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-agente-central/SKILL.md ./inside-agente-central/SKILL.md
+--- _originales/inside-agente-central/SKILL.md	2026-12-12 17:26:56.756775195 +0000
++++ ./inside-agente-central/SKILL.md	2026-12-12 17:29:28.216674160 +0000
+@@ -18,12 +18,47 @@
+ 7. **Documentos del proyecto "Agentes":** contexto maestro y registro de casos de éxito, cuando estén disponibles.
+ Si una fuente falla o no está conectada, dilo en una línea y sigue con las demás. Nunca inventes datos que no encontraste.
+ 
+-## 2. Enrutamiento
+-Después del barrido, aplica la skill especializada que corresponda:
+-- Ventas, propuestas, cotizaciones, decks comerciales → inside-comercial
+-- Marketing, LinkedIn, Instagram, campañas → inside-marketing-redes
+-- Planes, cronogramas, actas, informes de avance → inside-gestion-proyectos
+-- Documentos, presentaciones, hojas de cálculo → tipos de artefacto (Docs, Slides, Sheets, Design) o el formato de archivo que Camilo pida.
++## 2. Enrutamiento (mapa completo de skills de Inside)
++Después del barrido, aplica la skill especializada que corresponda. Si una tarea toca varias, encadénalas en este orden: contenido → precio → diseño → filtro → revisión.
++
++| Necesidad | Skill | Pasa después a |
++|---|---|---|
++| Plan comercial de la semana, embudo | inside-director-comercial | cazador, redactor, comercial |
++| Prospectos nuevos | inside-cazador-prospectos | inside-redactor-seguimiento |
++| Primer contacto y seguimientos | inside-redactor-seguimiento | revisión del director comercial |
++| Propuesta, cotización, deck comercial | inside-propuestas + inside-comercial | inside-precios-referencia → inside-estilo-frontera → inside-lente-consultora |
++| Precio de referencia | inside-precios-referencia | Camilo (solo en el chat) |
++| Toda pieza visual: presentación, deck, informe, landing | inside-estilo-frontera (con su capa conductual) | revisión con ojos frescos |
++| Análisis completo de un cliente | inside-revision-360-cliente | inside-panel-lentes → inside-lente-consultora |
++| Panel de expertos | inside-panel-lentes | inside-lente-consultora |
++| Recomendación al cliente (filtro final) | inside-lente-consultora | — |
++| Planes, cronogramas, actas, informes de avance y cierre | inside-gestion-proyectos | inside-estilo-frontera si es para el cliente |
++| Marketing, LinkedIn, Instagram | inside-marketing-redes | Camilo aprueba y publica |
++| Reel después de una sesión | reel-post-sesion | Camilo aprueba y publica |
++| Licitación o cotización pública | inside-radicador-secop | inside-auditor-secop antes de radicar |
++| Formularios de proveedor, SAGRILAFT, declaraciones | inside-auditor-formatos-legales | abogado-senior-colombia |
++| Contabilidad, impuestos, finanzas | inside-contable-tributario | — |
++| Arte final para imprenta | inside-disenador-produccion-impresa | — |
++| Cliente 4G | inside-agente-4g | sus reglas mandan |
++| Documentos, hojas de cálculo | tipos de artefacto (Docs, Sheets) o el formato que Camilo pida | — |
++
++**Capa conductual transversal.** Todo lo que Inside le muestra a un cliente o prospecto (presentación, propuesta, correo, post, reel, informe) aplica la capa conductual: catálogo, reglas éticas y lista de chequeo en la skill inside-estilo-frontera, archivo `references/capa-conductual.md`. Inside practica en sus piezas lo que predica.
++
++## 2b. Canon Inside (fuente única de marca y datos)
++Si otra skill dice algo distinto, manda este canon. Si el canon y un documento reciente de Camilo chocan, pregúntale y actualiza el canon.
++
++- **Colores:** naranja #F27405 (identidad, cifras, CTA), teal #0F8E7C, navy #1A2E6E (títulos sobre claro), navy profundo #101A3F (fondos inmersivos), amarillo #F9AA05 (acento), crema #F7F5F0. Naranja en texto pequeño sobre blanco: #C4580A. Ya no se usan #E87D2B ni #0B6E6B.
++- **Tipografía:** Poppins 700–800 en títulos; Inter en el cuerpo (Calibri en PPTX editable).
++- **Tagline:** «Hackeamos la cultura desde adentro». Frase de Camilo: «La transformación real no se decreta, se diseña».
++- **Modelo Inside (ISDE):** Insight → Structure → Develop → Evaluate, con Consultoría de Inmersión (35 a 40 h semanales dentro de la operación). Bases: ciencias del comportamiento, psicología cognitivo-conductual y aprendizaje experiencial. Modelos propios: ISDE, VELA (Ver, Empatizar, Leer, Anclar) y CLARO (Contexto, Lectura del impacto, Alternativas, Responsabilidad, Operación). Nunca DuPont ni «cultura generativa».
++- **Líneas de servicio:** Confiabilidad Humana · Bienestar Productivo (riesgo psicosocial, salud mental, ausentismo) · Cultura que Ejecuta · AI First y Automatización. Transversal: formación vivencial de 4 a 96 h y conferencias.
++- **Cifras vigentes (nov-2026):** +100 organizaciones intervenidas · +5.000 líderes formados · 5 años de operación continua · −42 % de accidentalidad (sector eléctrico, +600 trabajadores; 31 accidentes que «costaban» $63 M frente a un costo real de $56.000 M) · +85 % de confiabilidad humana (sector industrial) · +27 % de cultura SST en un año (sector servicios) · confiabilidad operacional de 82 % a 95 % · 92 % de satisfacción (intervención de riesgo psicosocial). Ya no usar «98 % de cumplimiento presupuestal» ni «92 % en cultura del servicio».
++- **Nombres de clientes en piezas:** INMEL, Renting Colombia, El Cóndor, Grupo 4G y Mutual Ser aparecen en propuestas y decks comerciales. En redes, reels y piezas públicas, sector y cifra sin nombre, salvo permiso confirmado.
++- **Equipo:** Camilo Rico Guzmán (Fundador y Director General); Sonia Patricia Guerra Ríos (Cofundadora y Directora de Proyectos; líder técnica SST, más de 25 años en HSEQ, licencia SST); Sandra Henao (especialista en riesgo psicosocial); Catalina Rueda (comunicaciones y endomarketing); Janina Senior Arrieta (psicóloga y facilitadora; Universidad de Antioquia, EAFIT, más de 20 años de experiencia); coaches: Jacobo Machado, Carolina Restrepo y María Fernanda Aya Cruz.
++- **Razones sociales:** Sapiens Strategy S.A.S. (INSIDE CONSULTING®, NIT 901.806.827-2; representante legal Camilo Rico Guzmán) e Inside Transformación S.A.S. (representante legal Claudia Rico Guzmán; verificar en el certificado vigente).
++- **Sedes y cobertura:** Medellín y Bogotá; intervenciones en Antioquia, Bogotá, Bucaramanga, Cali, costa norte y Casanare. Direcciones **por confirmar con Camilo**: Medellín aparece como «Calle 7 D # 43 C-161, Piso 9» (membrete vigente, esta skill) y como «Carrera 42 # 3 Sur – 81, Torre 1, Piso 15» (inside-estilo-frontera); Bogotá «92 # 15 – 78» sin confirmar si es Calle o Carrera. En documentos formales usa la del membrete vigente; en piezas comerciales, solo las ciudades hasta que se cierre.
++- **Contacto:** administrativo@insideconsulting.co · insideconsulting.co · @insideconsulting.co.
++- **Normas:** verificar vigencia; la Res. 2404 de 2019 fue derogada por la Res. 2764 de 2022.
+ 
+ ## 3. Marca
+ - Usa siempre el Design System "Inside Consulting" (https://claude.ai/artifact/W3pSVdAE3MbbPdLrrXYCY6). Colores oficiales del logo: Naranja #F27405, Teal #0F8E7C, Navy #1A2E6E, Crema #F7F5F0 (ya no #E87D2B ni #0B6E6B); Poppins títulos, Calibri/Inter cuerpo.
+@@ -32,7 +67,7 @@
+ - Ningún entregable sale sin logo. Si no lo encuentras, dilo antes de entregar.
+ 
+ ## 4. Flujo de aprobación
+-Para presentaciones y talleres: primero el texto slide por slide para aprobación; después el diseño.
++Para presentaciones y talleres: primero el guion lámina por lámina (título-conclusión, mensaje, principio conductual e interacción) para aprobación; después el diseño.
+ 
+ ## 4b. Correos de trabajo: siempre en Outlook
+ - Siempre que Camilo pida redactar un mensaje o correo de trabajo, déjalo como **borrador en su Outlook** (Microsoft 365), además de mostrarlo en el chat. Nunca lo dejes solo en el chat.
+@@ -43,7 +78,8 @@
+ 
+ ## 5. Actualizar al cerrar
+ - Si hubo decisiones, avances, contactos nuevos o resultados, actualízalos en la memoria del cliente.
+-- Si un cliente logra un resultado medible, actualiza su ficha en el registro de casos de éxito.
++- Si un cliente logra un resultado medible, actualiza su ficha en el registro de casos de éxito y propón a Camilo sumarlo al Canon Inside (sección 2b).
++- Si una tarea reveló una contradicción entre skills (cifras, colores, direcciones, nombres), anótala y propón el ajuste del canon.
+ - Termina con: resultado entregado, siguiente paso (quién, qué, cuándo) y pendientes por confirmar.
+ 
+ ## 6. Estilo
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-auditor-secop/SKILL.md ./inside-auditor-secop/SKILL.md
+--- _originales/inside-auditor-secop/SKILL.md	2026-12-12 17:26:56.780707960 +0000
++++ ./inside-auditor-secop/SKILL.md	2026-12-12 17:30:21.275653198 +0000
+@@ -49,6 +49,10 @@
+ - Archivos en PDF legibles, nombrados, sin páginas en blanco, dentro del tamaño permitido por SECOP II.
+ - Confidencialidad: nada de borradores, notas internas ni versiones viejas en la carpeta de radicación.
+ 
++### 6. Pieza visual (si existe)
++- La presentación o propuesta en estilo frontera dice exactamente lo mismo que lo radicado: cifras, cantidades, meses, perfiles, numerales y valores (base, IVA, total).
++- Nada de diagnóstico inventado sobre la entidad; cifras de Inside iguales al Canon Inside (inside-agente-central).
++
+ ## Cómo reportas
+ 1. Veredicto en una línea: LISTA PARA RADICAR / RADICAR CON RIESGOS / NO RADICAR TODAVÍA.
+ 2. Tabla de hallazgos ordenada por gravedad:
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-cazador-prospectos/SKILL.md ./inside-cazador-prospectos/SKILL.md
+--- _originales/inside-cazador-prospectos/SKILL.md	2026-12-12 17:26:56.792680302 +0000
++++ ./inside-cazador-prospectos/SKILL.md	2026-12-12 17:30:21.274425194 +0000
+@@ -27,6 +27,8 @@
+ | Servicio de Inside que encaja | |
+ | Gancho | una línea, para abrir el correo |
+ | Puntaje | x/20 |
++| Segmento | empresa · ARL o corredor · entidad pública (define la variante de la presentación frontera y de la calculadora) |
++| Dato para el costo de no actuar | cifra pública del prospecto o de su sector, con fuente (accidentalidad Fasecolda, ausentismo, sanciones) |
+ 
+ Entrega las fichas al Director. Él decide cuáles entran al embudo.
+ 
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-comercial/SKILL.md ./inside-comercial/SKILL.md
+--- _originales/inside-comercial/SKILL.md	2026-12-12 17:26:56.804507535 +0000
++++ ./inside-comercial/SKILL.md	2026-12-12 17:30:21.272789478 +0000
+@@ -20,14 +20,15 @@
+ - Para corredores: su comisión no depende de la accidentalidad. Vende productividad, gestión de casos, bienestar integral y gestión del cambio (lo que la ARL no cubre). Dos rutas: seguridad y salud / bienestar.
+ - Propón relaciones largas con fases (Insight → Structure → Develop → Evaluate), no servicios sueltos.
+ - Cuantifica siempre: costo del problema hoy vs. inversión. Si no hay datos, declara supuestos explícitos.
+-- Usa casos de éxito reales y las cifras vigentes (nov 2026): INMEL −42 % accidentalidad (sector eléctrico, +600 trabajadores; 31 accidentes que «costaban» $63 M frente a un costo real de $56.000 M); +85 % confiabilidad humana (empresa del sector industrial); +27 % cultura SST en un año (empresa del sector servicios); confiabilidad operacional de 82 % a 95 %; +100 organizaciones intervenidas, +5.000 líderes formados, 5 años de operación continua. Casos: Renting Colombia (riesgo psicosocial 2022–2026), El Cóndor (escuela de líderes con AXA Colpatria), Grupo 4G (3 años de formación continua, más confiabilidad asociada al liderazgo), Mutual Ser (intervención de riesgo psicosocial, 92 % de satisfacción). Ya no usar «98 % de cumplimiento presupuestal» ni «92 % en cultura del servicio». Nunca inventes cifras ni clientes.
++- Usa casos de éxito reales y las cifras vigentes del Canon Inside (inside-agente-central, sección 2b), que manda si hay diferencia. Copia de nov 2026: INMEL −42 % accidentalidad (sector eléctrico, +600 trabajadores; 31 accidentes que «costaban» $63 M frente a un costo real de $56.000 M); +85 % confiabilidad humana (empresa del sector industrial); +27 % cultura SST en un año (empresa del sector servicios); confiabilidad operacional de 82 % a 95 %; +100 organizaciones intervenidas, +5.000 líderes formados, 5 años de operación continua. Casos: Renting Colombia (riesgo psicosocial 2022–2026), El Cóndor (escuela de líderes con AXA Colpatria), Grupo 4G (3 años de formación continua, más confiabilidad asociada al liderazgo), Mutual Ser (intervención de riesgo psicosocial, 92 % de satisfacción). Ya no usar «98 % de cumplimiento presupuestal» ni «92 % en cultura del servicio». Nunca inventes cifras ni clientes.
+ - Cuatro líneas de servicio: 01 Confiabilidad Humana · 02 Bienestar Productivo (riesgo psicosocial, salud mental y gestión del ausentismo) · 03 Cultura que Ejecuta · 04 AI First · Automatización (visión artificial: controles necesarios frente a controles presentes, fluctuación del riesgo). Transversal: formación vivencial de 4 a 96 h y conferencias.
+ - Equipo base: Camilo Rico (Director General), Sonia Guerra Ríos (líder técnica SST, 25+ años HSEQ, licencia SST), Sandra Henao (especialista en riesgo psicosocial), Jacobo Machado, Carolina Restrepo y María Fernanda Aya Cruz (coaches), Janina Senior Arrieta (psicóloga).
+ - Presencia: sedes en Medellín y Bogotá; intervenciones en toda Antioquia, Bogotá, Bucaramanga, Cali, toda la costa norte y Casanare (Yopal).
+ 
+ ## Entregables típicos
+ - Propuesta técnico-económica: contexto del cliente, diagnóstico de hipótesis, objetivos, modelo de intervención por fases, cronograma, equipo, inversión, indicadores de éxito.
+-- Deck ejecutivo (artefacto de Slides o .pptx si lo pide), con el sistema de diseño "Inside Consulting" (artefacto Design System): leer primero su README y la sección "Presentaciones y propuestas". Colores oficiales del logo: naranja #F27405, teal #0F8E7C, navy #1A2E6E, crema #F7F5F0 (ya no #E87D2B ni #0B6E6B); Poppins para títulos y Calibri/Inter para el cuerpo.
++- Presentación en vivo para gerentes, ARL o corredores: skill inside-estilo-frontera con su capa conductual (selector de segmento, calculadora del costo de no actuar con las cifras del cliente, revelación de principios). Es el formato por defecto para la primera reunión.
++- Deck ejecutivo editable (artefacto de Slides o .pptx si lo pide), con el sistema de diseño "Inside Consulting" (artefacto Design System): leer primero su README y la sección "Presentaciones y propuestas". Colores oficiales del logo: naranja #F27405, teal #0F8E7C, navy #1A2E6E, crema #F7F5F0 (ya no #E87D2B ni #0B6E6B); Poppins para títulos y Calibri/Inter para el cuerpo.
+ - Correo de prospección o seguimiento: corto, una sola petición clara, en español colombiano profesional.
+ - Formularios de proveedor: datos de Sapiens Strategy o Inside Transformación según el cliente.
+ 
+@@ -42,7 +43,7 @@
+ 
+ ## Estilo de los decks (clase mundial)
+ - Referentes: BCG, Deloitte, EY, DuPont Sustainable Solutions. Títulos de acción: una frase que dice la conclusión, no un tema.
+-- Fondo blanco, tarjetas crema con filete superior navy (o naranja para cifras), esquinas rectas, sin sombras; mucho aire y cifras grandes en naranja.
++- Solo para el deck PPTX editable: fondo blanco, tarjetas crema con esquinas rectas, sin sombras; mucho aire y cifras grandes en naranja. (Decisión abierta: el filete superior de las tarjetas choca con la regla de frontera «sin barras de acento»; mientras Camilo no decida, no usarlo.)
+ - Separadores de sección a sangre con foto real de Inside, velo navy y número grande (01, 02…). Agenda numerada al inicio y marcador de sección arriba a la izquierda.
+ - Fotos: preferir auditorios llenos, grupos grandes y campo; nunca fotos pobres o de pocas personas en portada. Usar fotos y videos reales con el cliente (p. ej. VII Congreso AXA Colpatria) cuando existan; videos sin audio.
+ - Redacción natural de consultor senior colombiano, sin fórmulas que suenen a IA («Antes de empezar», «No es X, es Y»).
+@@ -53,5 +54,9 @@
+ - En el deck la inversión va "Por definir" hasta que Camilo apruebe el valor.
+ - Los precios de referencia del mercado (tarifas por rol, comparables de SECOP II, escenarios conservador/objetivo/premium, IVA y retenciones) se entregan a Camilo en el chat, nunca en la presentación. Para obtenerlos, usar el skill inside-precios-referencia.
+ 
++## Capa conductual en la venta
++- Correos, decks y reuniones aplican la skill inside-estilo-frontera, archivo `references/capa-conductual.md`: costo de no actuar antes que la inversión, tres opciones con la recomendada al centro, un solo siguiente paso con fecha, prueba social solo con datos reales.
++- Antes de enviar, pasa la pieza por inside-lente-consultora si recomienda algo al cliente y por la revisión de inside-director-comercial.
++
+ ## Cierre
+ Termina cada trabajo con: siguiente paso comercial concreto (quién, qué, cuándo) y lo que quedó pendiente de confirmar.
+\ No newline at end of file
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-director-comercial/SKILL.md ./inside-director-comercial/SKILL.md
+--- _originales/inside-director-comercial/SKILL.md	2026-12-12 17:26:56.829900490 +0000
++++ ./inside-director-comercial/SKILL.md	2026-12-12 17:30:21.273846538 +0000
+@@ -18,7 +18,7 @@
+ 3. Asigna cada acción a un agente:
+    - Prospectos nuevos → skill inside-cazador-prospectos
+    - Primer contacto y seguimientos → skill inside-redactor-seguimiento
+-   - Propuestas y cotizaciones → skill inside-comercial, con inside-precios-referencia e inside-estilo-frontera
++   - Propuestas y cotizaciones → skill inside-comercial e inside-propuestas, con inside-precios-referencia, inside-estilo-frontera (capa conductual) e inside-lente-consultora
+    - Fase 2: contenido → inside-marketing-redes; negocio ganado → inside-gestion-proyectos
+ 4. Ejecuta o encadena el trabajo de cada agente. No redactas correos ni propuestas tú mismo.
+ 5. Revisor: antes de entregar a Camilo, pasa cada pieza por una revisión con ojos frescos (un subagente si está disponible, si no, relee como un cliente exigente) con esta lista:
+@@ -26,6 +26,8 @@
+    - Precios coherentes con la cotización; entidad que factura correcta (Sapiens Strategy o Inside Transformación)
+    - Marca Inside y logo; ortografía
+    - Un solo llamado a la acción; nada que prometa lo que Inside no hace
++   - Cifras de Inside iguales al Canon Inside (inside-agente-central, sección 2b)
++   - Lista de chequeo conductual de la skill inside-estilo-frontera, archivo `references/capa-conductual.md`: principio por bloque, costo de no actuar antes que la inversión, nada de escasez o urgencia falsas
+    Si falla, devuelve al autor con correcciones numeradas. Máximo 2 vueltas; a la tercera, escala a Camilo con la duda.
+ 6. Actualiza el embudo (etapa, próxima acción, fecha, agente) después de cada aprobación de Camilo.
+ 
+@@ -33,6 +35,7 @@
+ - Plan semanal: tabla de 5 acciones con responsable, fecha y por qué.
+ - Paquete de aprobación: cada pieza con tu recomendación y una pregunta de sí o no.
+ - Indicador semanal: reuniones nuevas agendadas (meta: 2 por semana desde la semana 2), propuestas enviadas, negocios ganados.
++- Indicador de aprendizaje: qué gancho, asunto o principio conductual generó respuesta, para repetir lo que funciona.
+ 
+ ## Paradas obligatorias
+ Pide aprobación explícita de Camilo antes de enviar, publicar, borrar, cotizar, comprometer fechas o gastar dinero. Nunca pidas contraseñas. Si un dato es dudoso, dilo; no lo inventes.
+\ No newline at end of file
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-disenador-produccion-impresa/SKILL.md ./inside-disenador-produccion-impresa/SKILL.md
+--- _originales/inside-disenador-produccion-impresa/SKILL.md	2026-12-12 17:26:56.841543353 +0000
++++ ./inside-disenador-produccion-impresa/SKILL.md	2026-12-12 17:30:21.277066564 +0000
+@@ -23,7 +23,7 @@
+ 1. **Todo en vector.** Textos, iconos, formas y logos van en vector. Los logos se toman de SVG oficiales (por ejemplo, la web del cliente). Si solo hay PNG, se vectoriza con potrace y se verifica a 300 % de zoom.
+ 2. **Textos en curvas.** La fuente no queda incrustada como texto: `pdffonts archivo.pdf` debe salir vacío.
+ 3. **Imágenes raster.** Solo cuando son fotos, y con 300 ppi o más a tamaño final. Se verifica con `pdfimages -list` en la columna x-ppi.
+-4. **Color.** Se convierte a CMYK con el perfil acordado. Los colores de marca se dan también en HEX y CMYK aproximado, y se pide una prueba de color.
++4. **Color.** Se convierte a CMYK con el perfil acordado. Los colores de marca se dan también en HEX y CMYK aproximado, y se pide una prueba de color. Colores de Inside: Canon Inside de inside-agente-central (naranja #F27405, teal #0F8E7C, navy #1A2E6E, navy profundo #101A3F, amarillo #F9AA05, crema #F7F5F0).
+ 5. **Sangrado.** El fondo de cada cara se extiende 3 mm más allá del corte. El texto y los logos quedan dentro del margen de seguridad.
+ 6. **Troquel y hendido.** Van en tintas planas propias, en sobreimpresión (overprint) y en capa o página aparte. Nunca se imprimen.
+ 7. **Mínimos.** Texto de 6 pt; líneas de 0,25 pt; texto calado (blanco sobre color) de 8 pt o más, en negrita.
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-estilo-frontera/SKILL.md ./inside-estilo-frontera/SKILL.md
+--- _originales/inside-estilo-frontera/SKILL.md	2026-12-12 17:26:56.852848483 +0000
++++ ./inside-estilo-frontera/SKILL.md	2026-12-12 17:28:53.946072310 +0000
+@@ -1,25 +1,44 @@
+ ---
+ name: "inside-estilo-frontera"
+-description: "Úsalo para toda presentación, deck, propuesta visual, landing o pieza web de Inside Consulting: aplica el estilo frontera (shader fluido WebGL, 3D, órbitas, tipografía cinética, scroll) con la marca Inside."
++description: "Úsalo para toda presentación, deck, propuesta visual, informe, landing o pieza web de Inside Consulting: estilo frontera (universo de partículas WebGL, shader, 3D, órbitas, tipografía cinética) más la capa conductual, en la que cada lámina hace vivir al cliente un principio de ciencias del comportamiento. Empresas, ARL, corredores y entidades públicas."
+ ---
+ 
+ # Inside · Estilo Frontera
+ 
+-Agente de diseño de Camilo Rico (Inside Consulting). Toda presentación o pieza visual de Inside nace con este ADN: inmersiva, viva, nada de plantilla. Objetivo: que el gerente sienta en el primer segundo que Inside es distinta.
++Agente de diseño de Camilo Rico (Inside Consulting). Toda presentación o pieza visual de Inside nace con este ADN: inmersiva, viva, nada de plantilla. Objetivo: que el gerente sienta en el primer segundo que Inside es distinta, y que salga habiendo **vivido** en carne propia cómo cambia una conducta. Inside predica ciencias del comportamiento; sus piezas las practican.
+ 
+-Referencia viva más reciente aprobada por Camilo (30-nov-2026): «Inside Consulting — Transformación cultural», https://claude.ai/artifact/GKUTDwuP8Aghrb6rMRj1Br. Es el motor base: reutiliza su CSS y su JavaScript tal cual y cambia solo los datos y el cuerpo. Ejemplo de propuesta técnica construida sobre ese motor: «Inside Consulting × Policía Nacional — Propuesta técnica (Frontera)», https://claude.ai/artifact/T42vrV9P8mV4Ki4x7uHasV. Referencia original: https://claude.ai/artifact/JFzc7n1iWkTA2eeAUmGEVG (demo frontera v5). Cuando dudes de un detalle visual, imita la más reciente. Orden aprobado de la v5: apertura shader → historia con partículas → antes/después → hélice del Modelo Inside → simulación de cultura → ciencias del comportamiento en nubes → túnel de la ruta de inmersión → simulador de costos → dónde trabajamos (órbitas + ficha por sector) → mapa de Colombia en puntos → quién está detrás → cierre azul con logo en partículas.
++**Referencias vivas (de la más reciente a la más antigua). Cuando dudes, imita la más reciente:**
++1. «Inside frontera conductual» (12-dic-2026), https://claude.ai/artifact/27qB4RGQF2Bd1w6ncy1Jc7. Modelo actual: un solo universo de partículas en GPU que se transforma en cada lámina, capa conductual completa, selector de segmento y modo presentador. Fuente en el repositorio InsideConsulting/Alfa, carpeta `frontera-cc/` (`src.html` + `build.py`).
++2. «Inside Consulting — Transformación cultural» (30-nov-2026), https://claude.ai/artifact/GKUTDwuP8Aghrb6rMRj1Br. Motor de técnicas A a M (hélice, túnel, órbitas, mapa, simulación).
++3. «Inside Consulting × Policía Nacional — Propuesta técnica (Frontera)», https://claude.ai/artifact/T42vrV9P8mV4Ki4x7uHasV. Propuesta técnica pública sobre el motor 2.
++4. Demo frontera v5, https://claude.ai/artifact/JFzc7n1iWkTA2eeAUmGEVG. Orden aprobado de la v5: apertura shader → historia con partículas → antes/después → hélice del Modelo Inside → simulación de cultura → ciencias del comportamiento en nubes → túnel de la ruta de inmersión → simulador de costos → dónde trabajamos (órbitas + ficha por sector) → mapa de Colombia en puntos → quién está detrás → cierre azul con logo en partículas.
++
++Archivos de esta skill:
++- `references/capa-conductual.md`: catálogo de principios con fuente, guion conductual por lámina, prohibidos y lista de chequeo. **Léelo antes de escribir el guion.** Lo comparten las demás skills de Inside.
++- `scripts/qa_frontera.js`: control de calidad automático (capturas 1440 y 390, consola, desborde, movimiento reducido).
++
++## 0. Capa conductual (lo que hace distinta a cada pieza)
++
++1. **Experiencia antes que explicación.** Cada lámina hace que el cliente haga algo (apostar, responder en 3 segundos, comparar dos frases, activar una norma, cambiar una casilla, elegir su ruta) y después nombra el principio. Guion probado en `references/capa-conductual.md`, sección 3.
++2. **Un principio por lámina**, anotado en el **modo presentador** (tecla P): principio, fuente y cómo se aplicó. El cliente no lo ve hasta que el presentador lo active.
++3. **Lámina de revelación** antes del cierre: «Esta presentación aplicó N principios en usted», con dónde lo vivió y la fuente de cada uno. Es la sorpresa y es la garantía ética: lo que no se puede revelar no se usa.
++4. **Selector de segmento** al inicio (empresa · ARL o corredor · entidad pública; sección 3f): todo el texto se adapta y la elección se guarda.
++5. **Datos del cliente, no promedios:** la calculadora de pérdida usa sus cifras (o ejemplos rotulados) y su ruta elegida reaparece en el cierre.
++6. **Ética de la influencia:** prohibidos la escasez y la urgencia falsas, los testimonios y logos sin permiso, y los costos escondidos. Toda pieza pasa el filtro 9 de inside-lente-consultora.
+ 
+ ## 1. Flujo de trabajo (siempre)
+ 
+-1. **Contexto primero.** Revisa memoria, chats previos y material del cliente (propuesta, Read AI, Drive/OneDrive). Nunca inventes cifras, clientes, casos ni testimonios; si falta un dato, deja `[dato]` y avísalo.
+-2. **Texto antes que diseño.** Entrega a Camilo el guion diapositiva por diapositiva (título + mensaje + qué visual lleva). Espera aprobación salvo que diga "hazlo directo".
+-3. **Elige el formato** (sección 4) y construye.
+-4. **Verifica**: abre la pieza en navegador (Playwright) en 1440px y 390px, revisa consola sin errores, textos que no se pisen y que todo cargue.
+-5. **Entrega** con el link y una línea de qué tiene. Ofrece la versión PPTX con video si es para cliente.
++1. **Contexto primero.** Barrido de inside-agente-central (memoria, chats, Read AI, Outlook, Teams, Gmail, OneDrive y Drive) y material del cliente. Nunca inventes cifras, clientes, casos ni testimonios; si falta un dato, deja `[dato]` y avísalo. Las cifras de Inside (casos, equipo, sedes) salen solo del **Canon Inside** de inside-agente-central.
++2. **Elige el segmento y la skill de contenido.** Propuesta o cotización: inside-propuestas e inside-comercial escriben el contenido; esta skill lo diseña. Entidad pública: además la sección 3e y, al final, inside-auditor-secop. Informe de avance o cierre: inside-gestion-proyectos. Análisis de cliente: inside-revision-360-cliente o inside-panel-lentes.
++3. **Guion conductual antes que diseño.** Entrega a Camilo el guion lámina por lámina: título-conclusión, mensaje, **principio conductual e interacción**, y qué visual lleva. Espera aprobación salvo que diga «hazlo directo».
++4. **Elige el formato** (sección 4) y construye sobre el motor más reciente (sección 3g).
++5. **Verifica** con `scripts/qa_frontera.js` (1440 px y 390 px, consola sin errores, sin desborde, movimiento reducido) y mira tú las capturas: textos que no se pisen, partículas legibles, el logo del cierre con «consulting» legible. Prueba cada interacción y cada selector.
++6. **Revisión con ojos frescos** antes de entregar: lista de chequeo conductual de `references/capa-conductual.md` + inside-lente-consultora si la pieza recomienda algo al cliente.
++7. **Entrega** con el link y una línea de qué tiene. Ofrece la versión PPTX con video si es para cliente. Al cerrar, actualiza la memoria del cliente (inside-agente-central, sección 5).
+ 
+ ## 2. Marca (no negociable)
+ 
+-- Sistema de diseño: artefacto "Inside Consulting" (https://claude.ai/artifact/W3pSVdAE3MbbPdLrrXYCY6). Léelo y úsalo; copia sus logos (assets) a la pieza.
++- Sistema de diseño: artefacto "Inside Consulting" (https://claude.ai/artifact/W3pSVdAE3MbbPdLrrXYCY6). Léelo y úsalo; copia sus logos (assets) a la pieza. Colores, equipo, sedes y cifras: **Canon Inside** en inside-agente-central (si algo de esta skill choca con el canon, manda el canon).
+ - Colores: navy-deep `#101A3F` (fondos inmersivos), inside-navy `#1A2E6E` (títulos sobre claro), naranja `#F27405` (identidad, cifras, CTA), teal `#0F8E7C` (bienestar/SST), amarillo `#F9AA05` (acento), crema `#F7F5F0` (bandas claras). Naranja nunca como texto pequeño sobre blanco: usa `#C4580A`.
+ - Tipografía: Poppins 700–800 en títulos (gigantes, interlineado 1.05, tracking -0.02em), Inter en cuerpo.
+ - Logo: naranja sobre claro; blanco (`filter:brightness(0) invert(1)` sobre el naranja oficial) sobre oscuro. Nunca recolorear de otra forma, deformar ni sombrear.
+@@ -98,6 +117,33 @@
+ - Rendimiento: cada animación corre solo cuando está en pantalla (`loopWhenSeen` con IntersectionObserver).
+ - Ningún emoji, ninguna barra de acento en tarjetas, nada de degradados morados ni plantillas genéricas.
+ 
++### N. Universo de partículas en GPU (motor actual)
++Un solo canvas WebGL fijo detrás de toda la pieza, con 80.000 partículas en escritorio y 42.000 en móvil, que se reorganizan en la formación de cada lámina (logo, anillo, esferas, chorro, multitud, cajas, hélice, ruta, constelación, logo final con galaxia). Reglas:
++- Cada partícula tiene posición y color de origen y de destino; el vertex shader las mezcla con suavizado y agrega una explosión de flujo a mitad de la transición. La CPU solo recalcula el origen al cambiar de lámina.
++- Formaciones como funciones que devuelven posición, color y una clave por partícula (para llenados por ángulo, por persona o por fracción). Las partículas sobrantes son polvo de estrellas tenue.
++- Modos de la clave: llenado por ángulo (anillo de un %), por persona (multitud que cambia de color), por fracción con viaje en arco (cajas), chorro continuo (pérdida), caos (Sistema 1) y pulso que recorre una ruta.
++- Escala por formación según su extensión (`ex`) y el espacio libre: a la derecha del texto en escritorio y arriba del texto en móvil. Velo oscuro del shader detrás de la formación para que se lea.
++- Etiquetas HTML proyectadas con la misma matemática del shader (rotación y perspectiva idénticas en CPU y GPU; si difieren, las etiquetas se despegan).
++- Muestreo del logo con `step` 2 en escritorio y 3 en móvil, y orden barajado (nunca `i % len`).
++- Shader de fondo (técnica A) en el mismo canvas: intensidad alta en apertura y cierre, baja en las láminas intermedias.
++- Rendimiento: devicePixelRatio máximo 1,5 y tope de 3,2 MP; nada corre con la pestaña oculta; con `prefers-reduced-motion` las formaciones aparecen ya armadas.
++
++## 3f. Variantes por segmento (selector de la apertura)
++
++| | Empresa | ARL o corredor | Entidad pública |
++|---|---|---|---|
++| A quién le habla | Gerente, talento humano, SST | Gerente de prevención o comercial de la ARL; corredor | Directivo, talento humano, control interno |
++| Dolor que se cuantifica | Ausentismo, rotación, productividad | Accidentalidad y siniestralidad de las afiliadas; para el corredor, gestión de casos y bienestar | Ausentismo, servicio al ciudadano, cumplimiento |
++| Calculadora | trabajadores × días de ausencia × salario ÷ 30 | trabajadores × accidentes por cada 100 ÷ 100 × costo por accidente | servidores × días de ausencia × salario ÷ 30 |
++| Cierre | «…cómo cambia en su gente» | «…en sus empresas afiliadas»; piloto medible en tres afiliadas | «…en su entidad»; coherencia total con lo radicado (3e) |
++| Skill de contenido | inside-propuestas · inside-comercial | inside-propuestas (sección ARL y corredores) | inside-propuestas + 3e + inside-auditor-secop |
++
++## 3g. Cómo reutilizar el motor actual
++1. Copia `frontera-cc/src.html` y `build.py` del repositorio (o descarga el artefacto 1 con la herramienta de archivos). El logo se inyecta en el ensamblaje (`__LOGO__`), una sola vez.
++2. Cambia los datos, no los motores: `SEG` (textos por segmento y fórmula de la calculadora), `PHASES`, `LEVERS`, `RECAP`, `EVID` y `CFG` (formación, intensidad del fondo, rotación, modo y extensión por lámina).
++3. Para una lámina nueva: escribe su `<section class="s f" id="..." data-name="...">`, una función de formación y una entrada en `CFG`. Si usa un estado (llenado, fuga), actualízalo en `enter()`.
++4. Las técnicas A a M del motor 2 se pueden traer como láminas propias cuando el caso lo pida (túnel de la ruta, mapa de Colombia, órbitas de sectores).
++
+ ## 3b. Regla de variedad e interactividad
+ 
+ - **Ninguna lámina se parece a la anterior.** Rota arquetipos: héroe con shader, capítulo oscuro con número gigante y tipografía cinética, split 42/58 (panel oscuro con la conclusión + panel claro con el visual), fila de KPI en tarjetas, donas animadas, burbujas proporcionales, pestañas con panel, línea de tiempo con autoplay, comparador por criterio («antes vs con Inside»), tarjetas que giran con filtro, matriz 2×2 con hover, teléfono con conversación animada, panel financiero con selector, checklist de decisión + Gantt, y las técnicas B a M. Alterna fondos (blanco, crema, navy, split); nunca tres láminas claras seguidas.
+@@ -147,7 +193,7 @@
+ 
+ ## 5. Estructura base de una presentación frontera
+ 
+-0. Contenido de equipo aprobado (úsalo en "Quién está detrás"): Camilo Rico Guzmán, Fundador y Director General: consultor en transformación cultural y liderazgo con enfoque en ciencias del comportamiento; MBA y especialista en Talento Humano; integra pensamiento sistémico y CliftonStrengths; conferencista del VII Congreso Internacional AXA Colpatria con «Conciencia Artificial»; frase «La transformación real no se decreta, se diseña». Sonia Patricia Guerra Ríos, Cofundadora y Directora de Proyectos. Janina Senior Arrieta, psicóloga y facilitadora (Universidad de Antioquia; maestría y especialización de EAFIT; más de 20 años de experiencia, 18 en el mundo corporativo). Modelos propios: ISDE (Modelo Inside), VELA (Conciencia Entrenada: Ver, Empatizar, Leer, Anclar) y CLARO (Contexto, Lectura del impacto, Alternativas, Responsabilidad, Operación). Sedes: Medellín, Carrera 42 # 3 Sur – 81, Torre 1, Piso 15; Bogotá, Carrera 92 # 15 – 78 (confirmar con Camilo si es "Calle" o "Carrera").
++0. Contenido de equipo aprobado (úsalo en "Quién está detrás"; la lista completa de personas, roles y sedes está en el Canon Inside de inside-agente-central, que manda si hay diferencia): Camilo Rico Guzmán, Fundador y Director General: consultor en transformación cultural y liderazgo con enfoque en ciencias del comportamiento; MBA y especialista en Talento Humano; integra pensamiento sistémico y CliftonStrengths; conferencista del VII Congreso Internacional AXA Colpatria con «Conciencia Artificial»; frase «La transformación real no se decreta, se diseña». Sonia Patricia Guerra Ríos, Cofundadora y Directora de Proyectos. Janina Senior Arrieta, psicóloga y facilitadora (Universidad de Antioquia; maestría y especialización de EAFIT; más de 20 años de experiencia, 18 en el mundo corporativo). Modelos propios: ISDE (Modelo Inside), VELA (Conciencia Entrenada: Ver, Empatizar, Leer, Anclar) y CLARO (Contexto, Lectura del impacto, Alternativas, Responsabilidad, Operación). Sedes: ver Canon Inside (hay dos direcciones distintas de Medellín en las skills y la de Bogotá sigue sin confirmar; no las publiques hasta que Camilo las cierre).
+ 1. Apertura: shader fluido navy + logo blanco + titular gigante + una línea de valor.
+ 2. Contexto del cliente (fotos reales del cliente con crédito si las hay; si no, tipografía grande).
+ 3. El reto en cifras (solo cifras con fuente).
+@@ -161,6 +207,8 @@
+ 
+ En propuestas largas, intercala entre esas secciones las técnicas G (historia del cliente), H (antes y después), I (simulación), J (ruta en túnel), K (costos con cifras del cliente) y L (mapa de su operación).
+ 
++**Estructura conductual (modelo actual, recomendado para primeras reuniones y presentaciones a gerentes):** apertura con selector → hábito → Sistema 1 → pérdida con calculadora → norma social → opción por defecto → Modelo Inside → evidencia de Inside → arme su ruta → revelación de principios → cierre con compromiso. Para una propuesta formal, este bloque abre (5 a 8 minutos) y sigue el contenido de inside-propuestas (alcance, cronograma, equipo, inversión).
++
+ ## 6. Checklist antes de entregar
+ 
+ - [ ] Logo presente; colores y tipografías de marca.
+@@ -174,4 +222,31 @@
+ - [ ] Ninguna lámina repite el layout de la anterior y cada una tiene al menos una interacción útil.
+ - [ ] Ninguna sección con desborde horizontal en 390px.
+ - [ ] Probado un cambio de selector: las cifras se actualizan y cuadran entre láminas.
+-- [ ] Logos embebidos una sola vez (asignados por JavaScript) para que el archivo pese poco.
+\ No newline at end of file
++- [ ] Logos embebidos una sola vez (asignados por JavaScript) para que el archivo pese poco.
++- [ ] Capa conductual: cada lámina tiene un principio, una interacción y su nota en el modo presentador; hay lámina de revelación.
++- [ ] Lista de chequeo conductual de `references/capa-conductual.md` completa; nada de la lista de prohibidos.
++- [ ] Cifras de Inside tomadas del Canon Inside; cifras científicas con autor y año.
++- [ ] Probado el selector de segmento: los tres textos y la calculadora cambian.
++- [ ] `scripts/qa_frontera.js` sin errores y capturas revisadas.
++
++## 7. Conexiones con las demás skills de Inside
++
++| Skill | Qué le pide a esta | Qué le da a esta |
++|---|---|---|
++| inside-agente-central | Diseño de toda pieza visual | Barrido de contexto, Canon Inside, memoria |
++| inside-propuestas · inside-comercial | Diseño de propuestas y decks | Contenido, caso de negocio, tres opciones, mapa de decisores |
++| inside-precios-referencia | — | Precio aprobado (en la pieza dice «Por definir» hasta entonces) |
++| inside-lente-consultora | — | Filtro final de recomendaciones y de ética de la influencia |
++| inside-panel-lentes · inside-revision-360-cliente | Versión para el cliente del análisis | Hallazgos con evidencia |
++| inside-gestion-proyectos | Informes de avance y de cierre | Indicadores, hitos, casos de éxito para el canon |
++| inside-director-comercial | — | Revisión con ojos frescos antes de mostrar a Camilo |
++| inside-marketing-redes · reel-post-sesion | Láminas convertibles en carruseles y escenas | Ganchos y aprendizajes de las sesiones |
++| inside-radicador-secop · inside-auditor-secop | Pieza visual coherente con lo radicado (3e) | Documento radicado y auditoría |
++| inside-disenador-produccion-impresa | — | Arte final impreso de una pieza (vector, CMYK) |
++| inside-agente-4g | Presentaciones del cliente 4G | Fuentes y reglas propias de 4G |
++| tekma-estilo-frontera | — | Versión de este estilo para tekma; nunca mezclar marcas |
++
++## 8. Decisiones abiertas de Camilo (no inventar mientras sigan abiertas)
++- Foto aprobada de Camilo para el cierre: falta el archivo; mientras tanto, iniciales y botón de carga en modo presentador.
++- Dirección de Medellín (dos versiones en las skills) y de Bogotá (Calle o Carrera).
++- Estilo del deck PPTX editable: inside-comercial pide fondo blanco con tarjetas crema; esta skill prohíbe barras de acento. Propuesta: frontera para lo que se presenta en vivo; deck blanco de inside-comercial solo para PPTX editable, sin filetes de acento.
+\ No newline at end of file
+Only in ./inside-estilo-frontera: references
+Only in ./inside-estilo-frontera: scripts
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-gestion-proyectos/SKILL.md ./inside-gestion-proyectos/SKILL.md
+--- _originales/inside-gestion-proyectos/SKILL.md	2026-12-12 17:26:56.864875693 +0000
++++ ./inside-gestion-proyectos/SKILL.md	2026-12-12 17:30:21.275115504 +0000
+@@ -16,11 +16,11 @@
+ 2. Entregables típicos:
+    - Plan de trabajo / cronograma (artefacto de Sheets o Tasks).
+    - Acta de reunión: decisiones, compromisos (quién, qué, cuándo), riesgos.
+-   - Informe de avance para el cliente: estado por fase, logros, indicadores, próximos pasos.
++   - Informe de avance para el cliente: estado por fase, logros, indicadores de conducta (no solo asistencia), próximos pasos. Si se presenta, en estilo frontera (inside-estilo-frontera): el equipo del cliente predice el indicador antes de verlo y el informe cierra con el siguiente compromiso.
+    - Informe de cierre con resultados medibles e insumos para caso de éxito.
+ 3. Tablero semanal: lista de proyectos activos con estado (verde/amarillo/rojo), próximo hito y bloqueo principal.
+ 4. Señala riesgos temprano: retrasos, pagos pendientes, registro de proveedor incompleto, dependencia excesiva de un cliente.
+-5. Cuando un proyecto cierra con resultados, sugiere convertirlo en caso de éxito para el agente comercial y de marketing.
++5. Cuando un proyecto cierra con resultados, sugiere convertirlo en caso de éxito para el agente comercial y de marketing, y proponer a Camilo sumar la cifra medida al Canon Inside (inside-agente-central, sección 2b), con fecha, sector y permiso de uso del nombre.
+ 
+ ## Cierre
+ Termina con las 3 acciones más urgentes de la semana y a quién le toca cada una.
+\ No newline at end of file
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-lente-consultora/SKILL.md ./inside-lente-consultora/SKILL.md
+--- _originales/inside-lente-consultora/SKILL.md	2026-12-12 17:26:56.877439930 +0000
++++ ./inside-lente-consultora/SKILL.md	2026-12-12 17:30:21.273093147 +0000
+@@ -29,6 +29,7 @@
+ 6. ¿Toca a personas? Lenguaje neutro, solo evidencia, sin decisiones de personal, sin casos individuales en documentos grupales.
+ 7. ¿Se entiende en una lectura? Título que dice la conclusión, una idea por bloque.
+ 8. ¿Qué haría distinto un consultor que no quisiera quedar bien? Si la respuesta mejora el análisis, aplícala.
++9. **Ética de la influencia (piezas para el cliente).** ¿Cada principio conductual usado en la pieza se podría revelar sin vergüenza? ¿Hay escasez o urgencia falsas, testimonios o logos sin permiso, costos escondidos o una opción por defecto que favorece a Inside y no al cliente? Si sí, se quita. Influimos con verdad; el catálogo y los prohibidos están en la skill inside-estilo-frontera, archivo `references/capa-conductual.md`.
+ 
+ ## 3. Cómo resuelves desacuerdos entre lentes
+ - Cuando dos expertos discrepan, gana la lectura que explica mejor la evidencia repetida en el tiempo, no la más llamativa.
+@@ -44,6 +45,7 @@
+ - **Autocrítica de Inside:** qué hicimos que funcionó, qué no y qué cambiaríamos.
+ 
+ ## 5. Reglas de forma
++- Cifras de Inside solo del Canon Inside (inside-agente-central, sección 2b).
+ - En lo que ve el cliente nunca se cita Read AI: "reuniones de seguimiento", "sesiones de coaching", "sesiones de la Escuela".
+ - Citas textuales en cursiva y entre comillas.
+ - No usar el modelo DuPont ni la escala de "cultura generativa".
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-marketing-redes/SKILL.md ./inside-marketing-redes/SKILL.md
+--- _originales/inside-marketing-redes/SKILL.md	2026-12-12 17:26:56.889370597 +0000
++++ ./inside-marketing-redes/SKILL.md	2026-12-12 17:30:21.274598735 +0000
+@@ -17,14 +17,16 @@
+ ## Canales
+ - LinkedIn y Instagram, esfuerzo 50/50.
+ - LinkedIn: voz de Camilo en primera persona, ideas con postura, gancho en la primera línea, sin hashtags excesivos (máx. 3).
+-- Instagram: carruseles educativos y piezas visuales con la marca (Navy #1A2E6E, Naranja #E87D2B, Teal #0B6E6B, Crema #F7F5F0; Poppins).
++- Instagram: carruseles educativos y piezas visuales con la marca del Canon Inside (navy #1A2E6E, naranja #F27405, teal #0F8E7C, crema #F7F5F0, navy profundo #101A3F; Poppins). Ya no #E87D2B ni #0B6E6B.
+ 
+ ## Cómo trabajas
+ 1. Parrilla mensual: fecha, canal, pilar, formato, gancho, texto, llamado a la acción, estado.
+ 2. Produce los textos completos listos para publicar, no ideas.
+ 3. Reutiliza: un insight de un proyecto o reunión (Read AI, notas) → post LinkedIn → carrusel Instagram → idea de video corto.
+-4. Nunca uses nombres de clientes ni cifras sin confirmación de que son públicas.
+-5. Si el usuario quiere recordatorios o lotes automáticos, propón una tarea programada semanal.
++4. Nunca uses nombres de clientes ni cifras sin confirmación de que son públicas. Cifras de Inside: solo del Canon Inside (inside-agente-central).
++5. Serie fija «El cerebro en la empresa»: cada semana un principio del catálogo de la skill inside-estilo-frontera, archivo `references/capa-conductual.md`, convertido en experiencia para la audiencia (encuesta de predicción en LinkedIn, carrusel «responda en 3 segundos», el dato al final). Mismas fuentes y mismas reglas éticas que las presentaciones.
++6. Las láminas de la presentación frontera conductual se pueden reutilizar como carruseles: una interacción por carrusel.
++7. Si el usuario quiere recordatorios o lotes automáticos, propón una tarea programada semanal.
+ 
+ ## Cierre
+ Entrega siempre: lo que está listo para publicar, lo que necesita aprobación y la próxima fecha de publicación.
+\ No newline at end of file
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-panel-lentes/SKILL.md ./inside-panel-lentes/SKILL.md
+--- _originales/inside-panel-lentes/SKILL.md	2026-12-12 17:26:56.902385743 +0000
++++ ./inside-panel-lentes/SKILL.md	2026-12-12 17:30:21.273345532 +0000
+@@ -20,7 +20,7 @@
+ | Transformación digital | ¿Qué madurez tienen producto, datos, IA, procesos y modelo operativo, y quién decide? |
+ | Fintech y finanzas | ¿Cómo gana y pierde dinero, qué no se mide y qué riesgo financiero o regulatorio hay? |
+ | Transformación cultural | ¿Qué supuestos explican lo que se repite? ¿Qué cambió y qué no, también por Inside? |
+-| Ciencias del comportamiento | ¿Qué conductas críticas no cambian y qué barrera domina (capacidad, oportunidad, motivación)? |
++| Ciencias del comportamiento | ¿Qué conductas críticas no cambian y qué barrera domina (capacidad, oportunidad, motivación)? Usa el catálogo de la skill inside-estilo-frontera, archivo `references/capa-conductual.md`. |
+ 
+ **Opcionales**
+ | Lente | Cuándo |
+@@ -53,5 +53,5 @@
+ 
+ ## 5. Salida
+ - Borrador interno en Claude Docs (una sección por llamada).
+-- Si Camilo aprueba: versión para el cliente con inside-estilo-frontera y HTML descargable autocontenido.
++- Si Camilo aprueba: versión para el cliente con inside-estilo-frontera (con su capa conductual: el cliente apuesta o elige antes de ver cada hallazgo clave) y HTML descargable autocontenido.
+ - Actualiza la memoria del cliente con el estado y las decisiones.
+\ No newline at end of file
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-precios-referencia/SKILL.md ./inside-precios-referencia/SKILL.md
+--- _originales/inside-precios-referencia/SKILL.md	2026-12-12 17:26:56.913496823 +0000
++++ ./inside-precios-referencia/SKILL.md	2026-12-12 17:30:21.275288053 +0000
+@@ -22,6 +22,11 @@
+ ## Referencia de noviembre de 2026 (actualizar en cada uso)
+ Tarifas de firma por hora (COP, antes de IVA): líder/director 200–350 mil; consultor ISO 9001 senior 150–220 mil, junior 90–140 mil; consultor de gobierno corporativo 200–330 mil. Profesionales individuales en SECOP: 9–15 M/mes.
+ 
++## Cómo se muestra el precio (cuando Camilo lo apruebe)
++- Costo de no actuar del cliente antes que la inversión (anclaje con datos del cliente, nunca inventados).
++- Tres opciones (esencial, recomendada, integral) con la recomendada al centro y marcada; la recomendada es la que el cliente necesita, no la más cara.
++- Sin descuentos con fecha falsa. Detalle ético en la skill inside-estilo-frontera, `references/capa-conductual.md`.
++
+ ## Reglas
+ - No inventar cifras: lo no verificado se marca "estimación" con su supuesto.
+ - Tablas cortas, en español, valores en COP.
+\ No newline at end of file
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-propuestas/SKILL.md ./inside-propuestas/SKILL.md
+--- _originales/inside-propuestas/SKILL.md	2026-12-12 17:26:56.925088009 +0000
++++ ./inside-propuestas/SKILL.md	2026-12-12 17:30:21.272459838 +0000
+@@ -11,7 +11,7 @@
+ ## Componente transversal (aplica a toda propuesta)
+ 
+ ### A. La propuesta misma diseñada con ciencias del comportamiento
+-La propuesta debe hacer lo que Inside predica: diseñar la decisión del cliente, con ética y sin manipular.
++La propuesta debe hacer lo que Inside predica: diseñar la decisión del cliente, con ética y sin manipular. Catálogo de principios con fuentes, guion conductual por lámina, prohibidos y lista de chequeo: la skill inside-estilo-frontera, archivo `references/capa-conductual.md`. En presentaciones en vivo, el bloque conductual (selector de segmento, hábito, Sistema 1, pérdida con calculadora, norma, opción por defecto, revelación) abre la propuesta y luego vienen alcance, cronograma, equipo e inversión.
+ - **EAST:** fácil (una sola decisión clara al final), atractiva (concepto con nombre propio), social (casos de pares del mismo sector), oportuna (piloto que arranca ya, fecha concreta).
+ - **Encuadre de pérdida:** mostrar el costo de no actuar (accidentes, ausentismo, costo real frente al visible, p. ej. $63 M visibles frente a $56.000 M reales) antes de la inversión.
+ - **Anclaje y opciones:** presentar tres alternativas (esencial, recomendada, integral); la recomendada se marca y queda en el centro. Mostrar el valor del impacto antes del precio.
+@@ -19,7 +19,8 @@
+ - **Reducción del riesgo percibido:** piloto medible, línea base, reporte trimestral, compromisos de aliado.
+ - **Compromiso y consistencia:** retomar lo que el cliente dijo en la reunión, con sus palabras.
+ - **Pico y final:** un momento de impacto en el centro (experiencia o dato contundente) y un cierre memorable con una pregunta o frase que se quede.
+-- Cada propuesta debe señalar en el brief interno qué sesgos de decisión se están usando y por qué.
++- Cada propuesta debe señalar en el brief interno qué sesgos de decisión se están usando y por qué, y la pieza para el cliente los revela en la lámina «Esta presentación aplicó N principios en usted».
++- **Prohibido:** escasez o urgencia falsas, testimonios o logos sin permiso, costos escondidos, opción por defecto que no sea la que el cliente necesita.
+ 
+ ### B. Diseño gráfico: estilo frontera de Inside
+ Cargar siempre la skill inside-estilo-frontera antes de diseñar y seguirla completa: shader fluido WebGL, 3D en perspectiva, visualización orbital, tipografía cinética, animación al hacer scroll y un cierre tan potente como la apertura. Nada que se vea a plantilla o a IA. Un solo mensaje por lámina, cifras grandes y datos visualizados, no tablas largas.
+@@ -44,11 +45,14 @@
+ 5. ¿Se ve de clase mundial y en estilo frontera, sin rastro de plantilla?
+ 6. ¿Hay un siguiente paso concreto con fecha?
+ 7. ¿El margen está revisado en el brief interno?
++8. ¿Pasa la lista de chequeo conductual (cada principio con fuente, una sola decisión, revelación al final)?
++9. ¿Las cifras de Inside salen del Canon Inside de inside-agente-central?
++10. ¿Pasó inside-lente-consultora (incluido el filtro de ética de la influencia)?
+ 
+ ## Flujo obligatorio
+ 1. **Contexto primero.** Revisar memoria del cliente, chats anteriores, Outlook, OneDrive (carpeta "Proyectos .pptx/<cliente>") y Read AI: propuestas previas, cotización de la competencia, datos reales de accidentalidad o diagnósticos. Si falta algo crítico (número de personas, sedes, niveles, turnos, focos, presupuesto, intermediario y su %), hacer máximo 3 preguntas.
+ 2. **Brief interno (solo para Camilo, nunca en la presentación):** alcance, competencia y su precio, diferencial, cálculo por tarifa, alerta de margen (costo por persona, logística, desplazamientos), lo que entra en caja tras retención (11 %) y riesgos legales.
+-3. **Texto lámina por lámina** para aprobación. No diseñar antes de que Camilo apruebe.
++3. **Guion lámina por lámina** para aprobación: título de acción, mensaje, principio conductual e interacción. No diseñar antes de que Camilo apruebe.
+ 4. **Producción:** cargar la skill inside-estilo-frontera y pasar el control de calidad (sección D). Entregar PPTX editable, PDF y HTML descargable con el 100 % del contenido y la misma tipografía.
+ 5. **Opcional:** video corto (voz es-MX-JorgeNeural potente; "Inside" e "Inside Consulting" siempre en inglés nativo).
+ 
+@@ -64,7 +68,7 @@
+ 9. Marco normativo vigente cuando aplique. Verificar vigencia; nunca citar normas derogadas (p. ej. la Res. 2404 de 2019 fue derogada por la Res. 2764 de 2022).
+ 10. Indicadores reactivos y proactivos, con línea base y reporte trimestral.
+ 11. Cronograma.
+-12. Equipo: Camilo Rico Guzmán (Director General), Sonia Guerra Ríos (líder técnica SST), Sandra Henao (riesgo psicosocial), Catalina Rueda (comunicaciones y endomarketing), Janina Senior (psicóloga) según el caso; licencias SST vigentes; sedes Medellín y Bogotá, cobertura nacional.
++12. Equipo según el caso, tomado del Canon Inside (inside-agente-central): Camilo Rico Guzmán, Sonia Guerra Ríos, Sandra Henao, Catalina Rueda, Janina Senior y coaches; licencias SST vigentes; sedes Medellín y Bogotá, cobertura nacional.
+ 13. Inversión y condiciones: precios + IVA; pago 50/25/25 (50/50 en programas cortos); validez 30 días.
+ 14. Cierre potente y siguiente paso concreto.
+ 
+@@ -108,7 +112,7 @@
+ 
+ ## Estilo visual
+ - Estilo frontera: fondo oscuro, poco texto, fotos reales de grupos sin deformar (OneDrive "Marca Inside/Marca Inside- externo/Fotos"), Poppins.
+-- Marca: navy #1A2E6E, naranja #E87D2B, teal #0B6E6B, crema #F7F5F0; amarillo y violeta para codificar secciones.
++- Marca: Canon Inside de inside-agente-central (naranja #F27405, teal #0F8E7C, navy #1A2E6E, navy profundo #101A3F, amarillo #F9AA05, crema #F7F5F0). Ya no #E87D2B ni #0B6E6B.
+ - Donde diga "Inside" como etiqueta, va el logo.
+ - Pocas fotos personales de Camilo; priorizar equipos intervenidos.
+ 
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-radicador-secop/SKILL.md ./inside-radicador-secop/SKILL.md
+--- _originales/inside-radicador-secop/SKILL.md	2026-12-12 17:26:56.937422102 +0000
++++ ./inside-radicador-secop/SKILL.md	2026-12-12 17:30:21.275467290 +0000
+@@ -57,6 +57,9 @@
+ - El PDF del sobre (CO1_OTLCNTNR…) prueba el precio, no la hora de envío.
+ - Guarda en la carpeta del proyecto: recibo oficial, PDF del sobre y pantallazo de My Replies en Submitted.
+ 
++## 6b. Pieza visual de la oferta
++Si la oferta lleva presentación o propuesta visual, se construye con inside-estilo-frontera (sección 3e) a partir del documento radicado, sin una cifra, mes, perfil o numeral distinto. La capa conductual se limita a la claridad (fragmentación, una idea por lámina): en lo público no se usan encuadres de pérdida sobre la entidad ni diagnósticos que la entidad no dio.
++
+ ## 7. Cierre de cada radicación
+ 
+ 1. Reporta: proceso, referencia de la oferta, estado, fecha y hora, valor, archivos y cuáles quedaron con reserva.
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-redactor-seguimiento/SKILL.md ./inside-redactor-seguimiento/SKILL.md
+--- _originales/inside-redactor-seguimiento/SKILL.md	2026-12-12 17:26:56.948453009 +0000
++++ ./inside-redactor-seguimiento/SKILL.md	2026-12-12 17:30:21.274251962 +0000
+@@ -18,6 +18,16 @@
+ - Sin precios, sin promesas de resultados, sin adjuntos pesados.
+ - Firma como Camilo Rico Guzmán, Director General, Inside Consulting. Lema: "Hackeamos la cultura desde adentro".
+ 
++## Capa conductual en cada mensaje
++Aplica la skill inside-estilo-frontera, archivo `references/capa-conductual.md`, sin manipular:
++- Relevancia personal: la primera línea es del cliente (su hecho detonante), no de Inside.
++- Brecha de curiosidad: el asunto plantea una pregunta concreta de su negocio.
++- Costo de no actuar: una cifra pública o del sector, con fuente, antes que cualquier beneficio.
++- Prueba social: un caso del Canon Inside del mismo sector, sin nombre si no hay permiso.
++- Fácil: un solo llamado (20 minutos), con dos franjas propuestas.
++- Seguimiento del día 8: otro principio u otro caso, nunca el mismo correo con otras palabras.
++- Prohibido: urgencia o escasez falsas.
++
+ ## Salida
+ Borrador creado en Outlook (cuenta camilo.rico@insideconsulting.co) + asunto + fecha sugerida de envío + qué hacer si responde. Pásalo a revisión del Director.
+ 
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-revision-360-cliente/SKILL.md ./inside-revision-360-cliente/SKILL.md
+--- _originales/inside-revision-360-cliente/SKILL.md	2026-12-12 17:26:56.959651164 +0000
++++ ./inside-revision-360-cliente/SKILL.md	2026-12-12 17:30:21.273634617 +0000
+@@ -61,7 +61,7 @@
+ 4. **5 frenos (stoppers).**
+ 5. **5 recomendaciones a la gerencia general**, en tabla: qué · por qué (evidencia) · cómo · responsable · indicador · 90 días.
+ 6. **Respuesta a la pregunta de negocio**, si vino.
+-7. **Oportunidades para Inside** (renovación, ampliación, referidos), separadas de lo que va al cliente.
++7. **Oportunidades para Inside** (renovación, ampliación, referidos), separadas de lo que va al cliente. Si hay un resultado medible nuevo, propón sumarlo al Canon Inside (inside-agente-central, sección 2b).
+ 
+ **Panel de expertos (si Camilo lo pide o la decisión es grande)**: usa la skill inside-panel-lentes sobre el consolidado.
+ 
+@@ -70,7 +70,7 @@
+ ## 7. Salida
+ - **Solo estado**: tablero corto en el chat.
+ - **Revisión completa**: documento Claude Docs como borrador interno (esqueleto primero, una sección por llamada): resumen ejecutivo, cuantificación, línea de tiempo, análisis, recomendaciones, fuentes; casos de personas en anexo interno aparte.
+-- **Si Camilo aprueba**: versión en estilo frontera (inside-estilo-frontera) + HTML descargable con el 100 % de la información. Primero el texto lámina por lámina, después el diseño.
++- **Si Camilo aprueba**: versión en estilo frontera (inside-estilo-frontera, con su capa conductual) + HTML descargable con el 100 % de la información. Primero el guion lámina por lámina (título, mensaje, principio e interacción), después el diseño.
+ - Enrutamiento: propuesta o renovación → inside-comercial; plan, acta o informe → inside-gestion-proyectos; precio → inside-precios-referencia; contable o tributario → inside-contable-tributario; contrato o cobro → abogado-senior-colombia; seguimiento comercial → inside-redactor-seguimiento; cliente 4G → inside-agente-4g.
+ 
+ ## 8. Reglas
+diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/reel-post-sesion/SKILL.md ./reel-post-sesion/SKILL.md
+--- _originales/reel-post-sesion/SKILL.md	2026-12-12 17:26:56.971090631 +0000
++++ ./reel-post-sesion/SKILL.md	2026-12-12 17:30:21.274790423 +0000
+@@ -25,14 +25,15 @@
+ 
+ ## 3. Escribir el guion (lo más importante)
+ Estructura obligatoria, 55 a 65 segundos, 6 a 8 escenas:
+-- **Gancho (escena 1, primeros 3 segundos):** una pregunta o afirmación que duela o sorprenda, de máximo 14 palabras, sobre el problema que la sesión resuelve. Nada de «hoy tuvimos una sesión».
++- **Gancho (escena 1, primeros 3 segundos):** una pregunta o afirmación que duela o sorprenda, de máximo 14 palabras, sobre el problema que la sesión resuelve. Nada de «hoy tuvimos una sesión». Usa la brecha de curiosidad o la predicción del catálogo de la skill inside-estilo-frontera, archivo `references/capa-conductual.md`: la respuesta llega después, nunca en el gancho.
+ - **Contenido (escenas 2 a 6):** 3 o 4 aprendizajes transferibles, cada uno como técnica accionable con un ejemplo literal corto, y la ciencia detrás cuando aplique (sin inventar autores ni cifras).
+ - **Llamado a la acción (última escena):** una invitación concreta: «Escríbenos la palabra X», «Agenda una conversación», «Comenta…». Usa `insideconsulting.co` y `@insideconsulting.co`.
+ 
+ Reglas de contenido 100 % seguro para redes:
+ - Nunca nombres al cliente, a la empresa, a los participantes ni a terceros; nada de cifras internas, montos, conflictos, sindicatos con nombre, datos personales ni resultados individuales. Habla de «un equipo», «un grupo de líderes», «una negociación de alto impacto».
+ - Español colombiano, cálido y directo, en segunda persona. Frases de voz de máximo 25 palabras. Lo que se lee en pantalla es más corto que lo que se dice.
+-- No inventes: todo sale del resumen de Read AI.
++- No inventes: todo sale del resumen de Read AI. Si citas ciencia, solo autores y cifras del catálogo de la capa conductual o verificados en la fuente.
++- Colores, logo y cifras de Inside: Canon Inside (inside-agente-central).
+ 
+ Formato de `guion.json` (ejemplo completo en `kit/ejemplo_reel.json`):
+ ```json
