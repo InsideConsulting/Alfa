@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside frontera conductual</title>
+<meta name="claude:search" content="Presentación inmersiva de Inside Consulting construida sobre ciencias del comportamiento. Un universo de partículas en 3D cambia de forma en cada lámina mientras quien la ve apuesta, responde preguntas, compara mensajes y arma su propia ruta. Al final revela los principios que se aplicaron en el propio espectador. Es un deck web interactivo, tipo keynote o experiencia de scroll.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--nv:#101A3F;--nv2:#1A2E6E;--or:#F27405;--or2:#C4580A;--te:#0F8E7C;--te2:#2BB5A0;--ye:#F9AA05;--cr:#F7F5F0;--ink:#F7F5F0;--mut:#B9C1DA}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth;background:var(--nv)}
+body{margin:0;background:var(--nv);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0 0 .45em}
+h1{font-size:clamp(38px,5.2vw,76px)}
+h2{font-size:clamp(32px,4.4vw,60px)}
+h3{font-size:clamp(19px,1.6vw,23px);font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;background:radial-gradient(120% 90% at 70% 40%,#1A2E6E 0,#101A3F 60%)}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:1}
+.lb{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:600 14px/1.2 Poppins,sans-serif;white-space:nowrap;padding:6px 12px;border-radius:99px;background:rgba(16,26,63,.72);border:1px solid rgba(247,245,240,.18);opacity:0;transition:opacity .5s}
+.lb.big{font-size:clamp(40px,5vw,76px);font-weight:800;background:none;border:0;padding:0;letter-spacing:-.03em}
+.lb.on{opacity:1}
+main{position:relative;z-index:2}
+.s{min-height:100svh;scroll-snap-align:start;display:grid;align-items:center;padding:110px max(5vw,20px) 72px;position:relative}
+.col{width:min(580px,44vw)}
+.lead{font-size:clamp(18px,1.5vw,21px);color:var(--mut);max-width:34em}
+.src{font-size:13px;color:var(--mut)}
+.src i{font-style:normal;color:var(--ink)}
+.so{border-left:3px solid var(--or);padding:4px 0 4px 16px;margin:22px 0 0;font-weight:500}
+.panel{background:var(--cr);color:var(--nv);padding:clamp(24px,3vw,44px);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.panel .lead,.panel .src{color:#4A5578}.panel .src i{color:var(--nv)}
+.panel h2{color:var(--nv2);font-size:clamp(28px,3vw,44px)}
+.panel .so{border-color:var(--or2)}
+/* barra superior */
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:14px;padding:14px max(3vw,16px);background:linear-gradient(rgba(16,26,63,.85),rgba(16,26,63,0))}
+.top img{height:34px;width:auto;filter:brightness(0) invert(1)}
+.top .sp{flex:1}.sm{display:none}
+.seg{display:flex;gap:4px;background:rgba(247,245,240,.08);padding:4px;border-radius:99px;border:1px solid rgba(247,245,240,.14)}
+.seg button,.pill{border:0;background:none;padding:9px 14px;border-radius:99px;font-size:14px;font-weight:600;min-height:40px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--cr);color:var(--nv)}
+.pill{border:1px solid rgba(247,245,240,.2);color:var(--ink)}
+.pill[aria-pressed=true]{background:var(--ye);color:var(--nv);border-color:var(--ye)}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--or);z-index:6;width:0}
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:6px}
+.dots button{width:44px;height:28px;border:0;background:none;display:grid;place-items:center;position:relative}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(247,245,240,.35);transition:.3s}
+.dots button[aria-current=true]::before{background:var(--or);width:12px;height:12px;box-shadow:0 0 14px var(--or)}
+.dots button span{position:absolute;right:44px;white-space:nowrap;font-size:13px;font-weight:600;background:rgba(16,26,63,.9);padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s}
+.dots button:hover span,.dots button:focus-visible span{opacity:1}
+/* controles */
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;padding:14px 24px;min-height:48px;font-weight:700;font-family:Poppins,sans-serif;font-size:16px;background:var(--or);color:#fff;box-shadow:0 10px 30px rgba(242,116,5,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1.5px solid rgba(247,245,240,.4);box-shadow:none;color:var(--ink)}
+.panel .btn.ghost{color:var(--nv);border-color:rgba(16,26,63,.3)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.chip{border:1.5px solid rgba(247,245,240,.28);background:rgba(16,26,63,.5);border-radius:14px;padding:12px 18px;min-height:48px;font-weight:600;text-align:left}
+.chip[aria-pressed=true]{background:var(--cr);color:var(--nv);border-color:var(--cr)}
+.panel .chip{background:#fff;border-color:rgba(16,26,63,.18);color:var(--nv)}
+.panel .chip[aria-pressed=true]{background:var(--nv2);color:#fff;border-color:var(--nv2)}
+input[type=range]{width:100%;accent-color:var(--ye);height:44px;font-size:16px}
+.big{font-family:Poppins,sans-serif;font-weight:800;font-size:clamp(56px,8vw,120px);line-height:1;letter-spacing:-.04em;color:var(--or)}
+.hide{display:none!important}
+.fb{margin-top:16px;padding:16px 18px;border-radius:14px;background:rgba(247,245,240,.07);border:1px solid rgba(247,245,240,.14)}
+/* presentador */
+.why{display:none;margin-top:22px;padding:14px 16px;border-radius:14px;background:rgba(249,170,5,.12);border:1px dashed rgba(249,170,5,.6);font-size:14px;color:var(--ink)}
+.panel .why{color:var(--nv);background:rgba(249,170,5,.18)}
+.why b{color:var(--ye)}.panel .why b{color:var(--or2)}
+body.pres .why{display:block}
+/* calculadora */
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.calc label{font-size:13px;font-weight:600;color:#4A5578;display:grid;gap:6px}
+.calc input{font:600 16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(16,26,63,.2);width:100%;color:var(--nv);background:#fff;min-height:44px}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.frame{border:1.5px solid rgba(16,26,63,.16);border-radius:16px;padding:16px;background:#fff;text-align:left;color:var(--nv);font-size:16px;line-height:1.4;min-height:44px}
+.frame b{display:block;font:800 clamp(24px,2.4vw,32px)/1.1 Poppins,sans-serif;color:var(--nv2);margin-top:6px}
+.frame.l b{color:var(--or2)}
+.frame[aria-pressed=true]{border-color:var(--or);box-shadow:0 0 0 3px rgba(242,116,5,.25)}
+/* barras */
+.bars{display:grid;gap:12px;margin:18px 0}
+.bars div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;align-items:center;gap:12px;font-size:15px}
+.bars i{display:block;height:14px;border-radius:99px;background:rgba(247,245,240,.12);overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:var(--w);background:var(--c,var(--te2));border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bars b{font-family:Poppins,sans-serif;text-align:right}
+/* fases */
+.phase{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.phase button{display:flex;align-items:center;gap:12px;border:1.5px solid rgba(247,245,240,.16);background:rgba(16,26,63,.55);border-radius:14px;padding:12px 16px;min-height:48px;text-align:left;font-weight:600}
+.phase button::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 12px var(--c)}
+.phase button[aria-pressed=true]{background:rgba(247,245,240,.12);border-color:var(--c)}
+.pcard{padding:18px;border-radius:16px;background:rgba(16,26,63,.72);border:1px solid rgba(247,245,240,.14)}
+.pcard p{margin:.4em 0 0}
+.pcard .src{display:block;margin-top:10px}
+/* recap */
+.rc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.rc button{border:1px solid rgba(247,245,240,.16);background:rgba(16,26,63,.7);border-radius:16px;padding:16px;text-align:left;min-height:44px;transition:.25s}
+.rc button:hover,.rc button:focus-visible,.rc button[aria-pressed=true]{border-color:var(--or);background:rgba(26,46,110,.9)}
+.rc b{display:block;font-family:Poppins,sans-serif;font-size:16px;margin-bottom:4px}
+.rc b em{font-style:normal;color:var(--or);margin-right:6px}
+.rc span{font-size:14px;color:var(--mut);display:block}
+.rc small{display:block;margin-top:8px;font-size:13px;color:var(--ye)}
+#recap .col{width:min(820px,54vw)}
+/* cierre */
+.kin{font-size:clamp(44px,7vw,104px)}
+.kin span{display:inline-block;transition:color .3s,transform .3s;will-change:transform}
+.who{display:flex;gap:18px;align-items:center;margin:28px 0;padding:16px;border-radius:20px;background:rgba(16,26,63,.6);border:1px solid rgba(247,245,240,.14);max-width:560px}
+.ph{width:96px;height:96px;border-radius:50%;flex:none;overflow:hidden;background:linear-gradient(135deg,var(--nv2),var(--nv));display:grid;place-items:center;font:800 30px Poppins,sans-serif;color:var(--or);border:2px solid var(--or)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.who q{display:block;font-style:italic;color:var(--mut);margin-top:6px;font-size:15px}
+.hold{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold i{position:absolute;inset:0;background:var(--ye);transform-origin:left;transform:scaleX(var(--p,0));mix-blend-mode:normal;opacity:.55;pointer-events:none}
+.hold span{position:relative}
+.done{margin-top:18px;padding:18px 20px;border-radius:16px;background:var(--cr);color:var(--nv)}
+.done a{color:var(--or2);font-weight:700}
+.myroute{color:var(--ye);font-weight:600}
+.ft{position:relative;z-index:2;padding:22px max(5vw,20px);font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 24px;background:rgba(16,26,63,.9)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.js .rv.in{opacity:1;transform:none}
+.hint{margin-top:34px;font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center}
+.hint kbd{font:600 12px Inter;border:1px solid rgba(247,245,240,.3);border-radius:6px;padding:2px 7px}
+@media (max-width:900px){.dots{display:none}.top .lbl{display:none}}
+@media (max-width:760px){
+ .s{padding:92px 18px 56px;align-items:end}
+ .s.f{padding-top:48svh}
+ .col,#recap .col{width:100%}
+ .calc{grid-template-columns:minmax(0,1fr)}
+ .frames{grid-template-columns:minmax(0,1fr)}
+ .rc{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .seg button{padding:8px 10px;font-size:13px}
+ .top{gap:8px}
+ .top img{height:26px}
+ #presBtn,.lg{display:none}.sm{display:inline}
+ .top{flex-wrap:nowrap}
+ .bars div{grid-template-columns:7em minmax(0,1fr) 3.6em}
+ .panel{padding:22px}
+}
+@media (max-width:420px){.rc{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.kin span{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="bar"></div>
+<header class="top">
+  <img data-logo alt="Inside Consulting">
+  <span class="sp"></span>
+  <span class="src lbl">Usted mira desde</span>
+  <div class="seg" role="group" aria-label="Segmento">
+    <button data-seg="empresa" aria-pressed="true">Empresa</button>
+    <button data-seg="arl" aria-pressed="false">ARL<span class="lg"> o corredor</span></button>
+    <button data-seg="publica" aria-pressed="false"><span class="lg">Entidad pública</span><span class="sm">Pública</span></button>
+  </div>
+  <button class="pill" id="presBtn" aria-pressed="false" title="Tecla P">Modo presentador</button>
+</header>
+<nav class="dots" aria-label="Láminas"></nav>
+
+<main>
+<!-- 0 · APERTURA -->
+<section class="s f" id="inicio" data-name="Inicio">
+  <div class="col">
+    <p class="src rv">Inside Consulting · <span data-t="kick"></span></p>
+    <h1 class="rv">Su gente no decide con el manual. Decide con el contexto.</h1>
+    <p class="lead rv" data-t="lead0"></p>
+    <p class="rv" style="margin-top:26px;font-weight:600">Para empezar, ¿desde dónde mira esta conversación?</p>
+    <div class="chips rv" role="group" aria-label="Elija su punto de vista">
+      <button class="chip" data-seg="empresa" aria-pressed="true">Dirijo o cuido a la gente de una empresa</button>
+      <button class="chip" data-seg="arl" aria-pressed="false">Acompaño empresas desde una ARL o un corredor</button>
+      <button class="chip" data-seg="publica" aria-pressed="false">Lidero personas en una entidad pública</button>
+    </div>
+    <div class="hint rv"><kbd>↓</kbd> o desplácese · <kbd>P</kbd> modo presentador</div>
+    <div class="why"><b>Principio: relevancia personal.</b> Lo que se refiere a uno mismo se procesa y se recuerda mejor (efecto de autorreferencia; Rogers, Kuiper y Kirker, 1977). Por eso la pieza le pide elegir su punto de vista antes de mostrarle nada: el resto se adapta a esa respuesta.</div>
+  </div>
+</section>
+
+<!-- 1 · HÁBITO -->
+<section class="s f" id="habito" data-name="Hábito">
+  <div class="col">
+    <h2 class="rv" id="habT">Antes de seguir: ¿qué parte de lo que hace su gente cada día es hábito?</h2>
+    <div id="habAsk" class="rv">
+      <p class="lead">Haga su apuesta. Nadie más la ve.</p>
+      <label for="guess" class="src">Mi apuesta: <b id="guessV" style="color:var(--ye);font-size:20px">20 %</b></label>
+      <input type="range" id="guess" min="0" max="100" value="20" aria-describedby="guessV">
+      <button class="btn" id="reveal" style="margin-top:14px">Ver la respuesta</button>
+    </div>
+    <div id="habAns" class="hide">
+      <div class="big" id="habNum">0 %</div>
+      <p class="lead">de las conductas diarias se repite casi sin pensar, en el mismo lugar y a la misma hora. Usted apostó <b id="habG" style="color:var(--ye)"></b>.</p>
+      <p class="src">Fuente: <i>Wood, Quinn y Kashy (2002), Journal of Personality and Social Psychology</i>, diarios de conducta: cerca de 43 % de las acciones diarias fueron habituales.</p>
+      <p class="so" data-t="so1"></p>
+    </div>
+    <div class="why"><b>Principios: brecha de curiosidad y predicción.</b> Una pregunta abierta crea una tensión que la mente quiere cerrar (Loewenstein, 1994), y apostar antes de saber hace que la respuesta se recuerde más (efecto de generación; Slamecka y Graf, 1978). El dato llega después del compromiso, no antes.</div>
+  </div>
+</section>
+
+<!-- 2 · SISTEMA 1 -->
+<section class="s f" id="sistemas" data-name="Sistema 1">
+  <div class="col">
+    <h2 class="rv">Responda en tres segundos.</h2>
+    <p class="lead rv">Un casco y unos guantes cuestan <b>$110.000</b>. El casco cuesta <b>$100.000 más</b> que los guantes. ¿Cuánto cuestan los guantes?</p>
+    <div class="chips rv" role="group" aria-label="Respuesta">
+      <button class="chip" data-ans="10" aria-pressed="false">$10.000</button>
+      <button class="chip" data-ans="5" aria-pressed="false">$5.000</button>
+    </div>
+    <div class="fb hide" id="crtFb"></div>
+    <div class="hide" id="crtMore">
+      <p class="src" style="margin-top:14px">En la versión original de esta pregunta, más de la mitad de los estudiantes de Harvard, MIT y Princeton dio la respuesta intuitiva y equivocada. Fuente: <i>Frederick (2005), Journal of Economic Perspectives; Kahneman (2011), Pensar rápido, pensar despacio</i>.</p>
+      <p class="so" data-t="so2"></p>
+    </div>
+    <div class="why"><b>Principio: Sistema 1 y Sistema 2.</b> Decidimos casi siempre con un sistema rápido y automático, y solo a veces con uno lento y deliberado (Kahneman, 2011). Vivirlo en carne propia convence más que explicarlo: el error del cliente es el argumento.</div>
+  </div>
+</section>
+
+<!-- 3 · PÉRDIDA -->
+<section class="s f" id="perdida" data-name="Pérdida">
+  <div class="col panel rv">
+    <h2>Perder pesa más del doble que ganar. Por eso empezamos por lo que hoy se va.</h2>
+    <p class="lead">Una pérdida pesa unas 2,25 veces lo que alegra una ganancia del mismo tamaño. <span class="src">Fuente: <i>Tversky y Kahneman (1992), Journal of Risk and Uncertainty</i>.</span></p>
+    <div class="calc" id="calc"></div>
+    <p class="src" style="margin-top:-4px">Valores de ejemplo: cámbielos por los de su organización. <span data-t="fx"></span></p>
+    <p style="font-weight:600;margin:16px 0 0">¿Cuál de estas dos frases le mueve más?</p>
+    <div class="frames" role="group" aria-label="Dos formas de decir lo mismo">
+      <button class="frame" data-fr="g" aria-pressed="false"><span data-t="gain"></span><b id="frG"></b></button>
+      <button class="frame l" data-fr="l" aria-pressed="false"><span data-t="loss"></span><b id="frL"></b></button>
+    </div>
+    <p class="so hide" id="frFb">Es el mismo costo, contado de dos formas: como ganancia al año y como pérdida cada mes. Si le movió más la segunda, acaba de sentir la aversión a la pérdida. Inside presenta el costo de no actuar antes que el beneficio de actuar.</p>
+    <div class="why"><b>Principios: aversión a la pérdida y encuadre.</b> El mismo número pesa distinto según se presente como pérdida o como ganancia (Tversky y Kahneman, 1981 y 1992). La calculadora usa sus propias cifras, porque un dato propio vale más que un promedio ajeno.</div>
+  </div>
+</section>
+
+<!-- 4 · NORMA SOCIAL -->
+<section class="s f" id="norma" data-name="Norma social">
+  <div class="col">
+    <h2 class="rv">La gente no sigue la regla. Sigue a la gente.</h2>
+    <p class="lead rv">En un hotel, dos tarjetas pedían reutilizar las toallas. Una apelaba al medio ambiente. La otra decía que la mayoría de huéspedes ya lo hacía.</p>
+    <div class="chips rv" role="group" aria-label="Mensaje">
+      <button class="chip" data-norm="0" aria-pressed="true">Mensaje estándar</button>
+      <button class="chip" data-norm="1" aria-pressed="false">Mensaje con la norma social</button>
+    </div>
+    <div class="bars rv" id="normBars">
+      <div><span>Mensaje estándar</span><i style="--w:35.1%;--c:#8C96B8"></i><b>35,1 %</b></div>
+      <div><span>Norma social</span><i id="nb2" style="--w:0%"></i><b id="nb2v">—</b></div>
+    </div>
+    <p class="src rv">Huéspedes que reutilizaron la toalla. Fuente: <i>Goldstein, Cialdini y Griskevicius (2008), Journal of Consumer Research</i>.</p>
+    <p class="so rv" data-t="so4"></p>
+    <div class="why"><b>Principio: prueba social y normas descriptivas.</b> Lo que hacen los demás orienta más que lo que se debe hacer (Cialdini, 2009). La lámina deja que el cliente active la norma y vea a la multitud cambiar de color.</div>
+  </div>
+</section>
+
+<!-- 5 · DEFAULT -->
+<section class="s f" id="defecto" data-name="Por defecto">
+  <div class="col">
+    <h2 class="rv">Lo que viene marcado por defecto casi siempre gana.</h2>
+    <p class="lead rv">Donación de órganos en dos países vecinos y parecidos. Solo cambia la casilla del formulario.</p>
+    <div class="chips rv" role="group" aria-label="Diseño del formulario">
+      <button class="chip" data-def="0" aria-pressed="true">Hay que inscribirse · Alemania</button>
+      <button class="chip" data-def="1" aria-pressed="false">Viene inscrito · Austria</button>
+    </div>
+    <div class="big rv" id="defNum" style="color:var(--te2)">12 %</div>
+    <p class="src rv">Personas que consienten ser donantes. Fuente: <i>Johnson y Goldstein (2003), Science</i>.</p>
+    <p class="so rv" data-t="so5"></p>
+    <div class="why"><b>Principio: arquitectura de decisión.</b> Cambiar la opción por defecto mueve más conducta que cualquier campaña (Johnson y Goldstein, 2003; Thaler y Sunstein, 2008). Dos clics bastan para que el cliente vea la diferencia.</div>
+  </div>
+</section>
+
+<!-- 6 · MODELO -->
+<section class="s f" id="modelo" data-name="Modelo Inside">
+  <div class="col">
+    <h2 class="rv">El Modelo Inside lleva la ciencia a la conducta en cuatro fases.</h2>
+    <div class="phase rv" role="group" aria-label="Fases del Modelo Inside" id="phases"></div>
+    <div class="pcard rv" id="pcard" aria-live="polite"></div>
+    <div class="why"><b>Principio: fluidez y fragmentación.</b> Una estructura de pocas partes, revelada de a una, se entiende y se recuerda mejor que un diagrama completo (carga cognitiva; Sweller, 1988). El cliente elige qué fase traer al frente.</div>
+  </div>
+</section>
+
+<!-- 7 · RUTA -->
+<section class="s f" id="ruta" data-name="Su ruta">
+  <div class="col panel rv">
+    <h2>Arme su propia ruta. Lo que uno construye, lo defiende.</h2>
+    <p class="lead">Elija las tres palancas que más necesita hoy <span data-t="who7"></span>.</p>
+    <div class="chips" role="group" aria-label="Palancas" id="levers"></div>
+    <p id="routeOut" class="so">Elija tres palancas.</p>
+    <p class="src">Valoramos más lo que ayudamos a construir: es el efecto IKEA. Fuente: <i>Norton, Mochon y Ariely (2012), Journal of Consumer Psychology</i>.</p>
+    <div class="why"><b>Principios: efecto IKEA y elección acotada.</b> Participar en el diseño aumenta el valor percibido y el sentido de dueño (Norton, Mochon y Ariely, 2012). Seis opciones y tres elecciones evitan la parálisis por exceso de opciones (Iyengar y Lepper, 2000).</div>
+  </div>
+</section>
+
+<!-- 8 · REVELACIÓN -->
+<section class="s f" id="recap" data-name="Revelación">
+  <div class="col">
+    <h2 class="rv">Esta presentación aplicó nueve principios en usted.</h2>
+    <p class="lead rv">Ninguna lámina fue decoración. Toque cada principio para ver dónde lo vivió. El décimo llega en la siguiente lámina.</p>
+    <div class="rc" id="rc"></div>
+  </div>
+</section>
+
+<!-- 9 · CIERRE -->
+<section class="s f" id="cierre" data-name="Cierre">
+  <div class="col">
+    <h2 class="kin" id="kin">Hackeamos la cultura desde adentro.</h2>
+    <p class="lead"><span data-t="close"></span> <span class="myroute" id="myRoute"></span></p>
+    <div class="who">
+      <div class="ph" id="ph" aria-label="Foto de Camilo Rico Guzmán">CR</div>
+      <div><b>Camilo Rico Guzmán</b><br><span class="src">Fundador y Director General · Inside Consulting</span><q>La transformación real no se decreta, se diseña.</q>
+        <label class="why" style="margin-top:8px;cursor:pointer">Cargar la foto aprobada <input type="file" id="phIn" accept="image/*" style="font-size:14px;max-width:100%"></label>
+      </div>
+    </div>
+    <button class="btn hold" id="hold"><i></i><span>Mantenga presionado para agendar la conversación</span></button>
+    <div class="done hide" id="done" aria-live="polite">Hecho. <b>Agendemos la conversación:</b> escríbanos a <a href="mailto:administrativo@insideconsulting.co">administrativo@insideconsulting.co</a> <button class="btn ghost" id="copy" style="margin-top:10px;color:var(--nv);border-color:rgba(16,26,63,.3)">Copiar correo</button></div>
+    <div class="why"><b>Principios: pico y final, y compromiso.</b> Recordamos una experiencia por su momento más intenso y por cómo termina (Kahneman y otros, 1993). Un pequeño compromiso activo, como mantener presionado un botón, aumenta la coherencia con la acción siguiente (Cialdini, 2009).</div>
+  </div>
+</section>
+</main>
+<footer class="ft"><span>Inside Consulting · Hackeamos la cultura desde adentro</span><span>Medellín · Bogotá</span><span>Documento confidencial · los valores de la calculadora son de ejemplo</span></footer>
+
+<script>
+{
+const LOGO = "data:image/png;base64,__LOGO__";
+document.querySelectorAll('[data-logo]').forEach(i => i.src = LOGO);
+document.documentElement.classList.add('js');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {get(k, d){try{const v = localStorage.getItem('insfr-' + k); return v == null ? d : JSON.parse(v);}catch(e){return d;}}, set(k, v){try{localStorage.setItem('insfr-' + k, JSON.stringify(v));}catch(e){}}};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const nf = (v, d = 0) => v.toLocaleString('es-CO', {minimumFractionDigits:d, maximumFractionDigits:d});
+const cop = v => { const a = Math.abs(v); if (a >= 1e6) { const m = v / 1e6; return '$' + nf(m, Math.abs(m) < 10 ? 2 : 1) + ' M'; } if (a >= 1e3) return '$' + nf(v / 1e3, 0) + ' mil'; return '$' + nf(v, 0); };
+
+/* ---------------- Contenido por segmento ---------------- */
+const SEG = {
+ empresa:{kick:'Modelo de presentación para empresas', lead0:'En los próximos minutos usted no va a leer sobre cultura: va a vivir cómo cambia una conducta dentro de una organización.',
+  so1:'Si casi la mitad de lo que pasa en su operación es automático, un correo o una charla no alcanzan. Hay que rediseñar el contexto donde ocurre el hábito.',
+  so2:'La conducta en planta, en el punto de venta o en la oficina ocurre en Sistema 1. Por eso Inside entrena el contexto, no solo el conocimiento.',
+  so4:'Mostrar lo que ya hacen bien sus equipos mueve más que repetir la norma.',
+  so5:'En su organización, el camino fácil es la conducta que más se repite. Inside rediseña los valores por defecto: el elemento de protección a la mano, la pausa en la agenda, el reporte en un clic.',
+  who7:'en su empresa', close:'Ya vivió en usted cómo cambia una conducta. Ahora diseñemos cómo cambia en su gente.',
+  fx:'Costo del ausentismo = trabajadores × días de ausencia × salario ÷ 30.',
+  gain:'Reducir el ausentismo podría liberar al año', loss:'Cada mes sin intervenir, el ausentismo se lleva',
+  calc:[['n','Trabajadores',500],['s','Salario promedio mensual ($)',2800000],['d','Días de ausencia por persona al año',8]],
+  f:v => v.n * v.d * v.s / 30},
+ arl:{kick:'Modelo de presentación para ARL y corredores', lead0:'En los próximos minutos usted no va a leer sobre prevención: va a vivir cómo cambia la conducta segura en las empresas que acompaña.',
+  so1:'Si casi la mitad de la conducta en obra o en planta es automática, la capacitación sola no baja la accidentalidad. Hay que rediseñar el contexto del hábito.',
+  so2:'El accidente casi nunca ocurre por no saber la norma: ocurre en Sistema 1, en piloto automático. Por eso Inside interviene el contexto donde se decide.',
+  so4:'En seguridad y salud en el trabajo, contar cuántos ya reportan condiciones inseguras invita a reportar más que exigir el reporte.',
+  so5:'La conducta segura tiene que ser la opción por defecto: el permiso de trabajo prellenado, el elemento de protección en el punto de uso, la pausa activa ya agendada.',
+  who7:'en sus empresas afiliadas', close:'Ya vivió en usted cómo cambia una conducta. Ahora diseñemos cómo cambia en sus empresas afiliadas.',
+  fx:'Costo de la accidentalidad = trabajadores × accidentes por cada 100 ÷ 100 × costo promedio por accidente.',
+  gain:'Bajar la accidentalidad podría ahorrar al año', loss:'Cada mes sin intervenir, la accidentalidad se lleva',
+  calc:[['n','Trabajadores cubiertos',10000],['a','Accidentes por cada 100 trabajadores al año',4],['c','Costo promedio por accidente ($)',3500000]],
+  f:v => v.n * v.a / 100 * v.c},
+ publica:{kick:'Modelo de presentación para entidades públicas', lead0:'En los próximos minutos usted no va a leer sobre cultura: va a vivir cómo cambia la conducta de los servidores y, con ella, la experiencia del ciudadano.',
+  so1:'Si casi la mitad de lo que pasa en la entidad es automático, una circular no cambia la conducta. Hay que rediseñar el contexto donde ocurre el hábito.',
+  so2:'La atención en ventanilla y en territorio ocurre en Sistema 1. Por eso Inside entrena el contexto, no solo el procedimiento.',
+  so4:'Mostrar cuántos servidores ya cumplen un buen hábito acelera a los demás más que recordar la norma.',
+  so5:'En una entidad, el trámite por defecto marca la conducta. Inside rediseña los valores por defecto para que lo correcto sea lo más fácil.',
+  who7:'en su entidad', close:'Ya vivió en usted cómo cambia una conducta. Ahora diseñemos cómo cambia en su entidad.',
+  fx:'Costo del ausentismo = servidores × días de ausencia × salario ÷ 30.',
+  gain:'Reducir el ausentismo podría liberar al año', loss:'Cada mes sin intervenir, el ausentismo se lleva',
+  calc:[['n','Servidores',1200],['s','Salario promedio mensual ($)',4000000],['d','Días de ausencia por persona al año',7]],
+  f:v => v.n * v.d * v.s / 30}
+};
+let seg = store.get('seg', 'empresa'); if (!SEG[seg]) seg = 'empresa';
+
+/* ---------------- Datos de láminas ---------------- */
+const PHASES = [
+ {n:'Insight', c:'#F27405', t:'Entendemos la conducta antes de intervenirla.', d:'Diagnóstico conductual: qué hace la gente, dónde, cuándo y por qué. Se mira la capacidad, la oportunidad y la motivación de cada conducta crítica.', s:'Base: modelo COM-B (Michie, van Stralen y West, 2011).'},
+ {n:'Structure', c:'#F9AA05', t:'Rediseñamos el contexto antes de pedir esfuerzo.', d:'Arquitectura de decisión: valores por defecto, señales, recordatorios y menos fricción para la conducta deseada.', s:'Base: arquitectura de decisión (Thaler y Sunstein, 2008).'},
+ {n:'Develop', c:'#2BB5A0', t:'Se aprende haciendo, no escuchando.', d:'Aprendizaje experiencial y psicología cognitivo-conductual: experiencias, práctica y líderes que modelan la conducta.', s:'Base: ciclo de aprendizaje experiencial (Kolb, 1984).'},
+ {n:'Evaluate', c:'#F7F5F0', t:'Medimos conductas, no asistencia.', d:'Indicadores de conducta antes y después, para saber qué funcionó y ajustar a tiempo.', s:'Base: evaluación de intervenciones conductuales.'},
+ {n:'Consultoría de Inmersión', c:'#5F7FE0', t:'Estamos adentro, donde ocurre la conducta.', d:'La Consultoría de Inmersión envuelve las cuatro fases: trabajamos en el turno, en la obra, en la ventanilla o en el punto de venta.', s:'Así hackeamos la cultura desde adentro.'}
+];
+const LEVERS = ['Liderazgo que cuida', 'Rediseño del entorno', 'Normas visibles', 'Hábitos y rutinas', 'Reconocimiento inmediato', 'Medición de conductas'];
+const RECAP = [
+ ['Relevancia personal', 'Eligió desde dónde mirar y todo se adaptó a usted.', 'Rogers, Kuiper y Kirker, 1977', 'inicio'],
+ ['Brecha de curiosidad', 'Recibió la pregunta antes que la respuesta.', 'Loewenstein, 1994', 'habito'],
+ ['Predicción', 'Apostó antes de ver el dato, y por eso lo recordará.', 'Slamecka y Graf, 1978', 'habito'],
+ ['Sistema 1 y 2', 'Respondió en tres segundos lo del casco y los guantes.', 'Kahneman, 2011', 'sistemas'],
+ ['Aversión a la pérdida', 'Vio la misma cifra como pérdida y como ganancia.', 'Tversky y Kahneman, 1992', 'perdida'],
+ ['Prueba social', 'Activó la norma y la multitud cambió de color.', 'Goldstein, Cialdini y Griskevicius, 2008', 'norma'],
+ ['Opción por defecto', 'Cambió una casilla y cambió la conducta de un país.', 'Johnson y Goldstein, 2003', 'defecto'],
+ ['Fragmentación', 'Trajo al frente una fase del modelo a la vez.', 'Sweller, 1988', 'modelo'],
+ ['Efecto IKEA', 'Armó su ruta, y ahora la siente suya.', 'Norton, Mochon y Ariely, 2012', 'ruta']
+];
+
+/* ---------------- Render de controles ---------------- */
+$('#phases').innerHTML = PHASES.map((p, i) => `<button style="--c:${p.c}" data-ph="${i}" aria-pressed="${i ? 'false' : 'true'}">${p.n}</button>`).join('');
+$('#levers').innerHTML = LEVERS.map((l, i) => `<button class="chip" data-lv="${i}" aria-pressed="false">${l}</button>`).join('');
+$('#rc').innerHTML = RECAP.map((r, i) => `<button data-rc="${i}" aria-pressed="false"><b><em>${i + 1}</em>${r[0]}</b><span>${r[1]}</span><small>${r[2]}</small></button>`).join('');
+const secs = $$('main .s');
+$('.dots').innerHTML = secs.map((s, i) => `<button data-go="${i}" aria-label="${s.dataset.name}"><span>${s.dataset.name}</span></button>`).join('');
+
+/* ---------------- WebGL ---------------- */
+const cv = $('#gl');
+const gl = cv.getContext('webgl', {antialias:false, alpha:false, powerPreference:'high-performance'});
+const mobile = matchMedia('(max-width:760px)').matches || (navigator.hardwareConcurrency || 8) < 4;
+const N = mobile ? 42000 : 80000;
+let W = 0, H = 0, DPR = 1;
+const mouse = {x:-9, y:-9, sx:-9, sy:-9, ux:.5, uy:.5, sux:.5, suy:.5};
+addEventListener('pointermove', e => { mouse.x = e.clientX / W * 2 - 1; mouse.y = 1 - e.clientY / H * 2; mouse.ux = e.clientX / W; mouse.uy = 1 - e.clientY / H; }, {passive:true});
+document.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9; });
+
+const BGF = `precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float I;uniform vec2 ce;uniform float dk;
+vec3 navy=vec3(.063,.102,.247),org=vec3(.949,.455,.02),teal=vec3(.059,.557,.486),yel=vec3(.976,.667,.02);
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p*=2.02;a*=.5;}return s;}
+void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*1.6;
+ vec2 q=vec2(fbm(p+t*.05),fbm(p+vec2(5.2,1.3)-t*.04));
+ vec2 mm=(m-uv)*vec2(r.x/r.y,1.);float pull=exp(-dot(mm,mm)*6.);
+ vec2 w=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*.08+pull*.8),fbm(p+3.*q+vec2(8.3,2.8)));
+ float f=fbm(p+2.5*w);
+ float wave=sin(uv.x*6.2831*1.1+t*.35+f*4.)*.08+.42;
+ float band=smoothstep(.10,.0,abs(uv.y-wave-f*.25));
+ vec3 c=navy;c=mix(c,teal,smoothstep(.45,.85,f)*.75);c=mix(c,org,smoothstep(.55,.95,w.x)*.85);
+ c=mix(c,yel,band*.55+pull*.18);c+=org*band*.35;
+ c*=.75+.35*uv.y;
+ vec3 base=navy*(.85+.3*uv.y)+vec3(.02,.03,.08)*f;
+ vec2 dc=(uv-ce)*vec2(r.x/r.y,1.);float veil=1.-dk*exp(-dot(dc,dc)*2.2);
+ gl_FragColor=vec4(mix(base,c,I)*veil,1.);}`;
+const BGV = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+const PV = `precision highp float;
+attribute vec3 aA,aB,aCA,aCB;attribute vec4 aR;attribute float aK;
+uniform float uT,uM,uRot,uFill,uMode,uSplit,uAsp,uSc,uPx,uChaos,uLeak,uAl,uTilt;
+uniform vec2 uCen,uMs;uniform vec3 uHi;
+varying vec3 vC;varying float vA;
+vec3 flow(vec3 p,float t){return vec3(sin(p.y*3.1+t+aR.x*6.)+sin(p.z*2.3-t*.7),sin(p.z*2.7+t*.8+aR.y*6.)+sin(p.x*3.3+t*.6),sin(p.x*2.9-t*.9+aR.z*6.)+sin(p.y*2.1+t*.5));}
+void main(){
+ float e=uM*uM*(3.-2.*uM);
+ vec3 b=aB;vec3 col=aCB;float k=aK;
+ if(uMode==1.){float on=step(k,uFill)*step(0.,k);col=k<0.?aCB:mix(vec3(.16,.2,.36),uHi,on);}
+ else if(uMode==2.){if(k>=0.){float s=clamp((uFill-k)*30.,0.,1.);col=mix(aCB,uHi,s);b.y+=sin(s*3.1416)*.06;}}
+ else if(uMode==3.){if(k>=0.){float s=clamp((uFill-k)*14.,0.,1.);b.x+=(1.-s)*uSplit;b.y+=sin(s*3.1416)*.5;col=mix(vec3(.32,.37,.55),uHi,s);}}
+ else if(uMode==4.){if(k>=0.&&k<uLeak){float f=fract(uT*.16+aR.w);float sp=.05+f*f*.5;b=vec3((aR.x-.5)*sp,-.12-f*1.7,(aR.y-.5)*sp);col=mix(uHi,vec3(.98,.67,.05),f)*(1.-f*.5);}}
+ else if(uMode==5.){if(b.x<0.){b+=flow(b*2.2,uT*2.4)*.05*uChaos;col*=1.+.3*uChaos*(.5+.5*sin(uT*9.+aR.x*30.));}}
+ else if(uMode==6.){if(k>=0.){float pu=pow(.5+.5*sin(k*48.-uT*5.),6.);col=aCB*(.35+1.4*pu);}}
+ float c=cos(uRot),s=sin(uRot);b.xz=vec2(c*b.x-s*b.z,s*b.x+c*b.z);
+ float ct=cos(uTilt),st=sin(uTilt);b.yz=vec2(ct*b.y-st*b.z,st*b.y+ct*b.z);
+ vec3 p=mix(aA,b,e);
+ float burst=sin(3.1416*uM);
+ p+=flow(mix(aA,b,.5)*1.2,uT*.5)*burst*.42*(aR.w+.25);
+ p+=flow(b*1.7+aR.xyz,uT*.35)*.006;
+ p*=uSc;
+ float per=3./(3.-p.z);
+ vec2 sp=vec2(p.x/uAsp,p.y)*per+uCen;
+ vec2 d=sp-uMs;d.x*=uAsp;float dl=length(d);
+ sp+=vec2(d.x/uAsp,d.y)/(dl+.001)*exp(-dl*dl*30.)*.07;
+ gl_Position=vec4(sp,0.,1.);
+ gl_PointSize=uPx*per*(.55+aR.z*.9);
+ vC=mix(aCA,col,e);
+ vA=uAl*clamp(.25+.75*(per-.55),0.,1.25);
+}`;
+const PF = `precision mediump float;varying vec3 vC;varying float vA;
+void main(){vec2 c=gl_PointCoord-.5;float d=dot(c,c);if(d>.25)discard;float a=(1.-d*4.);gl_FragColor=vec4(vC*vA*a*a,1.);}`;
+
+let ok = !!gl, P = null, B = null, U = {}, UB = {};
+function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; }
+function prog(v, f){ const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw gl.getProgramInfoLog(p); return p; }
+const buf = {}, attrs = {aA:3, aB:3, aCA:3, aCB:3, aR:4, aK:1};
+const cur = {A:new Float32Array(N * 3), CA:new Float32Array(N * 3), B:new Float32Array(N * 3), CB:new Float32Array(N * 3), K:new Float32Array(N).fill(-1)};
+try {
+  if (ok) {
+    B = prog(BGV, BGF); P = prog(PV, PF);
+    ['r', 't', 'm', 'I', 'ce', 'dk'].forEach(n => UB[n] = gl.getUniformLocation(B, n));
+    ['uT', 'uM', 'uRot', 'uFill', 'uMode', 'uSplit', 'uAsp', 'uSc', 'uPx', 'uChaos', 'uLeak', 'uAl', 'uTilt', 'uCen', 'uMs', 'uHi'].forEach(n => U[n] = gl.getUniformLocation(P, n));
+    buf.q = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf.q); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const R = new Float32Array(N * 4); for (let i = 0; i < R.length; i++) R[i] = Math.random();
+    for (const a in attrs) { buf[a] = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf[a]); gl.bufferData(gl.ARRAY_BUFFER, a === 'aR' ? R : new Float32Array(N * attrs[a]), gl.DYNAMIC_DRAW); }
+  }
+} catch (err) { console.warn('WebGL', err); ok = false; }
+function up(a, data){ gl.bindBuffer(gl.ARRAY_BUFFER, buf[a]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data); }
+
+/* ---------------- Formaciones ---------------- */
+const C = {o:[.95, .46, .03], y:[.98, .67, .05], t:[.17, .71, .63], c:[.97, .96, .93], b:[.37, .5, .88], g:[.42, .47, .62]};
+const rnd = (a = 1) => (Math.random() - .5) * a;
+function F(){ return {p:new Float32Array(N * 3), c:new Float32Array(N * 3), k:new Float32Array(N).fill(-1), n:0, labels:[]}; }
+function put(f, x, y, z, col, k, br = 1){ if (f.n >= N) return; const i = f.n++; f.p[i * 3] = x; f.p[i * 3 + 1] = y; f.p[i * 3 + 2] = z; f.c[i * 3] = col[0] * br; f.c[i * 3 + 1] = col[1] * br; f.c[i * 3 + 2] = col[2] * br; if (k !== undefined) f.k[i] = k; }
+function dust(f){ while (f.n < N) { const r = 2.4 + Math.random() * 3, th = Math.random() * 6.283, ph = Math.acos(2 * Math.random() - 1); const col = Math.random() < .12 ? C.o : Math.random() < .3 ? C.t : C.b; put(f, r * Math.sin(ph) * Math.cos(th) * 1.5, r * Math.cos(ph) * .9, r * Math.sin(ph) * Math.sin(th) - 1.2, col, -1, .1 + Math.random() * .16); } return f; }
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function sample(draw, w, h, step){ const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h); const d = g.getImageData(0, 0, w, h).data, pts = []; for (let y = 0; y < h; y += step) for (let x = 0; x < w; x += step) if (d[(y * w + x) * 4 + 3] > 130) pts.push([x / w - .5, -(y / h - .5) * h / w, d[(y * w + x) * 4], d[(y * w + x) * 4 + 1]]); return shuffle(pts); }
+function sphere(f, cx, cy, cz, r, n, col, k, br = 1){ for (let i = 0; i < n; i++) { const u = Math.random(), v = Math.random(), th = u * 6.283, ph = Math.acos(2 * v - 1), rr = r * Math.cbrt(Math.random() * .3 + .7); put(f, cx + rr * Math.sin(ph) * Math.cos(th), cy + rr * Math.cos(ph), cz + rr * Math.sin(ph) * Math.sin(th), typeof col === 'function' ? col() : col, typeof k === 'function' ? k() : k, br); } }
+const pick = (...a) => () => a[Math.random() * a.length | 0];
+let logoPts = null, qPts = null;
+function logoForm(final){
+  const f = F(), w = 3.4, M = Math.min(logoPts.length, mobile ? 17000 : 30000);
+  for (let i = 0; i < M; i++) { const [x, y] = logoPts[i]; const col = Math.random() < .72 ? C.o : Math.random() < .5 ? C.y : C.c; put(f, x * w, y * w + (final ? .15 : 0), rnd(.08), col, -1, .9); }
+  if (final) { const G = mobile ? 9000 : 20000; for (let i = 0; i < G; i++) { const a = Math.random() * 6.283, r = 1.6 + Math.pow(Math.random(), 2) * .5, arm = Math.sin(a * 2 + r * 3) * .1; put(f, Math.cos(a) * r, (Math.random() - .5) * .08 + arm, Math.sin(a) * r * .45 - .2, Math.random() < .5 ? C.t : C.o, -1, .45); } }
+  else { const G = mobile ? 5000 : 11000; for (let i = 0; i < G; i++) { const a = Math.random() * 6.283, r = 1.95 + rnd(.12); put(f, Math.cos(a) * r, Math.sin(a) * r * .62, rnd(.2) - .3, Math.random() < .5 ? C.y : C.t, -1, .35); } }
+  return dust(f);
+}
+function questionForm(){ const f = F(), M = Math.min(qPts.length, mobile ? 12000 : 22000); for (let i = 0; i < M; i++) { const [x, y] = qPts[i]; put(f, x * 2.2, y * 2.2, rnd(.15), Math.random() < .7 ? C.y : C.o, -1, .9); } return dust(f); }
+function ringForm(){ const f = F(), M = mobile ? 16000 : 32000; for (let i = 0; i < M; i++) { const a = Math.random() * 6.283, r = 1.25 + rnd(.26) * Math.random(), x = Math.sin(a) * r, y = Math.cos(a) * r; put(f, x, y, rnd(.22), C.o, a / 6.283, 1); } f.labels = [{id:'ring', t:'', x:0, y:0, z:0, big:1}]; return dust(f); }
+function systemsForm(){ const f = F(), M = mobile ? 9000 : 18000; sphere(f, -1.05, 0, 0, .7, M, pick(C.o, C.y, C.o), -1, .95); sphere(f, 1.05, 0, 0, .7, M, pick(C.t, C.c, C.t), -1, .85); f.labels = [{t:'Sistema 1 · rápido, automático', x:-1.05, y:-1.05, z:0}, {t:'Sistema 2 · lento, deliberado', x:1.05, y:-1.05, z:0}]; return dust(f); }
+function leakForm(){ const f = F(), M = mobile ? 15000 : 30000; for (let i = 0; i < M; i++) { const th = Math.random() * 6.283, ph = Math.acos(2 * Math.random() - 1), r = .75 * Math.cbrt(Math.random()); put(f, r * Math.sin(ph) * Math.cos(th) * 1.25, .62 + r * Math.cos(ph) * .85, r * Math.sin(ph) * Math.sin(th), Math.random() < .65 ? C.o : C.y, Math.random(), .9); } for (let i = 0; i < 3000; i++) { const a = Math.random() * 6.283; put(f, Math.cos(a) * .5, -1.85, Math.sin(a) * .25, C.o, -1, .5); } f.labels = [{id:'leak', t:'', x:.95, y:-1.3, z:0, nr:1}]; return dust(f); }
+function crowdForm(){ const f = F(), cols = mobile ? 12 : 16, rows = mobile ? 7 : 9, per = mobile ? 110 : 170; for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) { const x = (q / (cols - 1) - .5) * 3.5 + rnd(.07) + (r % 2 ? .1 : 0), z = (r / (rows - 1) - .5) * 2.6 + rnd(.07), key = Math.random(), hg = .85 + Math.random() * .3; for (let j = 0; j < per; j++) { if (j < per * .32) { const th = Math.random() * 6.283, ph = Math.acos(2 * Math.random() - 1), rr = .055 * Math.cbrt(Math.random()); put(f, x + rr * Math.sin(ph) * Math.cos(th), -.5 + .36 * hg + rr * Math.cos(ph), z + rr * Math.sin(ph) * Math.sin(th), C.g, key, .9); } else { const yy = Math.random(), a = Math.random() * 6.283, rr = .075 * (1 - yy * .45) * Math.sqrt(Math.random() * .4 + .6); put(f, x + Math.cos(a) * rr, -.5 + yy * .27 * hg, z + Math.sin(a) * rr * .8, C.g, key, .7); } } } return dust(f); }
+function boxesForm(){ const f = F(), M = mobile ? 14000 : 26000; const edge = (cx) => { for (let i = 0; i < 2600; i++) { const e = Math.random() * 12 | 0, t = Math.random() * 2 - 1, s = .62; const v = [[t, -1, -1], [t, 1, -1], [t, -1, 1], [t, 1, 1], [-1, t, -1], [1, t, -1], [-1, t, 1], [1, t, 1], [-1, -1, t], [1, -1, t], [-1, 1, t], [1, 1, t]][e]; put(f, cx + v[0] * s, v[1] * s, v[2] * s, C.c, -1, .5); } }; edge(-.85); edge(.85); for (let i = 0; i < M; i++) put(f, -.85 + rnd(1.1), rnd(1.1), rnd(1.1), C.t, Math.random(), .9); f.labels = [{id:'bxa', t:'Donantes', x:-.85, y:-.95, z:0}, {id:'bxb', t:'No donantes', x:.85, y:-.95, z:0}]; return dust(f); }
+function helixForm(sel){ const f = F(), M = mobile ? 14000 : 30000, L = 2.7, R = .62, turns = 2.2; const pc = PHASES.map(p => hex(p.c)); for (let i = 0; i < M; i++) { const t = Math.random(), y = -L / 2 + L * t, a = t * turns * 6.283, ph = Math.min(3, t * 4 | 0); const on = sel === ph || sel === 4, br = on ? 1 : .28; const kind = Math.random(); if (kind < .78) { const off = kind < .39 ? 0 : Math.PI; put(f, Math.cos(a + off) * R + rnd(.05), y + rnd(.03), Math.sin(a + off) * R + rnd(.05), pc[ph], -1, br); } else { const tt = Math.round(t * 34) / 34, aa = tt * turns * 6.283, u = Math.random() * 2 - 1; put(f, Math.cos(aa) * R * u, -L / 2 + L * tt, Math.sin(aa) * R * u, pc[ph], -1, br * .7); } } const ib = sel === 4 ? .85 : .22; for (let i = 0; i < (mobile ? 5000 : 10000); i++) { const a = Math.random() * 6.283, yy = (Math.random() * 2 - 1) * 1.55, r = 1.18 + rnd(.06); put(f, Math.cos(a) * r, yy, Math.sin(a) * r, pc[4], -1, ib * (Math.random() < .3 ? 1 : .35)); } f.labels = PHASES.slice(0, 4).map((p, i) => ({t:p.n, x:1.55, y:-L / 2 + L * (i + .5) / 4, z:0, nr:1, c:p.c})).reverse(); return dust(f); }
+function routeForm(chosen){ const f = F(), n = LEVERS.length, pos = LEVERS.map((_, i) => { const a = i / n * 6.283 + .5; return [Math.cos(a) * 1.45, Math.sin(a) * .95, Math.sin(a * 2) * .2]; }); pos.forEach((p, i) => { const on = chosen.includes(i); sphere(f, p[0], p[1], p[2], on ? .2 : .14, mobile ? 1200 : 2400, on ? pick(C.o, C.y) : C.g, -1, on ? 1 : .45); }); sphere(f, 0, 0, 0, .3, mobile ? 2000 : 4000, pick(C.c, C.o), -1, .8); const pts = [[0, 0, 0], ...chosen.map(i => pos[i])]; if (chosen.length) { const S = mobile ? 8000 : 16000, segs = pts.length - 1; for (let i = 0; i < S; i++) { const u = Math.random() * segs, si = Math.min(segs - 1, u | 0), t = u - si, a = pts[si], b = pts[si + 1]; const bend = Math.sin(t * Math.PI) * .35; put(f, a[0] + (b[0] - a[0]) * t + rnd(.03), a[1] + (b[1] - a[1]) * t + bend + rnd(.03), a[2] + (b[2] - a[2]) * t + rnd(.03), C.y, u / segs, .9); } } f.labels = pos.map((p, i) => ({t:LEVERS[i], x:p[0], y:p[1] - .34, z:p[2], nr:1, dim:!chosen.includes(i)})); return dust(f); }
+let CONST = null;
+function constForm(sel){ const f = F(); if (!CONST) CONST = RECAP.map((_, i) => { const y = 1 - (i + .5) / 9 * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [Math.cos(a) * r * 1.5, y * 1.2, Math.sin(a) * r * 1.5]; }); sphere(f, 0, 0, 0, .28, mobile ? 2500 : 5000, pick(C.o, C.y), -1, .9); CONST.forEach((p, i) => { const on = sel === i; sphere(f, p[0], p[1], p[2], on ? .22 : .15, mobile ? 1300 : 2600, on ? C.y : pick(C.o, C.t, C.c), -1, sel < 0 || on ? .95 : .4); const S = mobile ? 700 : 1500; for (let j = 0; j < S; j++) { const t = Math.random(); put(f, p[0] * t + rnd(.02), p[1] * t + rnd(.02), p[2] * t + rnd(.02), on ? C.y : C.t, t, on ? 1 : .5); } }); f.labels = CONST.map((p, i) => ({t:String(i + 1), x:p[0], y:p[1] + .3, z:p[2]})); return dust(f); }
+function hex(h){ return [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255); }
+
+/* ---------------- Configuración por lámina ---------------- */
+const CFG = {
+  inicio:{f:() => logoForm(false), bg:.8, rot:'sway', amp:.3, sc:.7, ex:[1.75, .9]},
+  habito:{f:questionForm, bg:.28, rot:'sway', amp:.4, sc:.72, ex:[1.45, 1.45]},
+  sistemas:{f:systemsForm, bg:.2, rot:'none', mode:5, sc:.62, ex:[1.85, 1.2]},
+  perdida:{f:leakForm, bg:.22, rot:'spin', spd:.18, mode:4, sc:.6, hi:C.o, ex:[1.1, 1.75]},
+  norma:{f:crowdForm, bg:.18, rot:'sway', amp:.35, tilt:.62, mode:2, sc:.72, hi:[.2, .85, .74], ex:[1.9, 1.0]},
+  defecto:{f:boxesForm, bg:.2, rot:'sway', amp:.45, tilt:.25, mode:3, sc:.75, hi:C.t, split:1.7, ex:[1.6, 1.1]},
+  modelo:{f:() => helixForm(ui.ph), bg:.22, rot:'spin', spd:.32, tilt:.15, sc:.62, ex:[1.9, 1.6]},
+  ruta:{f:() => routeForm(ui.lv), bg:.2, rot:'sway', amp:.25, tilt:.2, mode:6, sc:.68, ex:[1.9, 1.35]},
+  recap:{f:() => constForm(ui.rc), bg:.24, rot:'spin', spd:.12, tilt:.2, sc:.62, ex:[1.75, 1.45], cx:.66, aw:.3},
+  cierre:{f:() => logoForm(true), bg:.8, rot:'sway', amp:.3, tilt:.12, sc:.66, ex:[2.25, 1.0]}
+};
+const ui = {ph:0, lv:store.get('lv', []).filter(i => i >= 0 && i < 6).slice(0, 3), rc:-1, fill:0, fillT:0, hi:C.o, leak:.1, chaos:1, guess:20};
+const st = {m:1, cfg:CFG.inicio, id:'', t0:performance.now(), rot:0, bg:1, bgT:1, tilt:0, labels:[]};
+
+function morph(id, keep){
+  const cfg = CFG[id]; if (!cfg || !ok || !logoPts) { st.id = id; st.cfg = cfg || st.cfg; return; }
+  const e = st.m * st.m * (3 - 2 * st.m), c = Math.cos(st.rot), s = Math.sin(st.rot), ct = Math.cos(st.tilt), sn = Math.sin(st.tilt);
+  const A = cur.A, Bp = cur.B;
+  for (let i = 0; i < N; i++) {
+    const j = i * 3; let bx = Bp[j], by = Bp[j + 1], bz = Bp[j + 2];
+    const x2 = c * bx - s * bz, z2 = s * bx + c * bz; const y3 = ct * by - sn * z2, z3 = sn * by + ct * z2;
+    A[j] += (x2 - A[j]) * e; A[j + 1] += (y3 - A[j + 1]) * e; A[j + 2] += (z3 - A[j + 2]) * e;
+    cur.CA[j] += (cur.CB[j] - cur.CA[j]) * e; cur.CA[j + 1] += (cur.CB[j + 1] - cur.CA[j + 1]) * e; cur.CA[j + 2] += (cur.CB[j + 2] - cur.CA[j + 2]) * e;
+  }
+  const f = cfg.f();
+  cur.B.set(f.p); cur.CB.set(f.c); cur.K.set(f.k);
+  up('aA', cur.A); up('aCA', cur.CA); up('aB', cur.B); up('aCB', cur.CB); up('aK', cur.K);
+  if (!keep) { st.rot = cfg.rot === 'spin' ? st.rot % 6.283 : 0; }
+  st.cfg = cfg; st.id = id; st.m = RM ? 1 : 0; st.bgT = cfg.bg; st.labels = f.labels;
+  buildLabels();
+}
+function recolor(fn){ // cambia solo el objetivo sin explosión, transición corta
+  if (!ok || !logoPts) return;
+  morph(st.id, true); st.m = RM ? 1 : .35;
+}
+
+/* ---------------- Etiquetas proyectadas ---------------- */
+const LB = $('#labels'); let lbEls = [];
+function buildLabels(){ LB.innerHTML = st.labels.map(l => `<div class="lb${l.big ? ' big' : ''}" ${l.c ? `style="color:${l.c}"` : ''}></div>`).join(''); lbEls = [...LB.children]; lbEls.forEach((el, i) => el.textContent = st.labels[i].t); }
+function setLabel(id, txt){ const i = st.labels.findIndex(l => l.id === id); if (i >= 0 && lbEls[i]) lbEls[i].textContent = txt; }
+function layout(){ const asp = W / H, mob = W < 761; const ex = st.cfg.ex || [1.6, 1.2], cen = mob ? [0, .44] : [st.cfg.cx || (W < 1100 ? .5 : .47), .0]; const aw = mob ? .9 : (st.cfg.aw || (W < 1100 ? .44 : .41)), ah = mob ? .34 : .86; const sc = Math.min(st.cfg.sc || .65, aw * asp / ex[0], ah / ex[1]); return {asp, sc, cen}; }
+function project(x, y, z, L, nr){ let X = x, Y = y, Z = z; if (!nr) { const c = Math.cos(st.rot), s = Math.sin(st.rot); [X, Z] = [c * x - s * z, s * x + c * z]; const ct = Math.cos(st.tilt), sn = Math.sin(st.tilt); [Y, Z] = [ct * Y - sn * Z, sn * Y + ct * Z]; } X *= L.sc; Y *= L.sc; Z *= L.sc; const per = 3 / (3 - Z); return [((X / L.asp) * per + L.cen[0] + 1) / 2 * W, (1 - (Y * per + L.cen[1])) / 2 * H, Z]; }
+
+/* ---------------- Bucle ---------------- */
+function resize(){ DPR = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; if (W * H * DPR * DPR > 3.2e6) DPR = Math.sqrt(3.2e6 / (W * H)); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); if (ok) gl.viewport(0, 0, cv.width, cv.height); }
+addEventListener('resize', resize); resize();
+let last = performance.now(), T = 0, visible = true;
+document.addEventListener('visibilitychange', () => visible = !document.hidden);
+function frame(now){
+  requestAnimationFrame(frame);
+  if (!visible || !ok) return;
+  const dt = Math.min(.05, (now - last) / 1000); last = now; if (!RM) T += dt;
+  const cfg = st.cfg;
+  if (st.m < 1) st.m = Math.min(1, st.m + dt / 2.1);
+  if (!RM) { if (cfg.rot === 'spin') st.rot += dt * (cfg.spd || .2); else if (cfg.rot === 'sway') st.rot = Math.sin(T * .35) * (cfg.amp || .3); else st.rot *= .95; }
+  st.tilt += ((cfg.tilt || 0) - st.tilt) * .05;
+  st.bg += (st.bgT - st.bg) * .04;
+  ui.fill += (ui.fillT - ui.fill) * (RM ? 1 : .045);
+  ui.chaos += (1 - ui.chaos) * .02;
+  mouse.sx += (mouse.x - mouse.sx) * .12; mouse.sy += (mouse.y - mouse.sy) * .12; mouse.sux += (mouse.ux - mouse.sux) * .06; mouse.suy += (mouse.uy - mouse.suy) * .06;
+  const L = layout();
+  // fondo
+  gl.disable(gl.BLEND); gl.useProgram(B);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf.q); const lp = gl.getAttribLocation(B, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+  gl.uniform2f(UB.r, cv.width, cv.height); gl.uniform1f(UB.t, T + (st.id === 'cierre' ? 40 : 0)); gl.uniform2f(UB.m, mouse.sux, mouse.suy); gl.uniform1f(UB.I, st.bg); gl.uniform2f(UB.ce, (L.cen[0] + 1) / 2, (L.cen[1] + 1) / 2); gl.uniform1f(UB.dk, st.bg > .5 ? .62 * st.bg : .2);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disableVertexAttribArray(lp);
+  // partículas
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(P);
+  for (const a in attrs) { const l = gl.getAttribLocation(P, a); if (l < 0) continue; gl.bindBuffer(gl.ARRAY_BUFFER, buf[a]); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, attrs[a], gl.FLOAT, false, 0, 0); }
+  gl.uniform1f(U.uT, T); gl.uniform1f(U.uM, st.m); gl.uniform1f(U.uRot, st.rot); gl.uniform1f(U.uTilt, st.tilt);
+  gl.uniform1f(U.uFill, ui.fill); gl.uniform1f(U.uMode, cfg.mode || 0); gl.uniform1f(U.uSplit, cfg.split || 0);
+  gl.uniform1f(U.uAsp, L.asp); gl.uniform1f(U.uSc, L.sc); gl.uniform1f(U.uPx, (mobile ? 2.4 : 2.5) * DPR);
+  gl.uniform1f(U.uChaos, ui.chaos); gl.uniform1f(U.uLeak, ui.leak); gl.uniform1f(U.uAl, W < 761 ? .8 : .95);
+  gl.uniform2f(U.uCen, L.cen[0], L.cen[1]); gl.uniform2f(U.uMs, mouse.sx, mouse.sy); gl.uniform3fv(U.uHi, cfg.hi || ui.hi);
+  gl.drawArrays(gl.POINTS, 0, N);
+  // etiquetas
+  const vis = st.m > .82;
+  st.labels.forEach((l, i) => { const el = lbEls[i]; if (!el) return; const [x, y, z] = project(l.x, l.y, l.z, L, l.nr); el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`; el.classList.toggle('on', vis); el.style.opacity = vis ? (l.dim ? .45 : Math.max(.35, Math.min(1, .7 + z))) : 0; });
+}
+requestAnimationFrame(frame);
+
+/* ---------------- Carga de formas base ---------------- */
+const img = new Image(); img.src = LOGO;
+Promise.all([img.decode().catch(() => {}), document.fonts && document.fonts.load('800 200px Poppins').catch(() => {})]).then(() => {
+  const w = mobile ? 520 : 760, h = Math.round(w * img.naturalHeight / img.naturalWidth);
+  logoPts = sample((g, W2, H2) => g.drawImage(img, 0, 0, W2, H2), w, h, mobile ? 3 : 2);
+  qPts = sample((g, W2, H2) => { g.fillStyle = '#fff'; g.font = `800 ${H2 * .9}px Poppins, Arial`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', W2 / 2, H2 * .54); }, 400, 400, mobile ? 3 : 2);
+  if (ok) { const f = dust(F()); cur.A.set(f.p); cur.B.set(f.p); cur.CA.set(f.c); cur.CB.set(f.c); st.m = 1; }
+  morph(st.id || 'inicio');
+});
+
+/* ---------------- Navegación ---------------- */
+const dots = $$('.dots button');
+const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) activate(e.target); }); }, {rootMargin:'-45% 0px -45% 0px'});
+secs.forEach(s => io.observe(s));
+function activate(s){ const id = s.id, i = secs.indexOf(s); dots.forEach((d, j) => d.setAttribute('aria-current', i === j)); if (st.id === id) return; enter(id); morph(id); }
+function enter(id){
+  if (id === 'habito') { ui.hi = revealed ? C.o : C.y; ui.fillT = revealed ? .43 : ui.guess / 100; if (revealed) CFG.habito.f = ringForm, CFG.habito.mode = 1; }
+  if (id === 'norma') { ui.fillT = normOn ? .441 : .351; }
+  if (id === 'defecto') { ui.fillT = defOn ? .9998 : .12; }
+  if (id === 'perdida') calcRun();
+}
+const go = d => { const i = Math.max(0, Math.min(secs.length - 1, secs.findIndex(s => s.id === st.id) + d)); secs[i].scrollIntoView({behavior:RM ? 'auto' : 'smooth'}); };
+dots.forEach(d => d.onclick = () => secs[+d.dataset.go].scrollIntoView({behavior:RM ? 'auto' : 'smooth'}));
+addEventListener('keydown', e => { const tg = e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA') return; if (['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && tg !== 'BUTTON')) { e.preventDefault(); go(1); } else if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(-1); } else if (e.key === 'p' || e.key === 'P') togglePres(); });
+addEventListener('scroll', () => { const h = document.documentElement; $('#bar').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%'; }, {passive:true});
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), {threshold:.15});
+$$('.rv').forEach((el, i) => { el.style.transitionDelay = ((i % 5) * 70) + 'ms'; rio.observe(el); });
+
+/* ---------------- Presentador ---------------- */
+function togglePres(){ const on = document.body.classList.toggle('pres'); $('#presBtn').setAttribute('aria-pressed', on); }
+$('#presBtn').onclick = togglePres;
+
+/* ---------------- Segmento ---------------- */
+function applySeg(){ const S = SEG[seg]; $$('[data-t]').forEach(el => { const v = S[el.dataset.t]; if (typeof v === 'string') el.textContent = v; }); $$('[data-seg]').forEach(b => b.setAttribute('aria-pressed', b.dataset.seg === seg)); buildCalc(); }
+$$('[data-seg]').forEach(b => b.onclick = () => { seg = b.dataset.seg; store.set('seg', seg); applySeg(); if (b.classList.contains('chip') && ok && logoPts) { morph('inicio'); } });
+
+/* ---------------- Hábito ---------------- */
+let revealed = false;
+const gIn = $('#guess');
+gIn.oninput = () => { ui.guess = +gIn.value; $('#guessV').textContent = gIn.value + ' %'; if (!revealed) { ui.fillT = ui.guess / 100; if (st.id === 'habito' && CFG.habito.mode !== 1) { CFG.habito.f = ringForm; CFG.habito.mode = 1; ui.hi = C.y; morph('habito'); } } };
+function countTo(el, to, fmt, ms = 1400){ if (RM) { el.textContent = fmt(to); return; } const t0 = performance.now(), from = 0; const step = n => { const k = Math.min(1, (n - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+$('#reveal').onclick = () => { revealed = true; $('#habAsk').classList.add('hide'); $('#habAns').classList.remove('hide'); $('#habT').textContent = 'Casi la mitad de lo que hace su gente lo hace en piloto automático.'; $('#habG').textContent = ui.guess + ' %'; ui.hi = C.o; CFG.habito.f = ringForm; CFG.habito.mode = 1; if (st.id === 'habito') { if (st.cfg.mode !== 1 || cur.K[0] < 0) morph('habito'); ui.fill = 0; } ui.fillT = .43; countTo($('#habNum'), 43, v => Math.round(v) + ' %'); const tick = () => { setLabel('ring', Math.round(ui.fill * 100) + ' %'); if (Math.abs(ui.fill - .43) > .002) requestAnimationFrame(tick); else setLabel('ring', '43 %'); }; tick(); };
+
+/* ---------------- Sistema 1 ---------------- */
+$$('[data-ans]').forEach(b => b.onclick = () => { $$('[data-ans]').forEach(x => x.setAttribute('aria-pressed', x === b)); const fast = b.dataset.ans === '10'; const fb = $('#crtFb'); fb.classList.remove('hide'); fb.innerHTML = fast ? '<b>Respondió su Sistema 1:</b> rápido, intuitivo y equivocado. Si los guantes costaran $10.000, el casco costaría $110.000 y el total sería $120.000. Los guantes cuestan $5.000.' : '<b>Su Sistema 2 frenó a tiempo.</b> Los guantes cuestan $5.000 y el casco $105.000. La mayoría no frena: la respuesta que salta primero es $10.000.'; $('#crtMore').classList.remove('hide'); ui.chaos = fast ? 4 : .2; });
+
+/* ---------------- Pérdida ---------------- */
+let calcV = {};
+function buildCalc(){ const S = SEG[seg], saved = store.get('calc-' + seg, {}); calcV = {}; $('#calc').innerHTML = S.calc.map(([k, l, d]) => { calcV[k] = saved[k] ?? d; return `<label>${l}<input id="c-${k}" data-k="${k}" type="text" inputmode="numeric" value="${nf(calcV[k])}"></label>`; }).join(''); $$('#calc input').forEach(inp => inp.onblur = () => { inp.value = nf(calcV[inp.dataset.k] || 0); }); $$('#calc input').forEach(inp => inp.oninput = () => { const v = +inp.value.replace(/[^\d]/g, ''); calcV[inp.dataset.k] = v; store.set('calc-' + seg, calcV); calcRun(); }); calcRun(); }
+function calcRun(){ const yr = Math.max(0, SEG[seg].f(calcV) || 0); $('#frG').textContent = cop(yr); $('#frL').textContent = cop(yr / 12) + ' / mes'; ui.leak = Math.max(.04, Math.min(.42, .08 + Math.log10(Math.max(1, yr) / 5e7) * .1)); setLabel('leak', cop(yr / 12) + ' al mes'); }
+$$('[data-fr]').forEach(b => b.onclick = () => { $$('[data-fr]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#frFb').classList.remove('hide'); });
+
+/* ---------------- Norma ---------------- */
+let normOn = false;
+$$('[data-norm]').forEach(b => b.onclick = () => { normOn = b.dataset.norm === '1'; $$('[data-norm]').forEach(x => x.setAttribute('aria-pressed', x === b)); ui.fillT = normOn ? .441 : .351; $('#nb2').style.setProperty('--w', normOn ? '44.1%' : '0%'); $('#nb2v').textContent = normOn ? '44,1 %' : '—'; });
+
+/* ---------------- Por defecto ---------------- */
+let defOn = false;
+$$('[data-def]').forEach(b => b.onclick = () => { defOn = b.dataset.def === '1'; $$('[data-def]').forEach(x => x.setAttribute('aria-pressed', x === b)); ui.fillT = defOn ? .9998 : .12; const el = $('#defNum'), to = defOn ? 99.98 : 12; countTo(el, to, v => (to > 50 ? nf(v, 2) : nf(v, 0)) + ' %', 1200); });
+
+/* ---------------- Modelo ---------------- */
+function phaseCard(){ const p = PHASES[ui.ph]; $('#pcard').innerHTML = `<h3 style="color:${p.c}">${p.n}: ${p.t}</h3><p>${p.d}</p><span class="src">${p.s}</span>`; }
+$$('[data-ph]').forEach(b => b.onclick = () => { ui.ph = +b.dataset.ph; $$('[data-ph]').forEach(x => x.setAttribute('aria-pressed', x === b)); phaseCard(); if (st.id === 'modelo') recolor(); });
+phaseCard();
+
+/* ---------------- Ruta ---------------- */
+function routeTxt(){ const l = ui.lv.map(i => LEVERS[i]); const o = $('#routeOut'); if (l.length < 3) { o.textContent = l.length ? `Lleva ${l.length} de 3: ${l.join(' → ')}.` : 'Elija tres palancas.'; } else o.innerHTML = `<b>Su ruta:</b> ${l.join(' → ')}. Es suya: la usaremos como punto de partida de la conversación.`; $('#myRoute').textContent = l.length === 3 ? `Su ruta: ${l.join(' → ')}.` : ''; $$('[data-lv]').forEach(b => b.setAttribute('aria-pressed', ui.lv.includes(+b.dataset.lv))); }
+$$('[data-lv]').forEach(b => b.onclick = () => { const i = +b.dataset.lv; if (ui.lv.includes(i)) ui.lv = ui.lv.filter(x => x !== i); else { ui.lv.push(i); if (ui.lv.length > 3) ui.lv.shift(); } store.set('lv', ui.lv); routeTxt(); if (st.id === 'ruta') recolor(); });
+routeTxt();
+
+/* ---------------- Revelación ---------------- */
+$$('[data-rc]').forEach(b => { const f = () => { const i = +b.dataset.rc; if (ui.rc === i) return; ui.rc = i; $$('[data-rc]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (st.id === 'recap') recolor(); }; b.onmouseenter = f; b.onfocus = f; b.onclick = () => { f(); }; b.ondblclick = () => document.getElementById(RECAP[+b.dataset.rc][3]).scrollIntoView({behavior:'smooth'}); });
+
+/* ---------------- Cierre ---------------- */
+const kin = $('#kin'); kin.innerHTML = kin.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
+const kw = [...kin.children];
+addEventListener('pointermove', e => { if (RM || st.id !== 'cierre') return; kw.forEach(s => { const r = s.getBoundingClientRect(), dx = r.left + r.width / 2 - e.clientX, dy = r.top + r.height / 2 - e.clientY, d = Math.hypot(dx, dy), k = Math.max(0, 1 - d / 260); s.style.transform = `translate(${dx / (d + 1) * k * 16}px,${dy / (d + 1) * k * 16 - k * 6}px)`; s.style.color = k > .25 ? 'var(--ye)' : ''; }); }, {passive:true});
+const phIn = $('#phIn'), ph = $('#ph');
+const savedPh = store.get('photo', null); if (savedPh) ph.innerHTML = `<img alt="Camilo Rico Guzmán" src="${savedPh}">`;
+phIn.onchange = () => { const fl = phIn.files[0]; if (!fl) return; const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'), s = 360; c.width = c.height = s; const g = c.getContext('2d'), m = Math.min(im.width, im.height); g.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, s, s); const u = c.toDataURL('image/jpeg', .86); ph.innerHTML = `<img alt="Camilo Rico Guzmán" src="${u}">`; store.set('photo', u); }; im.src = rd.result; }; rd.readAsDataURL(fl); };
+const hold = $('#hold'); let hT = 0, hRaf = 0, hP = 0;
+const hStop = () => { cancelAnimationFrame(hRaf); if (hP < 1) { hP = 0; hold.style.setProperty('--p', 0); } };
+hold.addEventListener('pointerdown', e => { e.preventDefault(); hT = performance.now() - hP * 1600; const run = n => { hP = Math.min(1, (n - hT) / 1600); hold.style.setProperty('--p', hP); if (hP < 1) hRaf = requestAnimationFrame(run); else commit(); }; hRaf = requestAnimationFrame(run); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => hold.addEventListener(ev, hStop));
+hold.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); commit(); } });
+function commit(){ hold.querySelector('span').textContent = 'Comprometido. Gracias.'; $('#done').classList.remove('hide'); if (st.id === 'cierre' && ok && logoPts) { morph('cierre'); } }
+$('#copy').onclick = () => { navigator.clipboard?.writeText('administrativo@insideconsulting.co').then(() => $('#copy').textContent = 'Copiado', () => $('#copy').textContent = 'Seleccione y copie el correo'); };
+
+applySeg();
+if (!ok) document.body.classList.add('nogl');
+}
+</script>
+</body>
+</html>
