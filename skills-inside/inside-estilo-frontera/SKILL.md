@@ -128,22 +128,6 @@ Un solo canvas WebGL fijo detrás de toda la pieza, con 80.000 partículas en es
 - Shader de fondo (técnica A) en el mismo canvas: intensidad alta en apertura y cierre, baja en las láminas intermedias.
 - Rendimiento: devicePixelRatio máximo 1,5 y tope de 3,2 MP; nada corre con la pestaña oculta; con `prefers-reduced-motion` las formaciones aparecen ya armadas.
 
-## 3f. Variantes por segmento (selector de la apertura)
-
-| | Empresa | ARL o corredor | Entidad pública |
-|---|---|---|---|
-| A quién le habla | Gerente, talento humano, SST | Gerente de prevención o comercial de la ARL; corredor | Directivo, talento humano, control interno |
-| Dolor que se cuantifica | Ausentismo, rotación, productividad | Accidentalidad y siniestralidad de las afiliadas; para el corredor, gestión de casos y bienestar | Ausentismo, servicio al ciudadano, cumplimiento |
-| Calculadora | trabajadores × días de ausencia × salario ÷ 30 | trabajadores × accidentes por cada 100 ÷ 100 × costo por accidente | servidores × días de ausencia × salario ÷ 30 |
-| Cierre | «…cómo cambia en su gente» | «…en sus empresas afiliadas»; piloto medible en tres afiliadas | «…en su entidad»; coherencia total con lo radicado (3e) |
-| Skill de contenido | inside-propuestas · inside-comercial | inside-propuestas (sección ARL y corredores) | inside-propuestas + 3e + inside-auditor-secop |
-
-## 3g. Cómo reutilizar el motor actual
-1. Copia `frontera-cc/src.html` y `build.py` del repositorio (o descarga el artefacto 1 con la herramienta de archivos). El logo se inyecta en el ensamblaje (`__LOGO__`), una sola vez.
-2. Cambia los datos, no los motores: `SEG` (textos por segmento y fórmula de la calculadora), `PHASES`, `LEVERS`, `RECAP`, `EVID` y `CFG` (formación, intensidad del fondo, rotación, modo y extensión por lámina).
-3. Para una lámina nueva: escribe su `<section class="s f" id="..." data-name="...">`, una función de formación y una entrada en `CFG`. Si usa un estado (llenado, fuga), actualízalo en `enter()`.
-4. Las técnicas A a M del motor 2 se pueden traer como láminas propias cuando el caso lo pida (túnel de la ruta, mapa de Colombia, órbitas de sectores).
-
 ## 3b. Regla de variedad e interactividad
 
 - **Ninguna lámina se parece a la anterior.** Rota arquetipos: héroe con shader, capítulo oscuro con número gigante y tipografía cinética, split 42/58 (panel oscuro con la conclusión + panel claro con el visual), fila de KPI en tarjetas, donas animadas, burbujas proporcionales, pestañas con panel, línea de tiempo con autoplay, comparador por criterio («antes vs con Inside»), tarjetas que giran con filtro, matriz 2×2 con hover, teléfono con conversación animada, panel financiero con selector, checklist de decisión + Gantt, y las técnicas B a M. Alterna fondos (blanco, crema, navy, split); nunca tres láminas claras seguidas.
@@ -159,7 +143,7 @@ Un solo canvas WebGL fijo detrás de toda la pieza, con 80.000 partículas en es
 - **Formato COP:** «mil» y «M» (2 decimales bajo 10 M, 1 decimal desde 10 M), coma decimal, punto de miles, números tabulares, unidades e IVA en el rótulo, negativos en rojo solo en resultados.
 - **Fuente en cada cifra**; supuestos marcados como por validar; las cifras de una lámina cuadran con las de las demás.
 
-## 3d. Cómo reutilizar el motor de la referencia (método probado)
+## 3d. Cómo reutilizar el motor 2 (técnicas A a M; método probado)
 
 1. Baja el HTML de la referencia a disco con la herramienta de archivos del artefacto (lectura por `paths`), no lo leas completo en la conversación: pesa unos 500 KB por fuentes y logo embebidos. Trabaja sobre una copia sin base64 para entenderlo.
 2. El motor se alimenta de arreglos de datos: `PHASES` (hélice), `SERVS` (pestañas con nube de palabra), `SCI` (constelación), `ROUTE` (túnel), `FOCUS` + `SECTORS` + `SINFO` (órbitas). Cambia esos arreglos y el cuerpo HTML; no reescribas los motores.
@@ -177,6 +161,22 @@ Un solo canvas WebGL fijo detrás de toda la pieza, con 80.000 partículas en es
 - **Fuente visible en cada bloque de cifras**: documento y fecha de radicación.
 - **Verificación obligatoria antes de entregar**: prueba cada selector y cruza valores con la carta de cotización (base, IVA, total por ítem y pagos); cuenta filas de la matriz y de las fichas contra el documento.
 - **Confidencialidad**: el artefacto queda privado; el pie dice «Documento confidencial para [entidad]» y se agrega `noindex`. Entrega siempre también el .html en la carpeta del proyecto.
+
+## 3f. Variantes por segmento (selector de la apertura)
+
+| | Empresa | ARL o corredor | Entidad pública |
+|---|---|---|---|
+| A quién le habla | Gerente, talento humano, SST | Gerente de prevención o comercial de la ARL; corredor | Directivo, talento humano, control interno |
+| Dolor que se cuantifica | Ausentismo, rotación, productividad | Accidentalidad y siniestralidad de las afiliadas; para el corredor, gestión de casos y bienestar | Ausentismo, servicio al ciudadano, cumplimiento |
+| Calculadora | trabajadores × días de ausencia × salario ÷ 30 | trabajadores × accidentes por cada 100 ÷ 100 × costo por accidente | servidores × días de ausencia × salario ÷ 30 |
+| Cierre | «…cómo cambia en su gente» | «…en sus empresas afiliadas»; piloto medible en tres afiliadas | «…en su entidad»; coherencia total con lo radicado (3e) |
+| Skill de contenido | inside-propuestas · inside-comercial | inside-propuestas (sección ARL y corredores) | inside-propuestas + 3e + inside-auditor-secop |
+
+## 3g. Cómo reutilizar el motor actual
+1. Copia `frontera-cc/src.html` y `build.py` del repositorio (o descarga el artefacto 1 con la herramienta de archivos). El logo se inyecta en el ensamblaje (`__LOGO__`), una sola vez.
+2. Cambia los datos, no los motores: `SEG` (textos por segmento y fórmula de la calculadora), `PHASES`, `LEVERS`, `RECAP`, `EVID` y `CFG` (formación, intensidad del fondo, rotación, modo y extensión por lámina).
+3. Para una lámina nueva: escribe su `<section class="s f" id="..." data-name="...">`, una función de formación y una entrada en `CFG`. Si usa un estado (llenado, fuga), actualízalo en `enter()`.
+4. Las técnicas A a M del motor 2 se pueden traer como láminas propias cuando el caso lo pida (túnel de la ruta, mapa de Colombia, órbitas de sectores).
 
 ## 4. Formatos y cómo entregar
 

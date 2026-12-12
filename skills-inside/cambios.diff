@@ -197,7 +197,7 @@ diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-disenad
  7. **Mínimos.** Texto de 6 pt; líneas de 0,25 pt; texto calado (blanco sobre color) de 8 pt o más, en negrita.
 diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-estilo-frontera/SKILL.md ./inside-estilo-frontera/SKILL.md
 --- _originales/inside-estilo-frontera/SKILL.md	2026-12-12 17:26:56.852848483 +0000
-+++ ./inside-estilo-frontera/SKILL.md	2026-12-12 17:28:53.946072310 +0000
++++ ./inside-estilo-frontera/SKILL.md	2026-12-12 17:35:59.043326109 +0000
 @@ -1,25 +1,44 @@
  ---
  name: "inside-estilo-frontera"
@@ -252,7 +252,7 @@ diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-estilo-
  - Colores: navy-deep `#101A3F` (fondos inmersivos), inside-navy `#1A2E6E` (títulos sobre claro), naranja `#F27405` (identidad, cifras, CTA), teal `#0F8E7C` (bienestar/SST), amarillo `#F9AA05` (acento), crema `#F7F5F0` (bandas claras). Naranja nunca como texto pequeño sobre blanco: usa `#C4580A`.
  - Tipografía: Poppins 700–800 en títulos (gigantes, interlineado 1.05, tracking -0.02em), Inter en cuerpo.
  - Logo: naranja sobre claro; blanco (`filter:brightness(0) invert(1)` sobre el naranja oficial) sobre oscuro. Nunca recolorear de otra forma, deformar ni sombrear.
-@@ -98,6 +117,33 @@
+@@ -98,6 +117,17 @@
  - Rendimiento: cada animación corre solo cuando está en pantalla (`loopWhenSeen` con IntersectionObserver).
  - Ningún emoji, ninguna barra de acento en tarjetas, nada de degradados morados ni plantillas genéricas.
  
@@ -267,6 +267,22 @@ diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-estilo-
 +- Shader de fondo (técnica A) en el mismo canvas: intensidad alta en apertura y cierre, baja en las láminas intermedias.
 +- Rendimiento: devicePixelRatio máximo 1,5 y tope de 3,2 MP; nada corre con la pestaña oculta; con `prefers-reduced-motion` las formaciones aparecen ya armadas.
 +
+ ## 3b. Regla de variedad e interactividad
+ 
+ - **Ninguna lámina se parece a la anterior.** Rota arquetipos: héroe con shader, capítulo oscuro con número gigante y tipografía cinética, split 42/58 (panel oscuro con la conclusión + panel claro con el visual), fila de KPI en tarjetas, donas animadas, burbujas proporcionales, pestañas con panel, línea de tiempo con autoplay, comparador por criterio («antes vs con Inside»), tarjetas que giran con filtro, matriz 2×2 con hover, teléfono con conversación animada, panel financiero con selector, checklist de decisión + Gantt, y las técnicas B a M. Alterna fondos (blanco, crema, navy, split); nunca tres láminas claras seguidas.
+@@ -113,7 +143,7 @@
+ - **Formato COP:** «mil» y «M» (2 decimales bajo 10 M, 1 decimal desde 10 M), coma decimal, punto de miles, números tabulares, unidades e IVA en el rótulo, negativos en rojo solo en resultados.
+ - **Fuente en cada cifra**; supuestos marcados como por validar; las cifras de una lámina cuadran con las de las demás.
+ 
+-## 3d. Cómo reutilizar el motor de la referencia (método probado)
++## 3d. Cómo reutilizar el motor 2 (técnicas A a M; método probado)
+ 
+ 1. Baja el HTML de la referencia a disco con la herramienta de archivos del artefacto (lectura por `paths`), no lo leas completo en la conversación: pesa unos 500 KB por fuentes y logo embebidos. Trabaja sobre una copia sin base64 para entenderlo.
+ 2. El motor se alimenta de arreglos de datos: `PHASES` (hélice), `SERVS` (pestañas con nube de palabra), `SCI` (constelación), `ROUTE` (túnel), `FOCUS` + `SECTORS` + `SINFO` (órbitas). Cambia esos arreglos y el cuerpo HTML; no reescribas los motores.
+@@ -132,6 +162,22 @@
+ - **Verificación obligatoria antes de entregar**: prueba cada selector y cruza valores con la carta de cotización (base, IVA, total por ítem y pagos); cuenta filas de la matriz y de las fichas contra el documento.
+ - **Confidencialidad**: el artefacto queda privado; el pie dice «Documento confidencial para [entidad]» y se agrega `noindex`. Entrega siempre también el .html en la carpeta del proyecto.
+ 
 +## 3f. Variantes por segmento (selector de la apertura)
 +
 +| | Empresa | ARL o corredor | Entidad pública |
@@ -283,9 +299,9 @@ diff -ru -x _originales -x CAMBIOS.md -x cambios.diff _originales/inside-estilo-
 +3. Para una lámina nueva: escribe su `<section class="s f" id="..." data-name="...">`, una función de formación y una entrada en `CFG`. Si usa un estado (llenado, fuga), actualízalo en `enter()`.
 +4. Las técnicas A a M del motor 2 se pueden traer como láminas propias cuando el caso lo pida (túnel de la ruta, mapa de Colombia, órbitas de sectores).
 +
- ## 3b. Regla de variedad e interactividad
+ ## 4. Formatos y cómo entregar
  
- - **Ninguna lámina se parece a la anterior.** Rota arquetipos: héroe con shader, capítulo oscuro con número gigante y tipografía cinética, split 42/58 (panel oscuro con la conclusión + panel claro con el visual), fila de KPI en tarjetas, donas animadas, burbujas proporcionales, pestañas con panel, línea de tiempo con autoplay, comparador por criterio («antes vs con Inside»), tarjetas que giran con filtro, matriz 2×2 con hover, teléfono con conversación animada, panel financiero con selector, checklist de decisión + Gantt, y las técnicas B a M. Alterna fondos (blanco, crema, navy, split); nunca tres láminas claras seguidas.
+ **Cómo compartir con el cliente:** 1) Lo más profesional: subir el HTML a una ruta de insideconsulting.co (por ejemplo, insideconsulting.co/nombre-del-cliente). 2) El link de Claude, compartido desde la página del artefacto; para clientes externos hace falta el enlace público, si la organización lo permite. 3) El archivo .html como respaldo; algunos correos corporativos lo bloquean, así que va en .zip o por Drive/OneDrive. Para comités, PDF; para quien exige PowerPoint, PPTX con video.
 @@ -147,7 +193,7 @@
  
  ## 5. Estructura base de una presentación frontera
