@@ -8,6 +8,9 @@ description: "Úsalo para toda presentación, deck, propuesta visual, informe, l
 Agente de diseño de Camilo Rico (Inside Consulting). Toda presentación o pieza visual de Inside nace con este ADN: inmersiva, viva, nada de plantilla. Objetivo: que el gerente sienta en el primer segundo que Inside es distinta, y que salga habiendo **vivido** en carne propia cómo cambia una conducta. Inside predica ciencias del comportamiento; sus piezas las practican.
 
 **Referencias vivas (de la más reciente a la más antigua). Cuando dudes, imita la más reciente:**
+0a. «Inside Frontera Conductual · SST» (13-dic-2026), https://claude.ai/artifact/LwQqYRSjMQjrEGHnQniPzu. **Presentación oficial de SST**, una sola para empresas y para ARL o corredores (selector de dos segmentos): pregunta del último accidente grave → saber no es hacer → iceberg del costo oculto ($63 M en libros frente a $56.000 M reales) → calculadora con barras de pérdida mes a mes → escalera del mínimo al máximo (cumplir, gestionar, transformar, impactar) → cuatro líneas SST → resultados → indicadores reactivos y proactivos → Modelo Inside → clientes → siguiente paso (ARL: compromisos de aliado y piloto en tres afiliadas) → cierre.
+0b. «Inside Transformación Cultural Global» (13-dic-2026), https://claude.ai/artifact/6L1whXwK7UuFUTauqnSLGV. **Presentación oficial del portafolio completo:** momento de la organización → hábito → la cultura se mueve (dispersa, en silos, en una dirección) → siete frentes (transformación cultural, incluida la de SST; Confiabilidad Humana; Liderazgo en SST; Bienestar Productivo; Formación; Diseño avanzado; IA aplicada) → resultados → sectores → clientes → Modelo Inside con las ocho ciencias → lo que cuesta no cambiar → ruta de tres años → cierre según el momento.
+   Fuente de las dos: carpeta `frontera-cc/decks/` del repositorio (`engine.js` es el motor compartido; `<deck>.body.html` y `<deck>.js` son el contenido; `python3 build.py` arma `frontera-cc/sst.html` y `frontera-cc/global.html`).
 1. «Inside frontera conductual» (12-dic-2026), https://claude.ai/artifact/27qB4RGQF2Bd1w6ncy1Jc7. Modelo actual: un solo universo de partículas en GPU que se transforma en cada lámina, capa conductual completa, selector de segmento y modo presentador. Fuente en el repositorio InsideConsulting/Alfa, carpeta `frontera-cc/` (`src.html` + `build.py`).
 2. «Inside Consulting — Transformación cultural» (30-nov-2026), https://claude.ai/artifact/GKUTDwuP8Aghrb6rMRj1Br. Motor de técnicas A a M (hélice, túnel, órbitas, mapa, simulación).
 3. «Inside Consulting × Policía Nacional — Propuesta técnica (Frontera)», https://claude.ai/artifact/T42vrV9P8mV4Ki4x7uHasV. Propuesta técnica pública sobre el motor 2.
@@ -19,9 +22,14 @@ Archivos de esta skill:
 
 ## 0. Capa conductual (lo que hace distinta a cada pieza)
 
+**La ciencia del comportamiento es el método de diseño, no el tema de la presentación** (instrucción de Camilo, 13-dic-2026). Diseña pensando como un científico del comportamiento: ¿qué decisión tiene que tomar esta persona, qué la frena y qué contexto la hace fácil? La pieza habla de **lo que hace Inside, sus resultados, sus clientes y los indicadores que mueve**; los principios deciden el orden, las interacciones y los encuadres, pero no se enseñan en pantalla. La explicación de cada decisión va solo en el modo presentador («Decisión de diseño · …»). La lámina de revelación de principios (punto 3) queda solo para conferencias o talleres sobre ciencias del comportamiento, no para presentaciones comerciales.
+
+Preguntas de diseño por lámina: 1) ¿qué hace el cliente aquí (elige, apuesta, calcula, compara)? 2) ¿el dato de Inside llega después de que el cliente se comprometió con una respuesta? 3) ¿el costo de no actuar va antes que el beneficio? 4) ¿hay prueba de pares (casos, sectores, clientes) antes de pedir la decisión? 5) ¿la decisión final es pequeña, concreta y del tamaño del momento del cliente?
+
+
 1. **Experiencia antes que explicación.** Cada lámina hace que el cliente haga algo (apostar, responder en 3 segundos, comparar dos frases, activar una norma, cambiar una casilla, elegir su ruta) y después nombra el principio. Guion probado en `references/capa-conductual.md`, sección 3.
 2. **Un principio por lámina**, anotado en el **modo presentador** (tecla P): principio, fuente y cómo se aplicó. El cliente no lo ve hasta que el presentador lo active.
-3. **Lámina de revelación** antes del cierre: «Esta presentación aplicó N principios en usted», con dónde lo vivió y la fuente de cada uno. Es la sorpresa y es la garantía ética: lo que no se puede revelar no se usa.
+3. **Lámina de revelación** (solo en conferencias y talleres) antes del cierre: «Esta presentación aplicó N principios en usted», con dónde lo vivió y la fuente de cada uno. Es la sorpresa y es la garantía ética: lo que no se puede revelar no se usa.
 4. **Selector de segmento** al inicio (empresa · ARL o corredor · entidad pública; sección 3f): todo el texto se adapta y la elección se guarda.
 5. **Datos del cliente, no promedios:** la calculadora de pérdida usa sus cifras (o ejemplos rotulados) y su ruta elegida reaparece en el cierre.
 6. **Ética de la influencia:** prohibidos la escasez y la urgencia falsas, los testimonios y logos sin permiso, y los costos escondidos. Toda pieza pasa el filtro 9 de inside-lente-consultora.
@@ -173,7 +181,7 @@ Un solo canvas WebGL fijo detrás de toda la pieza, con 80.000 partículas en es
 | Skill de contenido | inside-propuestas · inside-comercial | inside-propuestas (sección ARL y corredores) | inside-propuestas + 3e + inside-auditor-secop |
 
 ## 3g. Cómo reutilizar el motor actual
-1. Copia `frontera-cc/src.html` y `build.py` del repositorio (o descarga el artefacto 1 con la herramienta de archivos). El logo se inyecta en el ensamblaje (`__LOGO__`), una sola vez.
+1. Para SST o portafolio, parte de `frontera-cc/decks/` (motor compartido `engine.js`, formaciones nuevas: iceberg, escalera, barras, nodos y historia de la cultura). Para una pieza conductual, copia `frontera-cc/src.html` y `build.py` del repositorio (o descarga el artefacto 1 con la herramienta de archivos). El logo se inyecta en el ensamblaje (`__LOGO__`), una sola vez.
 2. Cambia los datos, no los motores: `SEG` (textos por segmento y fórmula de la calculadora), `PHASES`, `LEVERS`, `RECAP`, `EVID` y `CFG` (formación, intensidad del fondo, rotación, modo y extensión por lámina).
 3. Para una lámina nueva: escribe su `<section class="s f" id="..." data-name="...">`, una función de formación y una entrada en `CFG`. Si usa un estado (llenado, fuga), actualízalo en `enter()`.
 4. Las técnicas A a M del motor 2 se pueden traer como láminas propias cuando el caso lo pida (túnel de la ruta, mapa de Colombia, órbitas de sectores).
@@ -207,7 +215,9 @@ Por defecto propone las tres capas: link en vivo + PPTX con video + PDF.
 
 En propuestas largas, intercala entre esas secciones las técnicas G (historia del cliente), H (antes y después), I (simulación), J (ruta en túnel), K (costos con cifras del cliente) y L (mapa de su operación).
 
-**Estructura conductual (modelo actual, recomendado para primeras reuniones y presentaciones a gerentes):** apertura con selector → hábito → Sistema 1 → pérdida con calculadora → norma social → opción por defecto → Modelo Inside → evidencia de Inside → arme su ruta → revelación de principios → cierre con compromiso. Para una propuesta formal, este bloque abre (5 a 8 minutos) y sigue el contenido de inside-propuestas (alcance, cronograma, equipo, inversión).
+**Presentaciones oficiales (dic 2026):** para seguridad y salud en el trabajo usa la estructura de la referencia 0a; para el portafolio completo, la de la 0b. Ambas abren con una o dos actividades (pregunta, apuesta del hábito, tres segundos, calculadora) y dedican el resto a lo que hace Inside, resultados, clientes e indicadores.
+
+**Estructura conductual (para conferencias y talleres sobre ciencias del comportamiento):** apertura con selector → hábito → Sistema 1 → pérdida con calculadora → norma social → opción por defecto → Modelo Inside → evidencia de Inside → arme su ruta → revelación de principios → cierre con compromiso. Para una propuesta formal, este bloque abre (5 a 8 minutos) y sigue el contenido de inside-propuestas (alcance, cronograma, equipo, inversión).
 
 ## 6. Checklist antes de entregar
 
@@ -247,6 +257,8 @@ En propuestas largas, intercala entre esas secciones las técnicas G (historia d
 | tekma-estilo-frontera | — | Versión de este estilo para tekma; nunca mezclar marcas |
 
 ## 8. Decisiones abiertas de Camilo (no inventar mientras sigan abiertas)
+- Alcance de la línea **Diseño avanzado** en la presentación Global: sin definir; la tarjeta dice «Alcance por confirmar» y no se presenta hasta que Camilo lo cierre.
+- Permiso de uso de los nombres de clientes en las presentaciones oficiales (salen de la landing de referencia; confirmar antes de compartir fuera de una reunión privada).
 - Foto aprobada de Camilo para el cierre: falta el archivo; mientras tanto, iniciales y botón de carga en modo presentador.
 - Dirección de Medellín (dos versiones en las skills) y de Bogotá (Calle o Carrera).
 - Estilo del deck PPTX editable: inside-comercial pide fondo blanco con tarjetas crema; esta skill prohíbe barras de acento. Propuesta: frontera para lo que se presenta en vivo; deck blanco de inside-comercial solo para PPTX editable, sin filetes de acento.

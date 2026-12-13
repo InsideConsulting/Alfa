@@ -1,0 +1,143 @@
+<header class="top">
+  <img data-logo alt="Inside Consulting">
+  <span class="sp"></span>
+  <button class="pill" id="presBtn" aria-pressed="false" title="Tecla P">Modo presentador</button>
+</header>
+<nav class="dots" aria-label="Láminas"></nav>
+
+<main>
+<section class="s f" id="inicio" data-name="Inicio">
+  <div class="col">
+    <p class="eyebrow rv">Inside Transformación Cultural Global</p>
+    <h1 class="rv">La cultura es lo que su gente hace cuando nadie mira.</h1>
+    <p class="lead rv">Transformamos culturas con ciencias del comportamiento: seguridad, liderazgo, bienestar, formación, diseño e inteligencia artificial, en una sola ruta.</p>
+    <p class="rv" style="margin-top:22px;font-weight:600">¿En qué momento está su organización?</p>
+    <div class="moment rv" role="group" aria-label="Momento de la organización" id="moments"></div>
+    <div class="hint rv"><kbd>↓</kbd> o desplácese · <kbd>P</kbd> modo presentador</div>
+    <div class="why"><b>Decisión de diseño · empezar donde está el cliente.</b> Elegir su momento hace que la pieza le hable a esa persona y que el cierre le proponga un paso a su medida, ni más grande ni más pequeño (Rogers, Kuiper y Kirker, 1977; Fogg, 2009).</div>
+  </div>
+</section>
+
+<section class="s f" id="habito" data-name="Hábito">
+  <div class="col">
+    <h2 class="rv" id="habT">Antes de seguir: ¿qué parte de lo que hace su gente cada día es hábito?</h2>
+    <div id="habAsk" class="rv">
+      <p class="lead">Haga su apuesta. Nadie más la ve.</p>
+      <label for="guess" class="src">Mi apuesta: <b id="guessV" style="color:var(--ye);font-size:20px">20 %</b></label>
+      <input type="range" id="guess" min="0" max="100" value="20" aria-describedby="guessV">
+      <button class="btn" id="reveal" style="margin-top:14px">Ver la respuesta</button>
+    </div>
+    <div id="habAns" class="hide">
+      <div class="big" id="habNum">0 %</div>
+      <p class="lead">de las conductas diarias se repite casi sin pensar, en el mismo lugar y a la misma hora. Usted apostó <b id="habG" style="color:var(--ye)"></b>.</p>
+      <p class="src">Fuente: <i>Wood, Quinn y Kashy (2002), Journal of Personality and Social Psychology</i>.</p>
+      <p class="so">Por eso la cultura no cambia con un decreto ni con una campaña. Cambia cuando cambia el contexto donde ocurre el hábito.</p>
+    </div>
+    <div class="why"><b>Decisión de diseño · apostar antes de saber.</b> Predecir antes de ver el dato hace que se recuerde más (Slamecka y Graf, 1978) y abre la conversación desde la experiencia del cliente, no desde Inside.</div>
+  </div>
+</section>
+
+<section class="s f" id="historia" data-name="La cultura se mueve">
+  <div class="col">
+    <h2 class="rv">Toda organización tiene una cultura, aunque nadie la haya diseñado.</h2>
+    <div class="storyctl rv" role="group" aria-label="Estados de la cultura" id="storyBtns"></div>
+    <p class="lead rv" id="storyTxt" aria-live="polite"></p>
+    <div class="why"><b>Decisión de diseño · mostrar el cambio, no describirlo.</b> El cliente mueve la cultura de dispersa a alineada con sus propias manos. Una imagen que cambia ante sus ojos se recuerda más que una definición (Paivio, 1971).</div>
+  </div>
+</section>
+
+<section class="s f" id="portafolio" data-name="Lo que hacemos">
+  <div class="col w">
+    <p class="eyebrow rv">Lo que hacemos</p>
+    <h2 class="rv">Siete frentes, un mismo principio: la cultura cambia cuando cambia la conducta.</h2>
+    <div class="tabs rv" role="group" aria-label="Líneas de servicio" id="lineTabs"></div>
+    <div class="card rv" id="lineCard" aria-live="polite"></div>
+    <div class="why"><b>Decisión de diseño · agrupar para entender.</b> Las cuatro líneas de seguridad y salud en el trabajo van marcadas como un solo grupo; un frente al frente a la vez reduce la carga (Sweller, 1988). Cada frente termina en un resultado.</div>
+  </div>
+</section>
+
+<section class="s f" id="resultados" data-name="Resultados">
+  <div class="col w">
+    <p class="eyebrow rv">Resultados medidos</p>
+    <h2 class="rv">Medimos conducta y resultado, no horas de formación.</h2>
+    <div class="kpis rv" id="kpis"></div>
+    <div class="tabs rv" role="group" aria-label="Casos" id="caseTabs"></div>
+    <div class="card rv" id="caseCard" aria-live="polite"></div>
+    <div class="why"><b>Decisión de diseño · evidencia de organizaciones parecidas.</b> Los resultados medidos en pares reducen el riesgo percibido de decidir (Cialdini, 2009).</div>
+  </div>
+</section>
+
+<section class="s f" id="sectores" data-name="Sectores">
+  <div class="col w">
+    <h2 class="rv">Cada sector tiene su reto. Elija el suyo.</h2>
+    <div class="tabs rv" role="group" aria-label="Sectores" id="secTabs"></div>
+    <div class="card rv" id="secCard" aria-live="polite"></div>
+    <div class="why"><b>Decisión de diseño · relevancia.</b> El cliente ve su propio sector, con su reto y lo que hacemos, en lugar de un portafolio genérico.</div>
+  </div>
+</section>
+
+<section class="s f" id="clientes" data-name="Clientes">
+  <div class="col w">
+    <p class="eyebrow rv">Quién ya confió</p>
+    <h2 class="rv">Más de 100 organizaciones. Más de 5.000 líderes.</h2>
+    <div class="logos rv" id="logos"></div>
+    <div class="stories rv" id="stories"></div>
+    <p class="src rv">Sedes en Medellín y Bogotá. Intervenimos donde está la gente: plantas, minas, obras, redes y oficinas, en cualquier región de Colombia.</p>
+    <div class="why"><b>Decisión de diseño · prueba social específica.</b> Nombres reales pesan más que una cifra agregada (Cialdini, 2009). Antes de compartir esta pieza fuera de una reunión privada, confirmar el permiso de uso de cada nombre.</div>
+  </div>
+</section>
+
+<section class="s f" id="modelo" data-name="Modelo Inside">
+  <div class="col">
+    <p class="eyebrow rv">Cómo lo hacemos</p>
+    <h2 class="rv">El Modelo Inside: cuatro fases y una consultoría de inmersión.</h2>
+    <div class="phase rv" role="group" aria-label="Fases del Modelo Inside" id="phases"></div>
+    <div class="pcard rv" id="pcard" aria-live="polite"></div>
+    <p class="src rv" style="margin-top:14px">Ocho ciencias detrás de cada intervención:</p>
+    <div class="sci rv" id="sci"></div>
+    <div class="why"><b>Decisión de diseño · fragmentar y concretar.</b> Cada fase dice qué recibe el cliente; las ciencias van como respaldo, no como lección.</div>
+  </div>
+</section>
+
+<section class="s f" id="costo" data-name="Lo que cuesta">
+  <div class="col panel rv">
+    <h2>Lo que cuesta no cambiar, con sus propias cifras.</h2>
+    <div class="calc" id="calc"></div>
+    <p class="src" style="margin-top:-4px">Valores de ejemplo: cámbielos por los suyos. Costo del ausentismo = trabajadores × días de ausencia × salario ÷ 30.</p>
+    <p style="font-weight:600;margin:16px 0 0">¿Cuál de estas dos frases le mueve más?</p>
+    <div class="frames" role="group" aria-label="Dos formas de decir lo mismo">
+      <button class="frame" data-fr="g" aria-pressed="false">Reducir el ausentismo podría liberar al año<b id="frG"></b></button>
+      <button class="frame l" data-fr="l" aria-pressed="false">Cada mes sin intervenir, el ausentismo se lleva<b id="frL"></b></button>
+    </div>
+    <p class="so hide" id="frFb">Es el mismo dinero contado de dos formas: al año como ahorro y cada mes como pérdida. Por eso en Inside presentamos primero lo que hoy se va.</p>
+    <div class="why"><b>Decisión de diseño · el costo de no actuar antes que el beneficio.</b> Una pérdida pesa más que una ganancia del mismo tamaño (Tversky y Kahneman, 1992), y un dato propio vale más que un promedio ajeno.</div>
+  </div>
+</section>
+
+<section class="s f" id="ruta" data-name="Su ruta">
+  <div class="col panel rv">
+    <h2>Arme su ruta de tres años.</h2>
+    <p class="lead">Elija en orden los tres frentes que su organización necesita: el primero será el año 1.</p>
+    <div class="chips" role="group" aria-label="Frentes" id="levers"></div>
+    <p id="routeOut" class="so">Elija hasta tres.</p>
+    <div class="why"><b>Decisión de diseño · lo que uno construye, lo defiende.</b> Armar la ruta aumenta el sentido de dueño (Norton, Mochon y Ariely, 2012), y un horizonte por años convierte el cambio cultural en un plan, no en un evento.</div>
+  </div>
+</section>
+
+<section class="s f" id="cierre" data-name="Cierre">
+  <div class="col">
+    <h2 class="kin" id="kin">Hackeamos la cultura desde adentro.</h2>
+    <p class="lead"><span id="closeTxt"></span> <span class="myroute" id="myRoute"></span></p>
+    <div class="who">
+      <div class="ph" id="ph" aria-label="Foto de Camilo Rico Guzmán">CR</div>
+      <div><b>Camilo Rico Guzmán</b><br><span class="src">Fundador y Director General · Inside Consulting</span><q>La transformación real no se decreta, se diseña.</q>
+        <label class="why" style="margin-top:8px;cursor:pointer">Cargar la foto aprobada <input type="file" id="phIn" accept="image/*" style="font-size:14px;max-width:100%"></label>
+      </div>
+    </div>
+    <button class="btn hold" id="hold"><i></i><span id="holdTxt">Mantenga presionado para agendar la conversación</span></button>
+    <div class="done hide" id="done" aria-live="polite">Hecho. <b>Agendemos la conversación:</b> escríbanos a <a href="mailto:administrativo@insideconsulting.co">administrativo@insideconsulting.co</a> <button class="btn ghost" id="copy" style="margin-top:10px;color:var(--nv);border-color:rgba(16,26,63,.3)">Copiar correo</button></div>
+    <div class="why"><b>Decisión de diseño · pico y final.</b> La experiencia se recuerda por su momento más intenso y por su final (Kahneman y otros, 1993). El cierre devuelve la ruta del cliente y le pide un paso del tamaño de su momento.</div>
+  </div>
+</section>
+</main>
+<footer class="ft"><span>Inside Consulting · Hackeamos la cultura desde adentro</span><span>Medellín · Bogotá · cobertura nacional</span><span>Documento confidencial · los valores de la calculadora son de ejemplo</span></footer>

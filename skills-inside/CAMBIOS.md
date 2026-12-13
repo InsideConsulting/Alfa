@@ -48,3 +48,12 @@ Las skills vienen sincronizadas desde la organización, así que los cambios hec
 3. **Deck PPTX editable**: inside-comercial pide tarjetas con filete superior y frontera prohíbe las barras de acento. Propuesta: frontera para lo que se presenta en vivo y deck blanco sin filetes para el PPTX editable.
 4. **Foto aprobada de Camilo** para el cierre de las presentaciones.
 5. **Nombres de clientes en piezas públicas** (INMEL, Renting Colombia, El Cóndor, Grupo 4G, Mutual Ser): el canon los permite en propuestas y los oculta en redes salvo permiso. Confirmar con qué clientes hay permiso.
+
+## Ronda 3 · 13-dic-2026 · Dos presentaciones oficiales
+
+- **Inside Frontera Conductual · SST** (https://claude.ai/artifact/LwQqYRSjMQjrEGHnQniPzu): una sola para empresas y ARL o corredores.
+- **Inside Transformación Cultural Global** (https://claude.ai/artifact/6L1whXwK7UuFUTauqnSLGV): portafolio completo con siete frentes.
+- Fuente: `frontera-cc/decks/` (motor compartido `engine.js` + contenido por presentación; `python3 build.py`).
+- `inside-estilo-frontera/SKILL.md`: la ciencia del comportamiento pasa a ser **el método de diseño** (sección 0), las dos presentaciones quedan como referencias 0a y 0b, la lámina de revelación queda solo para conferencias y talleres, y se agregan dos decisiones abiertas (Diseño avanzado y permiso de nombres de clientes).
+- `references/capa-conductual.md`: nueva sección 0 (método COM-B + EAST), guiones probados de SST y Global, y ajuste de la regla de transparencia y del checklist.
+- Pendiente de Camilo: alcance de **Diseño avanzado** (la tarjeta dice «Alcance por confirmar»).

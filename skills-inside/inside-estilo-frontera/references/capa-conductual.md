@@ -4,11 +4,15 @@ Fuente única de los principios de ciencias del comportamiento que Inside aplica
 
 Lo usan: inside-estilo-frontera (motor y láminas), inside-propuestas e inside-comercial (estructura de la decisión), inside-redactor-seguimiento (correos), inside-marketing-redes y reel-post-sesion (contenido), inside-gestion-proyectos (informes), inside-lente-consultora (filtro ético) e inside-director-comercial (revisión).
 
+## 0. Método: pensar como científico del comportamiento
+
+La capa conductual es **cómo se diseña**, no **qué se muestra**. Antes de escribir una lámina, responde: ¿qué decisión busca la pieza?, ¿qué la frena (capacidad, oportunidad o motivación; COM-B, Michie y otros, 2011)?, ¿qué contexto la vuelve fácil, atractiva, social y oportuna (EAST, BIT 2014)? El contenido visible es Inside: lo que hace, resultados, clientes e indicadores. Los principios se notan en el orden (pregunta antes que dato, pérdida antes que beneficio, prueba de pares antes de la decisión), en las interacciones y en el cierre; su explicación va solo en el modo presentador.
+
 ## 1. Cinco reglas que no se negocian
 
 1. **Experiencia antes que explicación.** Cada principio entra como algo que el cliente hace (apuesta, responde, elige, compara, construye) y solo después se nombra.
 2. **Datos verdaderos o nada.** Toda cifra científica lleva autor, año y revista o libro. Toda cifra del cliente sale del cliente. Los valores de ejemplo se rotulan como tales en pantalla.
-3. **Transparencia.** En toda pieza larga se revela al final qué principios se usaron (la lámina «Esta presentación aplicó N principios en usted»). Lo que no se puede revelar sin vergüenza no se usa.
+3. **Transparencia.** En conferencias y talleres se revela al final qué principios se usaron; en presentaciones comerciales, cada decisión de diseño queda explicada en el modo presentador (la lámina «Esta presentación aplicó N principios en usted»). Lo que no se puede revelar sin vergüenza no se usa.
 4. **Prohibido:** escasez falsa («solo quedan 2 cupos» sin ser cierto), urgencia inventada, testimonios o logos sin permiso, letra pequeña que esconde costos, opción por defecto que perjudica al cliente, comparaciones con la competencia sin fuente.
 5. **Un principio por lámina o bloque.** Si una lámina usa tres, ninguno se siente.
 
@@ -36,7 +40,13 @@ Lo usan: inside-estilo-frontera (motor y láminas), inside-propuestas e inside-c
 
 Cifras textuales que se pueden citar tal cual: 43 % (hábito), 2,25 (pérdida), 35,1 % y 44,1 % (toallas), 12 % y 99,98 % (donación), «más de la mitad de los estudiantes de Harvard, MIT y Princeton dio la respuesta intuitiva» (Frederick, 2005; Kahneman, 2011). Cualquier otra cifra científica se verifica en la fuente antes de usarla.
 
-## 3. Guion conductual de una presentación (orden probado)
+## 3. Guiones probados
+
+**SST (presentación oficial):** pregunta del último accidente grave (curiosidad) → tres segundos, saber no es hacer (vivirlo) → iceberg del costo oculto (pérdida, revelado después de imaginar) → calculadora con cifras propias (encuadre) → escalera del mínimo al máximo (autoevaluación y brecha) → cuatro líneas (fragmentación) → resultados e indicadores (evidencia de pares) → Modelo Inside (concreción) → clientes (prueba social) → siguiente paso: tres indicadores o piloto en tres afiliadas (elección acotada, riesgo bajo) → cierre con compromiso.
+
+**Global (portafolio):** momento de la organización (relevancia) → apuesta del hábito (predicción) → la cultura se mueve (imagen que cambia) → siete frentes → resultados → sectores (relevancia) → clientes → Modelo Inside → lo que cuesta no cambiar (pérdida) → ruta de tres años (efecto IKEA) → cierre del tamaño del momento.
+
+**Conferencias y talleres sobre ciencias del comportamiento** (orden probado):
 
 | Lámina | Principio | Interacción | Formación de partículas |
 |---|---|---|---|
@@ -61,6 +71,7 @@ En una propuesta formal, este guion es el **bloque de apertura** (5 a 8 minutos)
 - [ ] ¿Toda cifra científica tiene autor y año, y toda cifra del cliente tiene fuente?
 - [ ] ¿El costo de no actuar aparece antes que la inversión?
 - [ ] ¿Hay una sola decisión al final, con fecha?
-- [ ] ¿Se revela qué principios se usaron?
+- [ ] ¿La pieza habla de Inside (resultados, clientes, indicadores) y deja la explicación de los principios en el modo presentador?
+- [ ] En conferencias y talleres: ¿se revela qué principios se usaron?
 - [ ] ¿Ningún punto de la sección 1.4 (prohibidos) aparece?
 - [ ] ¿La pieza pasaría la lente consultora (inside-lente-consultora, filtro 9: ética de la influencia)?

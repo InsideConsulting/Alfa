@@ -1,0 +1,190 @@
+<header class="top">
+  <img data-logo alt="Inside Consulting">
+  <span class="sp"></span>
+  <span class="src lbl">Usted mira desde</span>
+  <div class="seg" role="group" aria-label="Segmento">
+    <button data-seg="empresa" aria-pressed="true">Empresa</button>
+    <button data-seg="arl" aria-pressed="false">ARL<span class="lg"> o corredor</span></button>
+  </div>
+  <button class="pill" id="presBtn" aria-pressed="false" title="Tecla P">Modo presentador</button>
+</header>
+<nav class="dots" aria-label="Láminas"></nav>
+
+<main>
+<section class="s f" id="inicio" data-name="Inicio">
+  <div class="col">
+    <p class="eyebrow rv">Inside Frontera Conductual · Seguridad y Salud en el Trabajo</p>
+    <h1 class="rv">La seguridad no se cumple. Se vuelve conducta.</h1>
+    <p class="lead rv" data-t="lead0"></p>
+    <p class="rv" style="margin-top:26px;font-weight:600">¿Desde dónde mira esta conversación?</p>
+    <div class="chips rv" role="group" aria-label="Elija su punto de vista">
+      <button class="chip" data-seg="empresa" aria-pressed="true">Cuido a la gente de una empresa</button>
+      <button class="chip" data-seg="arl" aria-pressed="false">Acompaño empresas desde una ARL o un corredor</button>
+    </div>
+    <div class="hint rv"><kbd>↓</kbd> o desplácese · <kbd>P</kbd> modo presentador</div>
+    <div class="why"><b>Decisión de diseño · relevancia personal.</b> Elegir el punto de vista antes de ver el contenido hace que todo lo demás le hable a esa persona: cifras, ejemplos y siguiente paso cambian con la respuesta (Rogers, Kuiper y Kirker, 1977).</div>
+  </div>
+</section>
+
+<section class="s f" id="pregunta" data-name="La pregunta">
+  <div class="col">
+    <h2 class="rv" data-t="q1"></h2>
+    <p class="lead rv">Una sola pregunta: ¿la persona conocía el procedimiento?</p>
+    <div class="chips rv" role="group" aria-label="Respuesta">
+      <button class="chip" data-know="si" aria-pressed="false">Sí, lo conocía</button>
+      <button class="chip" data-know="no" aria-pressed="false">No lo conocía</button>
+      <button class="chip" data-know="ns" aria-pressed="false">No lo sé</button>
+    </div>
+    <div class="fb hide" id="knowFb" aria-live="polite"></div>
+    <div class="why"><b>Decisión de diseño · pregunta antes que dato.</b> La pieza no abre con Inside: abre con un recuerdo propio del cliente. Una pregunta abierta crea una tensión que la mente quiere cerrar (Loewenstein, 1994), y el resto de la reunión la cierra.</div>
+  </div>
+</section>
+
+<section class="s f" id="sistemas" data-name="Saber no es hacer">
+  <div class="col">
+    <h2 class="rv">Saber no es hacer. Compruébelo en tres segundos.</h2>
+    <p class="lead rv">Un casco y unos guantes cuestan <b>$110.000</b>. El casco cuesta <b>$100.000 más</b> que los guantes. ¿Cuánto cuestan los guantes?</p>
+    <div class="chips rv" role="group" aria-label="Respuesta">
+      <button class="chip" data-ans="10" aria-pressed="false">$10.000</button>
+      <button class="chip" data-ans="5" aria-pressed="false">$5.000</button>
+    </div>
+    <div class="fb hide" id="crtFb" aria-live="polite"></div>
+    <p class="so hide" id="crtSo" data-t="so2"></p>
+    <div class="why"><b>Decisión de diseño · vivirlo convence más que explicarlo.</b> La pregunta clásica de Frederick (2005) hace que el propio cliente responda en automático. El error es suyo, y por eso el argumento también. Inside interviene el contexto donde se decide en automático (Kahneman, 2011).</div>
+  </div>
+</section>
+
+<section class="s f" id="iceberg" data-name="Lo que no se ve">
+  <div class="col">
+    <p class="eyebrow rv">Caso real · sector eléctrico · más de 600 trabajadores</p>
+    <h2 class="rv">En libros, 31 accidentes costaban $63 M. ¿Cuánto costaban de verdad?</h2>
+    <button class="btn rv" id="iceBtn">Ver el costo real</button>
+    <div class="hide" id="iceAns">
+      <div class="cmpline">
+        <div class="a"><b>$63 M</b><span>lo que se veía en libros</span></div>
+        <div class="z"><b id="iceNum">$0</b><span>costo real estimado</span></div>
+      </div>
+      <p class="lead">Lo visible era apenas cerca del 0,1 % del costo real. Después de la intervención, la accidentalidad bajó <b style="color:var(--or)">42 %</b>.</p>
+      <p class="so" data-t="so3"></p>
+    </div>
+    <div class="why"><b>Decisión de diseño · el costo de no actuar va antes que el beneficio.</b> Una pérdida pesa más que una ganancia del mismo tamaño (Tversky y Kahneman, 1992). El dato se revela después de que el cliente imagina su propia cifra. Caso: INMEL; nombrarlo solo en reuniones privadas.</div>
+  </div>
+</section>
+
+<section class="s f" id="cifra" data-name="Su cifra">
+  <div class="col panel rv">
+    <h2>Haga la cuenta con sus propias cifras.</h2>
+    <div class="calc" id="calc"></div>
+    <p class="src" style="margin-top:-4px">Valores de ejemplo: cámbielos por los suyos. <span data-t="fx"></span></p>
+    <p style="font-weight:600;margin:16px 0 0">¿Cuál de estas dos frases le mueve más?</p>
+    <div class="frames" role="group" aria-label="Dos formas de decir lo mismo">
+      <button class="frame" data-fr="g" aria-pressed="false"><span data-t="gain"></span><b id="frG"></b></button>
+      <button class="frame l" data-fr="l" aria-pressed="false"><span data-t="loss"></span><b id="frL"></b></button>
+    </div>
+    <p class="so hide" id="frFb">Es el mismo dinero contado de dos formas: al año como ahorro y cada mes como pérdida. Por eso en Inside presentamos primero lo que hoy se va.</p>
+    <div class="why"><b>Decisión de diseño · un dato propio vale más que un promedio ajeno.</b> La calculadora usa las cifras del cliente y muestra el mismo valor con dos encuadres (Tversky y Kahneman, 1981). Las barras acumulan lo que se pierde mes a mes.</div>
+  </div>
+</section>
+
+<section class="s f" id="escalera" data-name="Mínimo y máximo">
+  <div class="col">
+    <h2 class="rv">Del mínimo necesario al máximo posible.</h2>
+    <p class="lead rv" data-t="stairQ"></p>
+    <div class="steps rv" role="group" aria-label="Nivel actual" id="steps"></div>
+    <p class="so rv" id="stairOut">Elija un nivel.</p>
+    <div class="why"><b>Decisión de diseño · autoevaluación y brecha visible.</b> Ubicarse uno mismo en la escalera crea compromiso con el siguiente peldaño, y ver la distancia hasta «Impactar» convierte la brecha en meta (Locke y Latham, 2002).</div>
+  </div>
+</section>
+
+<section class="s f" id="lineas" data-name="Cuatro líneas">
+  <div class="col w">
+    <p class="eyebrow rv">Lo que hacemos</p>
+    <h2 class="rv">Cuatro líneas para que la seguridad se vuelva conducta.</h2>
+    <div class="tabs rv" role="group" aria-label="Líneas de SST" id="lineTabs"></div>
+    <div class="card rv" id="lineCard" aria-live="polite"></div>
+    <div class="why"><b>Decisión de diseño · una línea a la vez.</b> Cuatro opciones, una al frente: menos carga y más recuerdo que un portafolio completo en una sola lámina (Sweller, 1988). Cada línea termina en un indicador, no en una lista de talleres.</div>
+  </div>
+</section>
+
+<section class="s f" id="resultados" data-name="Resultados">
+  <div class="col w">
+    <p class="eyebrow rv">Resultados medidos</p>
+    <h2 class="rv">Medimos conducta y resultado, no horas de formación.</h2>
+    <div class="kpis rv" id="kpis"></div>
+    <div class="tabs rv" role="group" aria-label="Casos" id="caseTabs"></div>
+    <div class="card rv" id="caseCard" aria-live="polite"></div>
+    <div class="why"><b>Decisión de diseño · evidencia de organizaciones parecidas.</b> Los resultados medidos en pares reducen el riesgo percibido de decidir (Cialdini, 2009). Las barras muestran el cambio frente a la línea base de cada caso.</div>
+  </div>
+</section>
+
+<section class="s f" id="indicadores" data-name="Indicadores">
+  <div class="col w">
+    <h2 class="rv">Los indicadores que movemos.</h2>
+    <p class="lead rv">Los indicadores reactivos cuentan lo que ya pasó. Los proactivos muestran la conducta antes del accidente. Medimos los dos.</p>
+    <div class="chips rv" role="group" aria-label="Tipo de indicador">
+      <button class="chip" data-ind="r" aria-pressed="true">Reactivos</button>
+      <button class="chip" data-ind="p" aria-pressed="false">Proactivos</button>
+    </div>
+    <div class="ind rv" id="indList"></div>
+    <p class="so rv">Línea base al inicio, tablero de seguimiento y reporte trimestral a la dirección<span data-t="indTo"></span>.</p>
+    <div class="why"><b>Decisión de diseño · hacer visible la conducta.</b> Lo que se mide y se muestra se vuelve norma (Cialdini, 2009). En la formación, cada persona que cambia de color es una conducta segura visible.</div>
+  </div>
+</section>
+
+<section class="s f" id="modelo" data-name="Modelo Inside">
+  <div class="col">
+    <p class="eyebrow rv">Cómo lo hacemos</p>
+    <h2 class="rv">El Modelo Inside: cuatro fases y una consultoría de inmersión.</h2>
+    <div class="phase rv" role="group" aria-label="Fases del Modelo Inside" id="phases"></div>
+    <div class="pcard rv" id="pcard" aria-live="polite"></div>
+    <div class="why"><b>Decisión de diseño · fragmentar y concretar.</b> Cada fase dice qué recibe el cliente. Lo concreto reduce la incertidumbre de comprar un servicio intangible.</div>
+  </div>
+</section>
+
+<section class="s f" id="clientes" data-name="Clientes">
+  <div class="col w">
+    <p class="eyebrow rv">Quién ya confió</p>
+    <h2 class="rv">Más de 100 organizaciones. Más de 5.000 líderes.</h2>
+    <div class="logos rv" id="logos"></div>
+    <div class="stories rv" id="stories"></div>
+    <p class="src rv">Presencia en Antioquia, Bogotá, Bucaramanga, Cali, la costa norte y Casanare. Sedes en Medellín y Bogotá.</p>
+    <div class="why"><b>Decisión de diseño · prueba social específica.</b> Nombres reales del mismo sector pesan más que una cifra agregada (Cialdini, 2009). Antes de compartir esta pieza fuera de una reunión privada, confirmar el permiso de uso de cada nombre.</div>
+  </div>
+</section>
+
+<section class="s f" id="siguiente" data-name="Siguiente paso">
+  <div class="col panel rv">
+    <h2 data-t="nextT"></h2>
+    <div class="segonly arl">
+      <p class="lead">La ARL pone la marca y la relación. Inside pone la transformación medible.</p>
+      <div class="pilot">
+        <div>Elegimos juntos tres empresas afiliadas con siniestralidad relevante.</div>
+        <div>Levantamos la línea base de indicadores reactivos y proactivos.</div>
+        <div>Intervenimos con el Modelo Inside, en campo, con los líderes.</div>
+        <div>Reporte trimestral y decisión de escalar con datos, no con percepción.</div>
+      </div>
+    </div>
+    <p style="font-weight:600;margin:14px 0 0" data-t="pickQ"></p>
+    <div class="chips" role="group" aria-label="Indicadores prioritarios" id="levers"></div>
+    <p id="routeOut" class="so">Elija hasta tres.</p>
+    <div class="why"><b>Decisión de diseño · lo que uno elige, lo defiende.</b> Elegir las prioridades aumenta el sentido de dueño (Norton, Mochon y Ariely, 2012), y seis opciones con tope de tres evitan la parálisis (Iyengar y Lepper, 2000). Para la ARL, el piloto en tres afiliadas baja el riesgo de decir sí.</div>
+  </div>
+</section>
+
+<section class="s f" id="cierre" data-name="Cierre">
+  <div class="col">
+    <h2 class="kin" id="kin">Hackeamos la cultura desde adentro.</h2>
+    <p class="lead"><span data-t="close"></span> <span class="myroute" id="myRoute"></span></p>
+    <div class="who">
+      <div class="ph" id="ph" aria-label="Foto de Camilo Rico Guzmán">CR</div>
+      <div><b>Camilo Rico Guzmán</b><br><span class="src">Fundador y Director General · Inside Consulting</span><q>La transformación real no se decreta, se diseña.</q>
+        <label class="why" style="margin-top:8px;cursor:pointer">Cargar la foto aprobada <input type="file" id="phIn" accept="image/*" style="font-size:14px;max-width:100%"></label>
+      </div>
+    </div>
+    <button class="btn hold" id="hold"><i></i><span>Mantenga presionado para agendar la conversación</span></button>
+    <div class="done hide" id="done" aria-live="polite">Hecho. <b>Agendemos la conversación:</b> escríbanos a <a href="mailto:administrativo@insideconsulting.co">administrativo@insideconsulting.co</a> <button class="btn ghost" id="copy" style="margin-top:10px;color:var(--nv);border-color:rgba(16,26,63,.3)">Copiar correo</button></div>
+    <div class="why"><b>Decisión de diseño · pico y final.</b> La experiencia se recuerda por su momento más intenso y por su final (Kahneman y otros, 1993). El cierre devuelve las prioridades que eligió el cliente y pide un compromiso pequeño y activo.</div>
+  </div>
+</section>
+</main>
+<footer class="ft"><span>Inside Consulting · Hackeamos la cultura desde adentro</span><span>Medellín · Bogotá · cobertura nacional</span><span>Documento confidencial · los valores de la calculadora son de ejemplo</span></footer>
