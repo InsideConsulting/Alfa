@@ -6,6 +6,8 @@ Fecha: 13-dic-2026 · Dueño: Camilo Rico (Director General, Inside Consulting) 
 
 Inside Consulting (marca; razones sociales Sapiens Strategy S.A.S. e Inside Transformación S.A.S.) necesita un **producto de mentoría ejecutiva** propio, basado en evidencia doctoral y postdoctoral y diseñado con ciencias del comportamiento. Se vende a empresas y se entrega a CEOs, C-levels y líderes en general.
 
+**Quién mentorea a quién (decidido por Camilo).** El mentor principal es el CEO, que mentorea a sus subalternos directos. El mismo modelo se usa en cascada: esos subalternos lo aplican luego como mentores de sus propios equipos u otras personas. Por ahora Inside **no acompaña** el proceso: la guía tiene que bastarse sola, con la preparación del mentor, la autoevaluación y la medición incluidas. El canal de venta queda fuera de este trabajo.
+
 Para construirlo se crean **cuatro agentes reutilizables (skills)** que corren en cadena: investigar, construir el modelo, atacarlo y redactarlo. Los agentes deben servir de nuevo para actualizar el modelo o investigar otros temas.
 
 ## 2. Entregables
@@ -27,7 +29,8 @@ Para construirlo se crean **cuatro agentes reutilizables (skills)** que corren e
 **No objetivos**
 - No es un programa de coaching profesional certificado. Se distingue mentoría de coaching y de sponsorship, y se dice dónde se cruzan.
 - No se crea plataforma tecnológica ni software.
-- No se diseña la propuesta comercial ni el precio (eso lo hace después `inside-propuestas`).
+- No se diseña la propuesta comercial, el precio ni el canal de venta.
+- No se diseña acompañamiento de Inside (por ahora el modelo se aplica sin consultor).
 
 **Antiobjetivos (fracaso aunque "funcione")**
 - Citas inventadas, mal atribuidas o sin verificar.
@@ -88,7 +91,9 @@ Para construirlo se crean **cuatro agentes reutilizables (skills)** que corren e
 **Qué construye**
 1. Nombre provisional y promesa del modelo (Camilo aprueba el nombre).
 2. Principios de diseño (5 a 7), cada uno con su evidencia.
-3. Arquitectura: fases alineadas al Modelo Inside (Insight → Structure → Develop → Evaluate), roles (CEO mentor, ejecutivo mentorado, patrocinador, Inside), duración y cadencia.
+3. Arquitectura: fases alineadas al Modelo Inside (Insight → Structure → Develop → Evaluate), roles (CEO mentor, ejecutivo mentorado y, en cascada, el ejecutivo como mentor de su equipo), duración y cadencia. El modelo funciona sin acompañamiento de Inside.
+3b. Manejo del doble rol jefe-mentor: qué se separa de la evaluación de desempeño, la confidencialidad y cómo se protege la seguridad psicológica.
+3c. Cascada: cómo el mentorado se vuelve mentor (cuándo está listo, qué cambia en la guía y cómo se sostiene la calidad sin un tercero).
 4. Rituales y herramientas: diagnóstico inicial, acuerdo de mentoría, estructura de sesión, tareas entre sesiones, revisión de mitad de ciclo y cierre.
 5. **Mapa conductual:** por cada conducta objetivo (del mentor y del mentorado), la barrera COM-B y la técnica de cambio de conducta (taxonomía BCT v1 de Michie) que la ataca, con su evidencia.
 6. Diseño del contexto (visión contextualista): qué debe cambiar en agenda, incentivos, rituales de gerencia y gobierno para que la mentoría se sostenga sola.
@@ -102,7 +107,7 @@ Para construirlo se crean **cuatro agentes reutilizables (skills)** que corren e
 **Rol.** Ataca el modelo antes de que llegue a un cliente. Tres lentes independientes, en paralelo, que no se leen entre sí:
 - **CEO colombiano escéptico, sin tiempo:** ¿lo haría? ¿Cuánto tiempo pide? ¿Qué lo haría abandonar en el mes dos?
 - **Académico exigente (revisor de revista):** ¿la evidencia sostiene lo que se afirma? ¿Hay saltos, citas débiles o efectos exagerados?
-- **Comprador (vicepresidente de talento humano, ARL o corredor):** ¿por qué esto y no un programa de coaching? ¿Cómo se mide? ¿Qué riesgo tiene?
+- **Ejecutivo mentorado (subalterno del CEO):** ¿me siento seguro de hablar con franqueza a mi jefe? ¿Qué me haría fingir avances? ¿Lo podría replicar con mi propio equipo?
 
 **Salida.** `modelo/comite_rojo.md`: las fallas ordenadas por gravedad (crítica, alta, media), cada una con una corrección propuesta. El arquitecto corrige y registra qué cambió y qué no, con su razón.
 
@@ -121,13 +126,15 @@ Para construirlo se crean **cuatro agentes reutilizables (skills)** que corren e
 8. Anexo: metodología de la investigación y referencias.
 
 **E4 Guía paso a paso (estructura propuesta, ~30–45 páginas)**
-1. Cómo usar esta guía y qué se le pide al CEO (tiempo real por mes).
+Es autosuficiente: el CEO la aplica sin consultor. Sirve igual para el ejecutivo que después mentorea a su equipo.
+1. Cómo usar esta guía y qué se le pide al mentor (tiempo real por mes). Autodiagnóstico y preparación del mentor.
 2. Antes de empezar: elegir a quién mentorear, conversación de arranque y acuerdo de mentoría (plantilla).
 3. El ciclo completo, mes a mes (6 a 12 meses según el modelo): objetivo, guion de cada sesión, preguntas poderosas, tarea entre sesiones y señal de avance.
 4. Herramientas: plantillas, listas de chequeo y registro de sesión.
 5. Situaciones difíciles: el mentorado que no avanza, conflicto de rol jefe-mentor, temas personales, confidencialidad.
 6. Recomendaciones específicas (qué hacer y qué no) con su porqué.
-7. Cómo medir el avance y cerrar el ciclo.
+7. Cómo medir el avance y cerrar el ciclo (autoevaluación de mentor y mentorado, sin depender de un tercero).
+8. La cascada: cómo pasar el modelo a la siguiente línea de líderes.
 
 **Producción del PDF.** HTML con la marca Inside, convertido a PDF con el Chromium instalado (Playwright), en tamaño carta. Antes de entregar se revisa que el texto no se pise, que las imágenes no salgan pixeladas, que el logo esté y que las páginas corten bien.
 
@@ -164,11 +171,13 @@ Cada control es una pausa real: no se avanza sin el sí de Camilo.
 - Se desbloquean las bases académicas (hecho el 13-dic-2026).
 - Formato final: PDF con el look and feel de Inside Consulting.
 - Entregables: dossier completo y guía paso a paso con recomendaciones específicas.
+- Mentor: el CEO a sus subalternos directos; luego en cascada, los subalternos a sus equipos u otras personas.
+- Inside no acompaña el proceso por ahora: la guía es autosuficiente.
+- El canal de venta no se trata.
 
 ## 10. Propuesto por Claude (corregible)
 
 - Marca escrita "Inside" (Camilo dicta "Insight"; las skills registran "Inside").
-- Cliente objetivo inicial: empresas medianas y grandes en Colombia.
 - Duración del ciclo: la define el arquitecto con la evidencia (rango esperado de 6 a 12 meses).
 - Ubicación de archivos: `skills/`, `investigacion/`, `modelo/` y `entregables/` en este repositorio, rama de trabajo.
 
