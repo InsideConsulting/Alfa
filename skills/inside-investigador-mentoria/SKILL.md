@@ -41,6 +41,7 @@ Uso de los scripts:
 python scripts/buscar_openalex.py "executive mentoring" --filtros "from_publication_date:2000-01-01" --por-pagina 50 --paginas 2 --salida investigacion/crudo_B.jsonl
 python scripts/buscar_openalex.py "mentoring" --filtros "type:dissertation" --salida investigacion/crudo_A.jsonl
 python scripts/verificar_referencias.py investigacion/citadas.jsonl investigacion/verificadas.jsonl
+python scripts/consolidar_matriz.py investigacion/matriz_evidencia.xlsx investigacion/verificadas_*.jsonl
 ```
 
 ## 4. Protocolo
