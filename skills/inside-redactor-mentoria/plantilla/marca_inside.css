@@ -1,0 +1,53 @@
+/* Marca Inside Consulting para documentos impresos (carta). */
+@font-face{font-family:"Poppins";font-weight:400;src:url("fuentes/Poppins-Regular.ttf")}
+@font-face{font-family:"Poppins";font-weight:500;src:url("fuentes/Poppins-Medium.ttf")}
+@font-face{font-family:"Poppins";font-weight:600;src:url("fuentes/Poppins-SemiBold.ttf")}
+@font-face{font-family:"Poppins";font-weight:700;src:url("fuentes/Poppins-Bold.ttf")}
+@font-face{font-family:"Poppins";font-weight:800;src:url("fuentes/Poppins-ExtraBold.ttf")}
+@font-face{font-family:"Inter";font-weight:400;src:url("fuentes/Inter-Regular.ttf")}
+@font-face{font-family:"Inter";font-weight:500;src:url("fuentes/Inter-Medium.ttf")}
+@font-face{font-family:"Inter";font-weight:600;src:url("fuentes/Inter-SemiBold.ttf")}
+@font-face{font-family:"Inter";font-weight:700;src:url("fuentes/Inter-Bold.ttf")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:400;src:url("fuentes/Inter-Italic.ttf")}
+:root{--navy-deep:#101A3F;--navy:#1A2E6E;--naranja:#F27405;--naranja-texto:#C4580A;--teal:#0F8E7C;--amarillo:#F9AA05;--crema:#F7F5F0;--gris:#4A5068}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Inter",sans-serif;font-size:10.5pt;line-height:1.55;color:#1d2233;margin:0}
+h1,h2,h3,h4{font-family:"Poppins",sans-serif;color:var(--navy);letter-spacing:-.02em;line-height:1.1;margin:0 0 .5em}
+h1{font-size:30pt;font-weight:800}
+h2{font-size:19pt;font-weight:700;margin-top:1.2em}
+h3{font-size:13pt;font-weight:600;margin-top:1em}
+h4{font-size:11pt;font-weight:600;color:var(--naranja-texto)}
+p{margin:0 0 .7em}
+a{color:var(--navy)}
+strong{color:var(--navy-deep)}
+.salto{break-before:page}
+.no-cortar{break-inside:avoid}
+/* Portada y separadores de capítulo */
+.portada{break-after:page;height:9.9in;background:var(--navy-deep);color:#fff;padding:.9in .8in;position:relative;margin:-18mm -18mm 0;overflow:hidden}
+.portada h1{color:#fff;font-size:40pt;max-width:85%}
+.portada .sub{font-family:"Poppins";font-size:14pt;color:var(--amarillo);margin-bottom:1.2em}
+.portada .logo{height:46px;filter:brightness(0) invert(1);margin-bottom:1.6in}
+.portada .pie{position:absolute;bottom:.8in;left:.8in;font-size:9pt;color:#c9cde0}
+.portada .onda{position:absolute;right:-1.5in;bottom:1.2in;width:6in;height:6in;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--naranja),transparent 62%);opacity:.55}
+.capitulo{break-before:page;background:var(--crema);margin:0 -18mm;padding:1.1in 18mm .5in;border-left:10px solid var(--naranja)}
+.capitulo .num{font-family:"Poppins";font-weight:800;font-size:48pt;color:var(--naranja);line-height:1}
+/* Bloques */
+.destacado{background:var(--crema);border-left:5px solid var(--naranja);padding:.8em 1em;margin:1em 0;break-inside:avoid}
+.evidencia{border-left:5px solid var(--teal);background:#eef7f5;padding:.7em 1em;margin:1em 0;font-size:9.8pt;break-inside:avoid}
+.alerta{border-left:5px solid var(--amarillo);background:#fff7e6;padding:.7em 1em;margin:1em 0;break-inside:avoid}
+.cifra{font-family:"Poppins";font-weight:800;font-size:28pt;color:var(--naranja-texto);line-height:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tarjeta{border:1px solid #dde0ea;border-top:4px solid var(--navy);padding:.7em .9em;break-inside:avoid;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:.8em 0;font-size:9.4pt;break-inside:auto}
+th{background:var(--navy);color:#fff;font-family:"Poppins";font-weight:600;text-align:left;padding:6px 8px}
+td{border-bottom:1px solid #e1e3ec;padding:6px 8px;vertical-align:top}
+tr{break-inside:avoid}
+tr:nth-child(even) td{background:#fafaf7}
+.check li{list-style:none;margin-left:-1.2em}
+.check li::before{content:"☐  ";color:var(--naranja-texto);font-weight:700}
+.plantilla{border:1.5px dashed var(--navy);padding:.8em 1em;margin:1em 0;break-inside:avoid}
+.plantilla .linea{border-bottom:1px solid #aab;height:1.6em}
+.cita{font-size:8.8pt;color:var(--gris)}
+.referencias p{font-size:8.6pt;padding-left:1.6em;text-indent:-1.6em;margin-bottom:.35em}
