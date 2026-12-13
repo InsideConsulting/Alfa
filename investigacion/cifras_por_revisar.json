@@ -1,0 +1,40 @@
+[
+ {
+  "grupo": "A",
+  "titulo": "Does mentoring matter? A multidisciplinary meta-analysis comparing mentored and non-mentor",
+  "anio": 2008,
+  "doi": "10.1016/j.jvb.2007.04.005",
+  "tamano_efecto": "generalmente pequeño (sin cifra en el resumen)",
+  "no_hallado": [],
+  "hay_resumen": false
+ },
+ {
+  "grupo": "A",
+  "titulo": "Implementation intentions and goal achievement: A meta-analysis of effects and processes",
+  "anio": 2006,
+  "doi": "10.1016/s0065-2601(06)38002-1",
+  "tamano_efecto": "d=0,65",
+  "no_hallado": [
+   "0,65"
+  ],
+  "hay_resumen": false
+ },
+ {
+  "grupo": "B",
+  "titulo": "Does mentoring matter? A multidisciplinary meta-analysis comparing mentored and non-mentor",
+  "anio": 2008,
+  "doi": "10.1016/j.jvb.2007.04.005",
+  "tamano_efecto": "Pequeño en general (según resumen; sin cifra verificada)",
+  "no_hallado": [],
+  "hay_resumen": false
+ },
+ {
+  "grupo": "C",
+  "titulo": "Does mentoring matter? A multidisciplinary meta-analysis comparing mentored and non-mentor",
+  "anio": 2008,
+  "doi": "10.1016/j.jvb.2007.04.005",
+  "tamano_efecto": "Efecto 'generalmente pequeño' (cifra exacta no visible en el resumen)",
+  "no_hallado": [],
+  "hay_resumen": false
+ }
+]
