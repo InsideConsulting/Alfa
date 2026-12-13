@@ -6,7 +6,7 @@ El logo oficial se inserta en base64 desde LOGO_PNG.
 import base64, pathlib, sys
 
 HERE = pathlib.Path(__file__).parent
-LOGO_PNG = pathlib.Path('/tmp/claude-0/s/576294167499/scratchpad/img0.png')
+LOGO_PNG = HERE / 'logo-inside.png'
 DECKS = {
     'sst': dict(title='Inside Frontera Conductual · SST', key='insst-',
                 desc='Presentación inmersiva de Inside Consulting sobre seguridad y salud en el trabajo, para empresas y ARL. Un universo de partículas en 3D cambia de forma en cada lámina: iceberg del costo oculto de los accidentes, escalera del mínimo al máximo, cuatro líneas de servicio, resultados medidos, indicadores, Modelo Inside, clientes y siguiente paso.'),
