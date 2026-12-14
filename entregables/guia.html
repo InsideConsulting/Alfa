@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía del mentor · Mentoría Desde Adentro</title>
+<style>
+@page:first{margin:0}
+h2,h3,h4{break-after:avoid}
+body .portada{margin:0;height:10.2in;padding:1.1in 1in}
+body .portada .pie{left:1in;bottom:1in}
+.kicker{font-family:"Poppins";font-weight:600;font-size:10pt;letter-spacing:.12em;text-transform:uppercase;color:var(--naranja-texto);margin-bottom:.4em}
+.portada .kicker{color:#fff;opacity:.85}
+.capitulo{padding-top:.75in}
+.capitulo h1{font-size:24pt;max-width:92%}
+.capitulo .bajada{font-size:11pt;color:var(--gris);max-width:90%;margin-top:.4em}
+.guion td:first-child{font-family:"Poppins";font-weight:600;color:var(--navy);white-space:nowrap}
+.guion td:nth-child(2){white-space:nowrap;font-weight:600;color:var(--naranja-texto)}
+.dice{font-style:italic;color:#28304d}
+.ficha{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:.6em 0 1em}
+.ficha div{background:var(--crema);padding:.5em .7em;border-top:3px solid var(--naranja);font-size:9.6pt}
+.ficha b{display:block;font-family:"Poppins";color:var(--navy);font-size:8.6pt;text-transform:uppercase;letter-spacing:.06em}
+.sesion-titulo{break-after:avoid;margin-top:1.4em !important;border-bottom:3px solid var(--naranja);padding-bottom:.3em;margin-top:0}
+.preguntas{columns:2;column-gap:22px;margin:.3em 0 .8em;padding-left:1.2em}
+.preguntas li{break-inside:avoid;margin-bottom:.35em}
+.plantilla h4{margin-top:.4em}
+.plantilla .campo{font-size:9.3pt;color:var(--gris);margin:.5em 0 .1em}
+.plantilla table td{height:1.9em}
+.casilla{display:inline-block;width:10px;height:10px;border:1.2px solid var(--navy);margin:0 4px 0 10px;vertical-align:middle}
+.hn td:first-child{width:36%}
+.indice{columns:1;font-size:10.5pt}
+.indice p{display:flex;justify-content:space-between;border-bottom:1px dotted #c4c7d4;margin:.0 0 .45em;padding-bottom:.2em}
+.indice b{font-family:"Poppins";color:var(--naranja-texto);margin-right:.6em}
+.caso{border:1px solid #dde0ea;border-left:5px solid var(--navy);padding:.7em 1em;margin:1em 0;break-inside:avoid}
+.caso h3{margin-top:0}
+.haga td:nth-child(1){color:var(--teal);font-weight:600;width:30%}
+.haga td:nth-child(2){color:#a3420a;font-weight:600;width:28%}
+.haga td:nth-child(3){font-size:9pt}
+.mini{font-size:9pt;color:var(--gris)}
+svg text{font-family:Inter,sans-serif}
+.figura{margin:1em 0;break-inside:avoid}
+.figura .pie-fig{font-size:8.8pt;color:var(--gris);margin-top:.3em}
+.cierre-final{text-align:center;padding-top:.4in;break-inside:avoid}
+.cierre-final .logo{height:54px}
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section class="portada">
+  <div class="onda"></div>
+  <img src="{{LOGO}}" class="logo">
+  <div class="kicker">Guía del mentor · Mentoría Desde Adentro</div>
+  <h1>Seis conversaciones en seis meses convierten el desarrollo de su equipo directivo en conducta, sin consultor</h1>
+  <p class="sub">Modelo de desarrollo directivo del CEO. Guiones, preguntas, plantillas y listas de chequeo para el CEO y, después, para cada directivo que mentorea a su equipo.</p>
+  <div class="pie">Diciembre de 2026<br>Inside Consulting · Sapiens Strategy S.A.S. · Inside Transformación S.A.S.</div>
+</section>
+
+<!-- ÍNDICE -->
+<h2 style="margin-top:0">La guía sigue el orden del ciclo: léala una vez y úsela como herramienta</h2>
+<p>La guía está ordenada en el mismo orden en que ocurre el ciclo. Puede leerla de corrido una vez y luego usar cada parte como herramienta de bolsillo antes de cada sesión.</p>
+<div class="indice">
+  <p><span><b>01</b>Cómo usar esta guía: 6,6 horas al mes y cuatro cosas que la mentoría no es</span></p>
+  <p><span><b>02</b>Prepárese como mentor: el espejo, la formación en cuatro módulos y los errores del jefe que mentorea</span></p>
+  <p><span><b>03</b>Antes de empezar: custodio, garante, política, invitación y línea base</span></p>
+  <p><span><b>04</b>El ciclo sesión a sesión: seis guiones con minutos, preguntas y tareas</span></p>
+  <p><span><b>05</b>Herramientas: los cuatro formatos, el guion de bolsillo y las listas de chequeo</span></p>
+  <p><span><b>06</b>Situaciones difíciles: once casos con lo que se dice y lo que no</span></p>
+  <p><span><b>07</b>Recomendaciones: veintidós "haga / no haga" con su porqué</span></p>
+  <p><span><b>08</b>Medir y cerrar el ciclo: anonimato real, cierre sin graduación y seguimiento del mes 9</span></p>
+  <p><span><b>09</b>La cascada: cuándo el programa baja un nivel y cómo pasar esta guía</span></p>
+</div>
+
+<div class="destacado">
+<strong>Cómo se citan las razones.</strong> Cada recomendación lleva su porqué. Cuando hay estudio, va como (Autor, año) en un recuadro verde. Cuando no lo hay, dice <strong>criterio Inside</strong>: es una decisión de diseño que el primer ciclo debe poner a prueba, no un hallazgo. La mayor parte de la evidencia viene de otros contextos (otros niveles jerárquicos, otros países, otros tipos de mentoría). Por eso esta guía se usa como un piloto que la empresa mide, no como una receta garantizada.
+</div>
+
+<div class="grid3" style="margin-top:1.2em">
+  <div class="tarjeta"><div class="cifra">6</div>sesiones 1:1 de 60 minutos, una al mes, con estructura fija</div>
+  <div class="tarjeta"><div class="cifra">6,6 h</div>al mes del CEO en promedio con 5 directivos; nunca más de 7,7 h</div>
+  <div class="tarjeta"><div class="cifra">4</div>formatos que se llenan; ninguno lo revisa el jefe</div>
+</div>
+
+<!-- PARTE 1 -->
+<section class="capitulo">
+  <div class="num">01</div>
+  <div class="kicker">Cómo usar esta guía</div>
+  <h1>Esta guía le pide 6,6 horas al mes y le ahorra el consultor</h1>
+  <p class="bajada">Está escrita para que el CEO conduzca el ciclo solo. La misma guía sirve después al directivo que mentorea a su propio equipo.</p>
+</section>
+
+<h2>La misma guía sirve al CEO hoy y al directivo que mentoree mañana</h2>
+<div class="grid2">
+  <div class="tarjeta"><h4>Si usted es el CEO</h4><p>Usted es el mentor de sus subalternos directos, hasta 5 a la vez. Lea las partes 1 a 3 antes de la semana 1. Use la parte 4 la víspera de cada sesión. Tenga las partes 5 y 6 a mano.</p></div>
+  <div class="tarjeta"><h4>Si usted es directivo y va a mentorear</h4><p>Usted ya vivió el ciclo como directivo. Ahora lo conduce con hasta 3 personas de su equipo. Las reglas son las mismas. Lo que cambia está en la parte 9.</p></div>
+</div>
+<p>En esta guía no se habla de "mentorados". Frente al equipo se habla de <strong>directivos</strong> y de <strong>sesión de desarrollo directivo</strong>. El lenguaje importa: "mentorado" suena escolar y le quita dignidad a una conversación entre adultos que dirigen una empresa.</p>
+
+<h2>Lo que se promete es un proceso; los resultados se miden</h2>
+<p>La promesa es concreta: en seis meses, con unas 6,6 horas al mes, usted sostiene con cada directivo una conversación mensual de desarrollo. Esa conversación va separada de la evaluación y termina en una conducta practicada. Y usted mide con datos propios si eso mejora la relación, la conducta y la permanencia del equipo.</p>
+<div class="evidencia"><strong>Por qué se puede esperar algo.</strong> Un programa formal de 6 meses, con grupo control, aumentó el compromiso y redujo la intención de irse (Fowler et al., 2019). La mentoría se asocia con menor intención de rotación (Choi et al., 2023). <strong>Por qué no se promete:</strong> esos estudios son de otros países y niveles. No hay ningún estudio de un CEO que mentorea a sus directivos en Colombia. Aumentos de salario y ascensos tampoco se prometen: esos efectos son pequeños o inestables (Allen et al., 2004).</div>
+
+<h2>El tiempo real: 6,6 horas al mes del CEO y 1,5 horas del directivo</h2>
+<table>
+<tr><th>Mes</th><th>Qué hace el CEO (con 5 directivos)</th><th>Horas</th></tr>
+<tr><td>1 · Insight y Structure</td><td>Módulo 1 de formación (2 h) + anuncio en el comité (15 min) + sesión 1 (5 × 60 min) + preparación (5 × 5 min)</td><td><strong>7,7</strong> (tope)</td></tr>
+<tr><td>2 · Develop</td><td>Sesiones (5 h) + preparación (25 min) + seguimientos asincrónicos (5 × 5 min) + módulo 2 (30 min)</td><td>6,3</td></tr>
+<tr><td>3 · Develop, hito</td><td>Igual que el mes 2, con el módulo 3 + revisión del hito con el tablero (30 min)</td><td>6,8</td></tr>
+<tr><td>4 · Develop</td><td>Igual que el mes 2, con el módulo 4</td><td>6,3</td></tr>
+<tr><td>5 · Develop</td><td>Sesiones + preparación + seguimientos</td><td>5,8</td></tr>
+<tr><td>6 · Evaluate</td><td>Sesión 6 de cierre + preparación + seguimientos + 20 min en el círculo de cierre + lectura del informe (45 min)</td><td>6,9</td></tr>
+<tr><td>9 · Seguimiento</td><td>5 × 30 min</td><td>2,5</td></tr>
+</table>
+<p><strong>Total del ciclo: unas 42 horas</strong>, unas 1,5 horas por semana. Con 3 directivos, el mes normal baja a unas 3,5 horas. Cada directivo dedica unas 1,5 horas al mes: 1 hora de sesión y unos 30 minutos de tareas; en los meses 3 y 6 suma 1 hora de círculo de pares. Unas 12 horas en el ciclo.</p>
+<div class="destacado"><strong>Si tiene más de 5 directos,</strong> no escoja usted quién empieza. Se arman dos cohortes <strong>por sorteo</strong>, anunciadas a todo el equipo. La segunda empieza cuando la primera cierra, para no sumar horas.</div>
+
+<h2>El ciclo cabe en seis meses y tiene un punto de control en el mes 3</h2>
+<div class="figura">
+<svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <!-- fases -->
+  <rect x="20" y="20" width="90" height="34" fill="#1A2E6E" rx="3"/>
+  <text x="65" y="35" fill="#fff" font-size="10" text-anchor="middle" font-weight="700">INSIGHT</text>
+  <text x="65" y="48" fill="#fff" font-size="8" text-anchor="middle">sem. 1-2</text>
+  <rect x="112" y="20" width="58" height="34" fill="#0F8E7C" rx="3"/>
+  <text x="141" y="35" fill="#fff" font-size="10" text-anchor="middle" font-weight="700">STRUCT.</text>
+  <text x="141" y="48" fill="#fff" font-size="8" text-anchor="middle">sem. 3-4</text>
+  <rect x="172" y="20" width="318" height="34" fill="#F27405" rx="3"/>
+  <text x="331" y="35" fill="#fff" font-size="10" text-anchor="middle" font-weight="700">DEVELOP</text>
+  <text x="331" y="48" fill="#fff" font-size="8" text-anchor="middle">meses 2 a 5: practicar en el trabajo real</text>
+  <rect x="492" y="20" width="78" height="34" fill="#F9AA05" rx="3"/>
+  <text x="531" y="35" fill="#101A3F" font-size="10" text-anchor="middle" font-weight="700">EVALUATE</text>
+  <text x="531" y="48" fill="#101A3F" font-size="8" text-anchor="middle">cerrar y decidir</text>
+  <rect x="590" y="20" width="70" height="34" fill="#4A5068" rx="3"/>
+  <text x="625" y="35" fill="#fff" font-size="10" text-anchor="middle" font-weight="700">MES 9</text>
+  <text x="625" y="48" fill="#fff" font-size="8" text-anchor="middle">seguimiento</text>
+  <!-- eje -->
+  <line x1="20" y1="90" x2="660" y2="90" stroke="#101A3F" stroke-width="2"/>
+  <line x1="572" y1="90" x2="588" y2="90" stroke="#fff" stroke-width="4" stroke-dasharray="3 3"/>
+  <g font-size="10" fill="#101A3F" text-anchor="middle" font-weight="700">
+    <circle cx="95" cy="90" r="14" fill="#101A3F"/><text x="95" y="94" fill="#fff">1</text>
+    <circle cx="175" cy="90" r="0"/>
+    <circle cx="200" cy="90" r="14" fill="#101A3F"/><text x="200" y="94" fill="#fff">2</text>
+    <circle cx="280" cy="90" r="14" fill="#101A3F"/><text x="280" y="94" fill="#fff">3</text>
+    <circle cx="360" cy="90" r="14" fill="#101A3F"/><text x="360" y="94" fill="#fff">4</text>
+    <circle cx="440" cy="90" r="14" fill="#101A3F"/><text x="440" y="94" fill="#fff">5</text>
+    <circle cx="531" cy="90" r="14" fill="#101A3F"/><text x="531" y="94" fill="#fff">6</text>
+    <circle cx="625" cy="90" r="11" fill="#4A5068"/><text x="625" y="94" fill="#fff">9</text>
+  </g>
+  <text x="20" y="76" font-size="8.5" fill="#4A5068">Mes</text>
+  <!-- filas -->
+  <g font-size="9" fill="#1d2233">
+    <text x="20" y="132" font-weight="700" fill="#1A2E6E">Sesión 1:1</text>
+    <text x="95" y="132" text-anchor="middle">S1 · 60'</text><text x="200" y="132" text-anchor="middle">S2 · 60'</text><text x="280" y="132" text-anchor="middle">S3 · 60'</text><text x="360" y="132" text-anchor="middle">S4 · 60'</text><text x="440" y="132" text-anchor="middle">S5 · 60'</text><text x="531" y="132" text-anchor="middle">S6 · cierre</text><text x="625" y="132" text-anchor="middle">30'</text>
+    <text x="20" y="156" font-weight="700" fill="#1A2E6E">Asincrónico</text>
+    <text x="200" y="156" text-anchor="middle">1 línea</text><text x="280" y="156" text-anchor="middle">1 línea</text><text x="360" y="156" text-anchor="middle">1 línea</text><text x="440" y="156" text-anchor="middle">1 línea</text><text x="531" y="156" text-anchor="middle">1 línea</text>
+    <text x="20" y="180" font-weight="700" fill="#1A2E6E">Formación</text>
+    <text x="95" y="180" text-anchor="middle">Mód. 1 · 2 h</text><text x="200" y="180" text-anchor="middle">Mód. 2 · 30'</text><text x="280" y="180" text-anchor="middle">Mód. 3 · 30'</text><text x="360" y="180" text-anchor="middle">Mód. 4 · 30'</text>
+    <text x="20" y="204" font-weight="700" fill="#1A2E6E">Medición</text>
+    <text x="95" y="204" text-anchor="middle">Línea base</text><text x="280" y="204" text-anchor="middle">Medición</text><text x="531" y="204" text-anchor="middle">Medición</text><text x="625" y="204" text-anchor="middle">Medición</text>
+    <text x="20" y="228" font-weight="700" fill="#1A2E6E">Sin el CEO</text>
+    <text x="280" y="228" text-anchor="middle">Círculo de pares</text><text x="531" y="228" text-anchor="middle">Círculo de cierre</text>
+    <text x="20" y="252" font-weight="700" fill="#1A2E6E">Decisiones</text>
+    <text x="280" y="252" text-anchor="middle">Hito + elección</text><text x="280" y="264" text-anchor="middle">por defecto</text><text x="531" y="252" text-anchor="middle">Informe y</text><text x="531" y="264" text-anchor="middle">¿cascada?</text>
+  </g>
+  <rect x="240" y="114" width="80" height="158" fill="none" stroke="#F27405" stroke-width="1.5" stroke-dasharray="4 3" rx="4"/>
+  <text x="280" y="288" font-size="8.5" fill="#C4580A" text-anchor="middle" font-weight="700">mes 3: punto de control</text>
+</svg>
+<div class="pie-fig">Figura 1. El ciclo de Mentoría Desde Adentro: seis meses en cuatro fases (Insight, Structure, Develop, Evaluate) y un seguimiento en el mes 9. Ninguna sesión ni círculo cae en semanas de junta, cierre o viaje.</div>
+</div>
+
+<h2>Cinco papeles, y los que protegen al directivo no dependen del CEO</h2>
+<table>
+<tr><th>Papel</th><th>Qué hace</th><th>Qué no hace nunca</th></tr>
+<tr><td><strong>CEO mentor</strong></td><td>Hace los 4 módulos; protege el tiempo; conduce con la estructura fija; abre el espacio de desacuerdo; da retroalimentación sobre la conducta; hace su autoevaluación trimestral</td><td>Usar algo de la mentoría para evaluar, ascender, retirar o escoger sucesor; poner la agenda; guardar notas de contenido</td></tr>
+<tr><td><strong>Directivo</strong></td><td>Pone la agenda; escribe y ejecuta sus planes; lleva su hoja de la díada en un soporte personal; nombra un segundo desarrollador</td><td>Está obligado a tratar temas personales o a explicar por qué cambia de mentor</td></tr>
+<tr><td><strong>Segundo desarrollador</strong></td><td>Un par o líder de otra área que el directivo escoge. Conversa con él cada dos meses sobre sus conductas foco. Es la alternativa al CEO</td><td>Informar algo al CEO o a otra persona</td></tr>
+<tr><td><strong>Custodio del proceso</strong></td><td>Agenda; envía recordatorios automáticos; aplica el instrumento anónimo; consolida solo agregados; produce el tablero que llega solo al CEO; recibe declinaciones. Unas 2 h al mes</td><td>Tener rol en compensación, evaluación o sucesión; ver respuestas individuales, contenido u hojas; reportar cancelaciones del CEO</td></tr>
+<tr><td><strong>Garante de la política</strong></td><td>Resuelve en dos semanas si un tema es de desempeño; recibe reclamos; verifica que la sucesión no use información de la mentoría</td><td>Ver contenido de sesiones o evaluar a alguien. Está fuera de la línea del directivo: idealmente un miembro independiente de junta o un asesor externo</td></tr>
+</table>
+
+<div class="no-cortar"><h2>Cuatro cosas que esta mentoría no es</h2>
+<div class="grid2">
+  <div class="tarjeta"><h4>No es evaluación de desempeño</h4><p>Va en otro día, con otro nombre en el calendario y sin indicadores del área. Lo dicho aquí no se usa como evidencia ni se cita.</p></div>
+  <div class="tarjeta"><h4>No es terapia</h4><p>Si aparece tristeza persistente, ansiedad, consumo problemático o ideas de hacerse daño, el CEO escucha, dice que no es su rol y remite. Ver la parte 6.</p></div>
+  <div class="tarjeta"><h4>No es coaching profesional</h4><p>El coaching profesional lo hace alguien sin autoridad sobre usted. Aquí el mentor es el jefe, y por eso hay reglas de doble rol.</p></div>
+  <div class="tarjeta"><h4>No es patrocinio ni sucesión</h4><p>No produce listas, rankings ni recomendaciones sobre personas. La sucesión va por otro proceso, con otros insumos.</p></div>
+</div></div>
+<div class="evidencia"><strong>Por qué estas fronteras.</strong> El meta-análisis de coaching excluye expresamente el coaching jefe-subordinado (Jones et al., 2016): no se puede tomar prestada su evidencia. Solo el patrocinio implica abogar activamente por el ascenso (Ibarra et al., 2010). Y cuando el jefe mentorea de manera informal, el potencial previo predijo cuánta mentoría dio (Green y Bauer, 1995): mezclar desarrollo y decisión reactiva ese sesgo.</div>
+
+<h2>Lo que más pesa: el jefe como mentor sirve si no concentra todos los roles</h2>
+<p>Cuando el jefe directo es mentor, se asocia con más apoyo a la carrera, más compromiso y menos rotación, en estudios de otros niveles jerárquicos (Lapointe y Vandenberghe, 2017; Eby et al., 2015). Pero el riesgo principal va en contra del diseño: el efecto del coaching gerencial sobre el compromiso llegó a ser negativo cuando jefe, coach y mentor eran casi la misma figura (Woo, 2017).</p>
+<div class="alerta"><strong>La regla que sostiene toda la guía.</strong> El CEO desarrolla; no decide sobre personas con lo que oye en la mentoría. Por eso existen el semáforo de temas, la regla de no autoincriminación, el garante, el custodio independiente y la posibilidad de pasar al segundo desarrollador sin dar explicaciones. Ninguna de esas reglas se suspende, ni siquiera en crisis.</div>
+<h2>Tres límites que esta guía no resuelve, y conviene saberlos antes</h2>
+<ul>
+<li><strong>La formación es corta y autoaplicada.</strong> No está probada; por eso se mide si usted pregunta antes de aconsejar, y si no sube, se suma práctica con el par.</li>
+<li><strong>En equipos de menos de 5, no hay anonimato perfecto.</strong> Usted no recibirá su agregado; las salidas que protegen al directivo son la elección por defecto y el garante.</li>
+<li><strong>Decirle que no al CEO nunca es gratis.</strong> Las reglas de voluntariedad bajan ese costo, no lo eliminan. Por eso la declinación se mide solo en agregado.</li>
+</ul>
+
+<!-- PARTE 2 -->
+<section class="capitulo">
+  <div class="num">02</div>
+  <div class="kicker">Prepárese como mentor</div>
+  <h1>Antes de mentorear, el mentor se revisa: 15 minutos de espejo y 3,5 horas de práctica</h1>
+  <p class="bajada">Ningún mentor arranca sin formación, empezando por el CEO. La formación cabe en la agenda: corta, práctica, por módulos y con un par.</p>
+</section>
+
+<h2>El espejo del mentor: qué tan listo está usted para las cuatro conductas clave</h2>
+<p>Hágalo en el módulo 1, en 15 minutos, antes de la primera sesión. Es solo para usted. Nadie lo revisa.</p>
+<div class="plantilla">
+  <h4>Espejo del mentor · autodiagnóstico (15 min)</h4>
+  <p class="campo"><strong>A. Las cuatro conductas clave.</strong> Para cada una, marque sí o no en las tres preguntas.</p>
+  <table>
+  <tr><th>Conducta</th><th>¿Sé hacerlo?<br><span class="mini" style="color:#fff">capacidad</span></th><th>¿Mi agenda y mi entorno lo permiten?<br><span class="mini" style="color:#fff">oportunidad</span></th><th>¿Quiero y me sale por hábito?<br><span class="mini" style="color:#fff">motivación</span></th></tr>
+  <tr><td>Hago al menos dos preguntas abiertas antes de dar un consejo</td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td></tr>
+  <tr><td>Abro el espacio de desacuerdo y respondo sin rebatir</td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td></tr>
+  <tr><td>Doy retroalimentación sobre la conducta, no sobre la persona</td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td></tr>
+  <tr><td>Cuento un caso propio de error o decisión difícil cuando sirve al tema</td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td></tr>
+  </table>
+  <p class="campo"><strong>B. Mi tiempo real.</strong> Horas por semana que puedo proteger de verdad para este ciclo:</p><div class="linea"></div>
+  <p class="campo">Semanas rojas conocidas del semestre (juntas, cierres de mes y trimestre, presupuesto, viajes):</p><div class="linea"></div><div class="linea"></div>
+  <p class="campo"><strong>C. Tres creencias para revisar.</strong> ¿Cuánto me identifico? (1 nada · 5 mucho)</p>
+  <table>
+  <tr><td>"No tengo tiempo para esto."</td><td>1 <span class="casilla"></span> 2 <span class="casilla"></span> 3 <span class="casilla"></span> 4 <span class="casilla"></span> 5 <span class="casilla"></span></td></tr>
+  <tr><td>"Mentorear es aconsejar."</td><td>1 <span class="casilla"></span> 2 <span class="casilla"></span> 3 <span class="casilla"></span> 4 <span class="casilla"></span> 5 <span class="casilla"></span></td></tr>
+  <tr><td>"Contar un error me resta autoridad."</td><td>1 <span class="casilla"></span> 2 <span class="casilla"></span> 3 <span class="casilla"></span> 4 <span class="casilla"></span> 5 <span class="casilla"></span></td></tr>
+  </table>
+  <p class="campo"><strong>D. Mi meta de mejora como mentor para este ciclo</strong> (una conducta, en una frase):</p><div class="linea"></div>
+</div>
+<p><strong>Cómo leerlo.</strong> Si el "no" está en <em>saber hacerlo</em>, la respuesta es práctica en los módulos. Si está en <em>agenda o entorno</em>, la respuesta es diseñar el contexto: bloquear el calendario, pedir a quien maneja su agenda que conozca la regla, cambiar de lugar la sesión. Si está en <em>querer o hábito</em>, la respuesta es un plan si-entonces para usted mismo y revisar la creencia. Más formación no arregla un problema de agenda.</p>
+<div class="evidencia"><strong>Por qué revisar las creencias.</strong> Los ejecutivos sin experiencia como mentores anticipan más costos y menos beneficios (Ragins y Scandura, 1999). Y en programas formales los mentores usan el tiempo con más eficiencia con el paso del tiempo (Weinberg y Lankau, 2010). Hacer visible la creencia permite trabajarla en vez de actuarla.</div>
+<p class="mini">Opcional: si su empresa ya usa DISC, puede usarlo como lenguaje para conversar sobre su propio estilo. Nunca para emparejar, clasificar o decidir sobre personas.</p>
+
+<h2>La formación son cuatro módulos que suman 3,5 horas, pegados a sus sesiones reales</h2>
+<table>
+<tr><th>Módulo</th><th>Cuándo</th><th>Qué aprende</th><th>Cómo lo practica</th></tr>
+<tr><td><strong>1. La sesión y la frontera</strong> · 2 h</td><td>Mes 1, semana 2, antes de la sesión 1</td><td>Espejo del mentor; estructura fija de la sesión con los casos 1 y 2; preguntar antes de aconsejar; retroalimentación SBI; doble rol, semáforo y no autoincriminación (caso 3)</td><td>Grabe en el teléfono 10 minutos de los bloques 2 y 5 con su par de práctica. Califíquese con la rúbrica de cinco puntos. Fije una meta de mejora</td></tr>
+<tr><td><strong>2. El caso propio</strong> · 30 min</td><td>Antes de la sesión 2</td><td>Cuándo contar un caso propio y cuándo no; cómo contarlo en 3 minutos (caso 4)</td><td>Grabe un caso de 3 minutos y revíselo con la rúbrica</td></tr>
+<tr><td><strong>3. El espacio de desacuerdo</strong> · 30 min</td><td>Antes de la sesión 3</td><td>Menú rotativo, canal escrito y "paso"; cómo responder sin rebatir, ni en la sesión ni después (caso 5)</td><td>Ensaye con su par una respuesta a una crítica</td></tr>
+<tr><td><strong>4. Cuando el tema es de desempeño</strong> · 30 min</td><td>Antes de la sesión 4</td><td>Protocolo amarillo, fuente de gestión previa y garante (caso 6)</td><td>Ensaye con su par una conversación de amarillo</td></tr>
+</table>
+<p><strong>Su par de práctica.</strong> Otro CEO o directivo de otra empresa, o un miembro de junta de confianza. Si no tiene a nadie, el custodio hace de directivo en el ensayo. El par no evalúa: le devuelve lo que vio con la rúbrica.</p>
+<div class="evidencia"><strong>Por qué así y qué no se sabe.</strong> La evidencia de formar mentores es de formación <em>facilitada</em>: un currículo de 8 horas mejoró competencias autorreportadas (Pfund et al., 2014). El entrenamiento por modelado conductual transfiere más con modelos buenos y malos, práctica con escenarios propios, metas y refuerzo del entorno (Taylor et al., 2005). Este formato corto y autoaplicado no está probado; es criterio Inside de riesgo alto. Si el ítem "pregunta antes de aconsejar" no sube entre los meses 3 y 6, sume práctica con el par, no más contenido.</div>
+
+<h3>Los seis casos de formación: la versión que no funciona y la que sí</h3>
+<table>
+<tr><th>Caso</th><th>No funciona</th><th>Sí funciona</th></tr>
+<tr><td><strong>1. El consejo rápido</strong> (mód. 1). La directiva comercial dice que su equipo no cumple la meta</td><td class="dice">"Haz reuniones diarias de seguimiento, eso me funcionó a mí."</td><td class="dice">"¿Qué has intentado? ¿Qué crees que está pasando? ¿Qué opciones ves?" Y solo después: "¿Te sirve si te cuento qué me funcionó?"</td></tr>
+<tr><td><strong>2. La sesión sin cierre</strong> (mód. 1). Buena conversación de 50 minutos sobre estrategia</td><td class="dice">"Muy buena charla, seguimos."</td><td class="dice">"Antes de irnos, escribe qué vas a hacer distinto, cuándo y dónde."</td></tr>
+<tr><td><strong>3. La confesión que se vuelve desempeño</strong> (mód. 1). El director financiero confiesa que no sabe dar malas noticias a su equipo</td><td class="dice">"Esto ya es un tema de desempeño, lo vemos en la evaluación."</td><td class="dice">Es verde porque lo trajo él: "Trabajémoslo aquí. ¿Cuál es la próxima mala noticia que tienes que dar? Ensayémosla."</td></tr>
+<tr><td><strong>4. El caso propio</strong> (mód. 2). El directivo teme equivocarse en su primera reestructuración</td><td>El CEO cuenta 15 minutos de sus éxitos</td><td>El CEO cuenta en 3 minutos una reestructuración que le salió mal, qué aprendió, y pregunta: <span class="dice">"¿Qué de esto aplica a tu caso?"</span></td></tr>
+<tr><td><strong>5. La crítica al jefe</strong> (mód. 3). El directivo dice que el CEO interrumpe en los comités</td><td class="dice">"No es así, lo que pasa es que hay que ir al grano."</td><td class="dice">"Gracias, no lo había visto. ¿En qué momento te pasó?" Y en la sesión siguiente: "Esta semana intenté no interrumpir; dime si lo notaste."</td></tr>
+<tr><td><strong>6. El amarillo legítimo</strong> (mód. 4). La cartera del área lleva tres meses en rojo y el directivo no la trae</td><td class="dice">"Hablemos de por qué tu cartera está mal."</td><td class="dice">"Lo de cartera ya está en el informe mensual; lo vemos en nuestra reunión de gestión del martes. Aquí, si quieres, trabajamos qué habilidad te serviría para eso."</td></tr>
+</table>
+
+<h2>Los siete errores más comunes del jefe que mentorea, y cómo evitarlos</h2>
+<table>
+<tr><th>Error</th><th>Cómo se ve</th><th>Cómo se evita</th></tr>
+<tr><td><strong>1. Resolver en lugar de preguntar</strong></td><td>A los 3 minutos ya dio la solución. El directivo asiente y no la ejecuta</td><td>Dos preguntas abiertas antes del primer consejo. Cuéntelas con los dedos si hace falta</td></tr>
+<tr><td><strong>2. Poner la agenda</strong></td><td>"Hoy quiero que hablemos de…"</td><td>El directivo abre siempre. Si no trae tema, use el banco de preguntas de carrera</td></tr>
+<tr><td><strong>3. Mezclar con resultados</strong></td><td>La sesión se pega al comité de resultados o termina revisando cifras del área</td><td>Otro día, otro nombre en el calendario, sin pantalla de indicadores</td></tr>
+<tr><td><strong>4. Cerrar sin plan</strong></td><td>"Muy buena charla, seguimos"</td><td>Los últimos 5 minutos son sagrados: el directivo escribe su plan si-entonces</td></tr>
+<tr><td><strong>5. Rebatir la crítica</strong></td><td>"No es así…" o un comentario frío días después</td><td>Agradecer, preguntar más si el otro quiere, nunca rebatir; contar después qué cambió</td></tr>
+<tr><td><strong>6. Hablar de sus éxitos</strong></td><td>El caso propio dura 15 minutos y es una anécdota de victoria</td><td>Caso de 3 minutos, de un error o una decisión difícil, con lo que aprendió y una pregunta de vuelta</td></tr>
+<tr><td><strong>7. Dejar caer la relación</strong></td><td>Cancela dos meses seguidos "por la operación"</td><td>Modo crisis de 30 minutos dentro de la ventana de 10 días hábiles. Una sesión corta vale más que ninguna</td></tr>
+</table>
+<div class="evidencia"><strong>Por qué estos siete.</strong> Mentores de países con mayor distancia de poder decidieron más y preguntaron menos (Lunsford et al., 2025). La retroalimentación mejora el desempeño en promedio, pero más de un tercio de las intervenciones lo empeora cuando la atención pasa de la tarea a la persona (Kluger y DeNisi, 1996). Los efectos se desvanecieron cuando las parejas se disolvieron (Brooks et al., 2018). Los protegidos aprenden sobre todo por observación (Hezlett, 2005).</div>
+
+<!-- PARTE 3 -->
+<section class="capitulo">
+  <div class="num">03</div>
+  <div class="kicker">Antes de empezar</div>
+  <h1>La mentoría arranca dos semanas antes de la primera sesión: sin custodio, garante y línea base, no se empieza</h1>
+  <p class="bajada">Fase Insight, mes 1, semanas 1 y 2. Aquí se decide si hay condiciones, se nombran los papeles, se firma la política y se mide el punto de partida.</p>
+</section>
+
+<h2>Primero, verifique que no está en un caso de "no empezar"</h2>
+<table>
+<tr><th>Si pasa esto</th><th>Por qué no conviene empezar</th><th>Qué hacer</th></tr>
+<tr><td>No puede sostener ni la versión compacta (unas 3,5 h/mes con 3 directivos)</td><td>La disponibilidad del mentor se correlacionó con la calidad de la mentoría (Martin Kommer, 2018)</td><td>Posponer el ciclo</td></tr>
+<tr><td>Hay reestructuración, venta o fusión que pueda afectar los cargos</td><td>Estaría mentoreando a personas sobre cuyo cargo decide en ese momento</td><td>Esperar a que la decisión esté tomada y comunicada</td></tr>
+<tr><td>La junta decidirá una sucesión entre sus directivos en los próximos 3 meses</td><td>Los carriles se mezclarían en el peor momento</td><td>Los candidatos trabajan con su segundo desarrollador o entran en la cohorte siguiente</td></tr>
+<tr><td>Alguien quiere usar el programa para evaluar potencial o escoger sucesores</td><td>Contradice la frontera del modelo</td><td>Explicar la frontera; la sucesión va por su propio proceso</td></tr>
+<tr><td>No hay quién sea custodio sin rol en evaluación, ni garante fuera de la línea</td><td>Las protecciones dependerían solo de su buena fe</td><td>Definirlos antes; si no existen, no empezar</td></tr>
+<tr><td>Hay un conflicto grave y abierto con uno de sus directos</td><td>Una mentoría forzada arriesga la mentoría negativa (Eby et al., 2004)</td><td>Atender el conflicto por gestión; ese directivo trabaja con su segundo desarrollador</td></tr>
+</table>
+
+<h2 style="break-before:page">Los pasos de las semanas 1 y 2, en orden</h2>
+<table>
+<tr><th>Paso</th><th>Qué se hace</th><th>Quién</th><th>Tiempo</th></tr>
+<tr><td>1</td><td>Nombrar al <strong>custodio</strong>: una persona de confianza sin rol en compensación, evaluación ni sucesión (si Gestión Humana tiene esos roles, otra persona: planeación, proyectos o secretaría general)</td><td>CEO</td><td>15 min</td></tr>
+<tr><td>2</td><td>Acordar con el <strong>garante</strong>: miembro independiente de junta o asesor externo de confianza, sin voto en la evaluación de los directivos</td><td>CEO</td><td>30 min</td></tr>
+<tr><td>3</td><td>Firmar la <strong>política de una página</strong> (formato 2, parte 5) y entregarla al garante</td><td>CEO y garante</td><td>20 min</td></tr>
+<tr><td>4</td><td>Aplicar la <strong>línea base anónima</strong> (formato 3), semana 1, <em>antes</em> del módulo 1, para que el programa no la contamine. Enlace común sin identificación; cada directivo guarda su resultado; nada se muestra con menos de 5 respuestas</td><td>Custodio</td><td>10 min por persona</td></tr>
+<tr><td>5</td><td><strong>Anunciar</strong> el programa a todo el comité directivo (guion abajo)</td><td>CEO</td><td>15 min</td></tr>
+<tr><td>6</td><td>Enviar la <strong>invitación</strong> con las tres opciones de respuesta (guion abajo)</td><td>Custodio</td><td>—</td></tr>
+<tr><td>7</td><td>Crear el <strong>calendario cruzado</strong>: 6 sesiones por directivo, fuera de semanas de junta, cierre, presupuesto y viajes; círculos en los meses 3 y 6; mediciones en los meses 3, 6 y 9</td><td>CEO y custodio</td><td>30 min</td></tr>
+<tr><td>8</td><td>Hacer el <strong>módulo 1</strong> (2 h) con el espejo del mentor y la práctica grabada</td><td>CEO</td><td>2 h</td></tr>
+<tr><td>9</td><td>Elegir modalidad si no alcanza el tiempo completo: <strong>versión compacta</strong> con 3 directivos o sesiones de 45 min</td><td>CEO</td><td>—</td></tr>
+</table>
+<div class="evidencia"><strong>Por qué tanta estructura antes de empezar.</strong> En estudios clásicos, los protegidos de mentoría formal no se diferenciaron de los no mentoreados (Ragins y Cotton, 1999). Programas formales posteriores con formación, duración definida y objetivos sí mostraron efectos (Fowler et al., 2019). Las características de diseño se relacionaron con la efectividad percibida (Allen, Eby y Lentz, 2006). Custodio y garante son criterio Inside: ningún estudio prueba cómo separar evaluar y desarrollar.</div>
+
+<h2>Guion del anuncio al comité: 15 minutos, a todos a la vez</h2>
+<p>Se anuncia en el comité, a todo el equipo directo, para que nadie lo reciba como un trato especial ni como una señal sobre su cargo.</p>
+<div class="destacado">
+<p class="dice">"Quiero contarles algo que voy a empezar a hacer distinto. Durante los próximos seis meses voy a dedicar una hora al mes a una sesión de desarrollo directivo con cada uno de ustedes que quiera. No es evaluación: va en otro día, con otro nombre en el calendario y sin cifras del área."</p>
+<p class="dice">"La agenda la ponen ustedes. Yo me comprometo a preguntar antes de aconsejar y a escuchar lo que no les gusta de cómo dirijo. Lo que se diga ahí no lo voy a usar como evidencia ni lo voy a citar."</p>
+<p class="dice">"[Nombre del custodio] organiza todo. Él les va a escribir con tres opciones: hacerlo conmigo, hacerlo con un segundo desarrollador que ustedes escojan, o no hacerlo este ciclo. Yo no voy a saber los motivos de nadie. [Nombre del garante] cuida que las reglas se cumplan, empezando por mí."</p>
+<p class="dice">"También vamos a medir, de forma anónima, si esto sirve. Si no sirve, lo ajustamos. ¿Qué preguntas tienen?"</p>
+</div>
+<p class="mini">Si tiene más de 5 directos, agregue: <span class="dice">"Somos [número]. Para no sumar horas haremos dos grupos, y el orden lo decide un sorteo que hará [custodio] hoy mismo."</span></p>
+
+<h2>Guion de la invitación del custodio: tres opciones y ningún motivo</h2>
+<div class="plantilla">
+<p><strong>Asunto:</strong> Sesiones de desarrollo directivo · tu respuesta</p>
+<p class="dice">"Hola, [nombre]. Como contó [CEO] en el comité, este semestre arrancan las sesiones de desarrollo directivo: seis sesiones de una hora, una al mes, más unos 30 minutos de tareas al mes. Te pido que me respondas antes del [fecha] con una de estas tres opciones:</p>
+<p class="dice">1. Quiero hacerlo con [CEO].<br>2. Prefiero hacerlo este ciclo con mi segundo desarrollador (un par o un líder de otra área que yo escojo), con la misma estructura.<br>3. Este ciclo no.</p>
+<p class="dice">No necesitas explicar por qué. A [CEO] solo le confirmo con quién se reúne. En el mes 3 todos, sin excepción, volveremos a elegir con quién siguen. Gracias."</p>
+</div>
+<div class="evidencia"><strong>Por qué la invitación la hace el custodio.</strong> Una mentoría obligada arriesga la mentoría negativa (Eby et al., 2004). La participación percibida se relacionó con más mentoría y mejor relación (Allen, Eby y Lentz, 2006). En una empresa con alta distancia de poder, decirle que no al CEO nunca es gratis. Estas reglas bajan el costo, no lo eliminan; por eso la tasa de declinación se mide solo en agregado.</div>
+
+<h2>El acuerdo de mentoría vive en la hoja de la díada y no se firma</h2>
+<p>El acuerdo no es un documento aparte. Es la primera sección de la <strong>hoja de la díada</strong> (formato 1, parte 5): una página que es del directivo, se lee en voz alta en la sesión 1 y se guarda en un soporte personal fuera de los sistemas de la empresa. Contiene fechas, ventana de reprogramación, modo crisis, confidencialidad y límites, semáforo, no autoincriminación, garante y elección por defecto.</p>
+<div class="evidencia"><strong>Por qué un acuerdo explícito.</strong> Un caso sugiere que un acuerdo explícito inicial reduce la toxicidad de la relación (Washington y Cox, 2016). Cumplir las expectativas mutuas se asocia con más eficacia percibida y confianza (Young y Perrewé, 2000). El formato de una página es criterio Inside.</div>
+
+<h3>La confidencialidad tiene una regla general y cuatro límites</h3>
+<div class="grid2">
+<div class="tarjeta"><h4>Regla general</h4><p>Lo que se dice en la sesión se queda en la sesión, en las dos direcciones. Y la regla honesta, porque nadie puede des-saber lo que oye:</p><p class="dice">"No uso lo que me cuentes aquí como evidencia ni lo cito. Si algo me preocupa como jefe, te lo digo de frente y lo trabajamos por gestión con información de gestión, nunca con lo que me contaste aquí."</p></div>
+<div class="tarjeta"><h4>Los cuatro límites</h4><ul><li>Riesgo para la vida o la salud de alguien.</li><li>Acoso laboral o sexual.</li><li>Riesgo grave para la seguridad de las personas en la operación.</li><li>Conducta ilegal o fraude <strong>en curso</strong>.</li></ul><p>En esos casos el CEO activa el canal formal (comité de convivencia laboral, área jurídica, sistema de gestión de seguridad y salud en el trabajo) y se lo dice antes al directivo.</p></div>
+</div>
+<table>
+<tr><th>Sí se trabaja en mentoría</th><th>Activa un límite</th></tr>
+<tr><td class="dice">"Heredé una práctica comercial que no me gusta y no sé cómo cambiarla sin romper el área."<br>"Cometí un error de criterio en una negociación."</td><td class="dice">"Un proveedor le está pagando a escondidas a alguien de mi equipo y sigue pasando."</td></tr>
+</table>
+<p><strong>Aviso previo.</strong> Si el directivo va a contar algo que podría ser ilegal, lo anuncia antes y decide si lo cuenta al CEO o por la línea ética. Un hecho heredado se trabaja como desarrollo, salvo que siga en curso y cause daño.</p>
+
+<h3>El semáforo decide qué entra a la sesión</h3>
+<table>
+<tr><th style="background:#0F8E7C">Verde: se trabaja aquí</th><th style="background:#C4580A">Amarillo: se mueve a gestión</th><th style="background:#7a1f1f">Rojo: fuera de la mentoría</th></tr>
+<tr><td>Habilidades, carrera, decisiones difíciles, relación con pares, errores y aprendizajes, conductas foco. <strong>Todo lo que el directivo trae por su cuenta es verde</strong>, aunque revele una debilidad</td><td>Solo un tema de desempeño que <strong>ya existe en una fuente de gestión anterior e independiente</strong>: un indicador del cargo, un informe, una queja formal, una decisión pendiente</td><td>Salud mental o crisis personal (se remite a un profesional), temas legales, acoso, procesos disciplinarios</td></tr>
+</table>
+<div class="alerta"><strong>Regla de no autoincriminación.</strong> El CEO nunca pasa a amarillo, por iniciativa propia, algo que el directivo trajo como tema de desarrollo. Para proponer un amarillo debe nombrar la fuente de gestión previa. Si no hay acuerdo sobre el color, el tema se queda en verde y cualquiera lo lleva al garante, que decide en dos semanas mirando solo si existe esa fuente.</div>
+
+
+
+<!-- PARTE 4 -->
+<section class="capitulo">
+  <div class="num">04</div>
+  <div class="kicker">El ciclo sesión a sesión</div>
+  <h1>Cada sesión tiene la misma forma y termina igual: con un plan escrito por el directivo</h1>
+  <p class="bajada">Seis guiones con minutos, frases textuales, preguntas poderosas, tarea, señal de avance y el error que más daña cada sesión.</p>
+</section>
+
+<h2>La estructura fija: cinco bloques en 60 minutos</h2>
+<p>La forma es la misma en las seis sesiones. Lo que cambia es el foco de cada mes. Una forma fija le quita al mentor la tentación de improvisar y le da al directivo la seguridad de saber qué viene.</p>
+<div class="figura">
+<svg viewBox="0 0 680 250" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <text x="0" y="16" font-size="10.5" font-weight="700" fill="#1A2E6E">Sesión completa · 60 min</text>
+  <rect x="0" y="24" width="113" height="58" fill="#1A2E6E"/>
+  <rect x="113" y="24" width="340" height="58" fill="#F27405"/>
+  <rect x="453" y="24" width="113" height="58" fill="#F9AA05"/>
+  <rect x="566" y="24" width="57" height="58" fill="#0F8E7C"/>
+  <rect x="623" y="24" width="57" height="58" fill="#101A3F"/>
+  <g font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">
+    <text x="56" y="48">1. Marcador</text><text x="56" y="64" font-weight="400">10 min</text>
+    <text x="283" y="48">2. Tema del directivo</text><text x="283" y="64" font-weight="400">30 min · dos preguntas antes de aconsejar</text>
+    <text x="509" y="48" fill="#101A3F">3. Ensayo</text><text x="509" y="64" font-weight="400" fill="#101A3F">10 min · opcional</text>
+    <text x="594" y="48">4. Desac.</text><text x="594" y="64" font-weight="400">5 min</text>
+    <text x="651" y="48">5. Cierre</text><text x="651" y="64" font-weight="400">5 min</text>
+  </g>
+  <g font-size="8.3" fill="#4A5068">
+    <text x="0" y="98">¿Hice mi plan? ¿Qué lo</text><text x="0" y="109">facilitó o impidió?</text>
+    <text x="113" y="98">El directivo trae el tema. Si sirve, el CEO cuenta un caso propio de 3 min.</text>
+    <text x="453" y="98">Si los dos quieren; si no,</text><text x="453" y="109">el tiempo vuelve al bloque 2</text>
+    <text x="566" y="98">Menú, línea</text><text x="566" y="109">escrita o "paso"</text>
+    <text x="623" y="120">Plan si-entonces</text><text x="623" y="131">+ SBI</text>
+  </g>
+  <line x1="651" y1="84" x2="651" y2="112" stroke="#101A3F" stroke-width="1"/>
+  <text x="0" y="160" font-size="10.5" font-weight="700" fill="#1A2E6E">Versión compacta · 45 min (si eligió la versión compacta)</text>
+  <rect x="0" y="168" width="75" height="26" fill="#1A2E6E"/><rect x="75" y="168" width="378" height="26" fill="#F27405"/><rect x="453" y="168" width="76" height="26" fill="#0F8E7C"/><rect x="529" y="168" width="151" height="26" fill="#101A3F"/>
+  <g font-size="9" fill="#fff" text-anchor="middle"><text x="37" y="185">5</text><text x="264" y="185">Tema · 25 (ensayo solo si cabe)</text><text x="491" y="185">Desac. 5</text><text x="604" y="185">Cierre · 10</text></g>
+  <text x="0" y="214" font-size="10.5" font-weight="700" fill="#1A2E6E">Modo crisis · 30 min (semanas rojas)</text>
+  <rect x="0" y="222" width="113" height="26" fill="#1A2E6E"/><rect x="113" y="222" width="340" height="26" fill="#F27405"/><rect x="453" y="222" width="227" height="26" fill="#101A3F"/>
+  <g font-size="9" fill="#fff" text-anchor="middle"><text x="56" y="239">Marcador · 5</text><text x="283" y="239">Tema · 15</text><text x="566" y="239">Cierre con plan · 10 (desacuerdo por escrito)</text></g>
+</svg>
+<div class="pie-fig">Figura 2. Estructura fija de la sesión. El ancho de cada bloque es proporcional a sus minutos dentro de cada versión. El cierre con plan nunca se recorta.</div>
+</div>
+<div class="evidencia"><strong>Por qué esta forma.</strong> Formular planes si-entonces mejora el logro de metas (d = 0,65; Gollwitzer y Sheeran, 2006). Fijar metas de conducta tiene un efecto pequeño y positivo (Epton et al., 2017). El apoyo a la autonomía respalda que el directivo ponga el tema (Firzly et al., 2022). El desempeño experto se relaciona con la práctica deliberada (Ericsson et al., 1993). Todo esto viene de fuera de la mentoría empresarial y se traslada por analogía. Los minutos, el número de preguntas y el ritual de desacuerdo son criterio Inside.</div>
+
+<h3>Antes de cada sesión: 5 minutos</h3>
+<ul class="check">
+<li>Lugar distinto de la oficina de resultados; si no hay, sin pantalla de indicadores y con el teléfono en silencio.</li>
+<li>El guion de bolsillo (parte 5) a mano, solo para usted.</li>
+<li>Releí el seguimiento asincrónico del directivo, si lo envió.</li>
+<li>No llevo temas del área ni cifras. La agenda es del directivo.</li>
+<li>Esta semana no hay evaluación formal de desempeño con esta persona.</li>
+</ul>
+
+<h3>Cómo se escribe un plan si-entonces</h3>
+<div class="destacado"><p><strong>"Si</strong> [situación concreta], <strong>entonces</strong> [conducta observable], <strong>el</strong> [cuándo], <strong>en</strong> [dónde]."</p><p class="dice">Ejemplo: "Si en el comité comercial del martes alguien propone bajar el precio, entonces pregunto primero qué datos tiene antes de opinar, el martes 14, en la sala del tercer piso."</p><p>Lo escribe el directivo, con su letra, en su hoja. El CEO no lo copia.</p></div>
+
+<h3>Cómo se da la retroalimentación al cierre</h3>
+<div class="grid2">
+<div class="tarjeta"><h4>SBI (situación, conducta, impacto)</h4><p class="dice">"En [situación], cuando hiciste [conducta], el efecto fue [impacto]."</p><p class="mini">Sobre una conducta, nunca sobre la persona ("eres muy…").</p></div>
+<div class="tarjeta"><h4>Feedforward (hacia adelante)</h4><p class="dice">"La próxima vez que estés en [situación], podrías probar [conducta]."</p><p class="mini">Útil cuando la conducta aún no ha ocurrido.</p></div>
+</div>
+
+<!-- SESIÓN 1 -->
+<div class="no-cortar"><h2 class="sesion-titulo">Sesión 1 · Mes 1, semanas 3 y 4 · Structure: acordar las reglas y elegir dos conductas</h2>
+<div class="ficha">
+<div><b>Objetivo</b>Leer el acuerdo, elegir dos conductas foco y una jugada maestra, diagnosticar barreras y salir con el primer plan</div>
+<div><b>Duración</b>60 min. Evite el modo crisis en esta sesión. Si no hay remedio, versión de 30 min abajo</div>
+<div><b>Llega con</b>Hoja de la díada en blanco (formato 1) para el directivo. Módulo 1 hecho</div>
+</div></div>
+<table class="guion">
+<tr><th>Bloque</th><th>Min</th><th>Qué se hace</th><th>Qué se dice</th></tr>
+<tr><td>Apertura: el acuerdo</td><td>10</td><td>En la sesión 1 el bloque de marcador se usa para leer juntos el acuerdo de la hoja: fechas, ventana, modo crisis, confidencialidad y límites con sus ejemplos, semáforo, garante, elección del mes 3</td><td class="dice">"Esta hoja es tuya. Leámosla juntos. Hay dos cosas que quiero que sepas de mí: no uso nada de esto como evidencia, y si algún día te propongo mover un tema a gestión, te voy a nombrar de dónde sale. Si no estamos de acuerdo, lo decide [garante], no yo."</td></tr>
+<tr><td>Desarrollo: conductas foco</td><td>20</td><td>El directivo propone dos conductas observables y una jugada maestra como reto de conducta, sin indicador de negocio. El CEO pregunta, no propone</td><td class="dice">"¿Qué conducta tuya, si cambiara, más le serviría a tu área en seis meses?" · "¿Cómo la vería alguien desde afuera?" · "Tu jugada maestra: ¿en qué situación concreta quieres comportarte distinto?"</td></tr>
+<tr><td>Desarrollo: barreras</td><td>10</td><td>Para cada conducta, el directivo marca sí o no en las seis preguntas de barreras de su hoja. El "no" dominante decide la técnica</td><td class="dice">"Miremos qué te lo impide hoy: ¿es saber cómo, es la agenda y el entorno, o es que te sale por hábito lo contrario?"</td></tr>
+<tr><td>Desacuerdo</td><td>5</td><td>Pregunta sobre el proceso, nunca sobre decisiones del CEO. "Paso" es una respuesta válida</td><td class="dice">"De cómo te propuse estas sesiones, ¿qué cambiarías?"</td></tr>
+<tr><td>Cierre</td><td>5</td><td>El directivo escribe su primer plan si-entonces. El CEO confirma la fecha de la sesión 2 y el seguimiento de mitad de mes</td><td class="dice">"Escribe tu plan: si pasa qué, entonces qué haces, cuándo y dónde. En dos semanas me mandas una línea de cómo te fue."</td></tr>
+</table>
+<p><strong>Ejemplo de jugada maestra bien escrita:</strong> <span class="dice">"En el comité de mi área, decido el último y después de oír a todos."</span> Mal escrita: <span class="dice">"Subir el margen del área en 2 puntos"</span> (es un indicador de negocio, no una conducta).</p>
+<p><strong>Qué técnica sigue según la barrera.</strong> Si el "no" es de capacidad: práctica y ensayo. Si es de oportunidad: cambiar el entorno (agenda, una regla, el apoyo de un par). Si es de motivación: planes si-entonces, éxitos pasados y reencuadre.</p>
+<p><strong>Versión de 30 min (solo si no hay remedio).</strong> Acuerdo esencial (límites, semáforo, garante) 5 min · conductas foco 15 min · plan 10 min. El directivo hace el diagnóstico de barreras por escrito antes de la sesión 2.</p>
+<h4>Preguntas poderosas para la sesión 1</h4>
+<ol class="preguntas">
+<li>¿Qué quieres poder hacer dentro de seis meses que hoy no puedes?</li>
+<li>¿Qué dirían tus colaboradores que deberías hacer distinto?</li>
+<li>¿En qué reunión real se notaría el cambio?</li>
+<li>¿Qué has intentado antes y qué pasó?</li>
+<li>¿Qué te frena: saber cómo, tener el momento o las ganas?</li>
+<li>¿Qué tendría que pasar para que estas sesiones valgan tu hora?</li>
+<li>¿Qué necesitas de mí para que esto funcione?</li>
+</ol>
+<div class="grid3">
+<div class="tarjeta"><h4>Tarea</h4><p>Ejecutar el primer plan. Registrar una línea en la hoja. Escoger y contactar al segundo desarrollador. Enviar el seguimiento de mitad de mes.</p></div>
+<div class="tarjeta"><h4>Señal de avance</h4><p>El directivo sale con su hoja, dos conductas observables y un plan con cuándo y dónde, escrito por él.</p></div>
+<div class="tarjeta"><h4>Error a evitar</h4><p>Escoger usted las conductas foco "porque las conoce mejor". Si las elige el jefe, se vuelven metas de desempeño.</p></div>
+</div>
+
+<!-- SESIÓN 2 -->
+<div class="no-cortar"><h2 class="sesion-titulo">Sesión 2 · Mes 2 · Develop: el primer marcador y preguntar antes de aconsejar</h2>
+<div class="ficha">
+<div><b>Objetivo</b>Instalar el hábito del marcador y practicar la primera conducta foco sobre una situación real</div>
+<div><b>Duración</b>60 min · 30 min en modo crisis</div>
+<div><b>Llega con</b>Módulo 2 (caso propio) hecho. Releído el seguimiento asincrónico</div>
+</div></div>
+<table class="guion">
+<tr><th>Bloque</th><th>Min</th><th>Qué se hace</th><th>Qué se dice</th></tr>
+<tr><td>Apertura: marcador</td><td>10</td><td>El directivo cuenta si hizo el plan. Si no lo hizo, se explora el obstáculo sin juicio</td><td class="dice">"¿Cómo te fue con el plan?" · "¿Qué lo hizo fácil o difícil?" · "¿Qué aprendiste que no sabías?"</td></tr>
+<tr><td>Desarrollo: tema</td><td>30</td><td>El directivo trae su tema. Dos preguntas abiertas antes de cualquier consejo. Si sirve, el CEO cuenta un caso propio de 3 min con lo que aprendió</td><td class="dice">"¿Qué trajiste hoy?" · "¿Qué opciones ves?" · "¿Te sirve si te cuento algo que me pasó?"</td></tr>
+<tr><td>Ensayo (opcional)</td><td>10</td><td>Si los dos quieren: ensayan la próxima reunión donde aplica la conducta. Si no, el tiempo vuelve al tema</td><td class="dice">"¿Ensayamos la reunión del jueves? Yo hago de [contraparte]." · Después: "¿Qué funcionó? ¿Qué cambiarías?"</td></tr>
+<tr><td>Desacuerdo</td><td>5</td><td>Sigue sobre el proceso</td><td class="dice">"¿Qué consejo mío de la última vez no te sirvió?"</td></tr>
+<tr><td>Cierre</td><td>5</td><td>Plan si-entonces y una retroalimentación SBI sobre algo que el CEO observó</td><td class="dice">"Escribe tu plan." · "En la reunión de proveedores, cuando dejaste hablar primero a tu equipo, salieron dos ideas que no teníamos."</td></tr>
+</table>
+<p><strong>Versión de 30 min.</strong> Marcador 5 · tema 15 · plan 10. El desacuerdo va por la línea escrita de la hoja.</p>
+<h4>Preguntas poderosas para la sesión 2</h4>
+<ol class="preguntas">
+<li>¿Qué pasó la última vez que estuviste en esa situación?</li>
+<li>¿Qué hiciste justo antes de volver al hábito viejo?</li>
+<li>¿Qué parte del plan sí funcionó?</li>
+<li>¿Qué haría tu mejor colaborador en tu lugar?</li>
+<li>¿Qué estás haciendo tú que deberían hacer ellos?</li>
+<li>¿Qué es lo más pequeño que podrías probar esta semana?</li>
+<li>¿Quién en la empresa hace bien esto y podrías observar?</li>
+</ol>
+<div class="grid3">
+<div class="tarjeta"><h4>Tarea</h4><p>Plan y registro. Pedir retroalimentación a un par o colaborador sobre una conducta foco (cada dos meses, 15 min). Seguimiento de mitad de mes.</p></div>
+<div class="tarjeta"><h4>Señal de avance</h4><p>El directivo abre solo con su marcador, sin que usted pregunte, y nombra un obstáculo concreto.</p></div>
+<div class="tarjeta"><h4>Error a evitar</h4><p>Leer un plan no cumplido como falta de compromiso. Casi siempre es oportunidad: la operación se lo comió. Ajuste el plan, no a la persona.</p></div>
+</div>
+
+<!-- SESIÓN 3 -->
+<div class="no-cortar"><h2 class="sesion-titulo">Sesión 3 · Mes 3 · Develop: el hito, la elección por defecto y el desacuerdo de verdad</h2>
+<div class="ficha">
+<div><b>Objetivo</b>Revisar a mitad de camino, abrir el desacuerdo hacia sus decisiones y dejar claro que la elección del mes 3 es libre</div>
+<div><b>Duración</b>60 min · 30 min en modo crisis</div>
+<div><b>Llega con</b>Módulo 3 hecho. Tablero del hito revisado (30 min, solo usted)</div>
+</div></div>
+<table class="guion">
+<tr><th>Bloque</th><th>Min</th><th>Qué se hace</th><th>Qué se dice</th></tr>
+<tr><td>Apertura: marcador de mitad</td><td>10</td><td>El directivo revisa sus dos conductas con su registro: qué se mueve y qué no</td><td class="dice">"Vamos por la mitad. Mirando tu registro, ¿qué conducta se está moviendo y cuál no?"</td></tr>
+<tr><td>Desarrollo: tema</td><td>30</td><td>Tema del directivo. Si una conducta está estancada, se vuelve a las barreras y se cambia la técnica</td><td class="dice">"¿Lo que te frena sigue siendo lo mismo que marcaste en el mes 1?"</td></tr>
+<tr><td>Ensayo (opcional)</td><td>10</td><td>Ensayo de la situación más difícil del mes, si los dos quieren</td><td class="dice">"¿Cuál es la conversación que más estás postergando?"</td></tr>
+<tr><td>Desacuerdo</td><td>5</td><td>Desde este mes, la pregunta puede ser sobre decisiones del CEO. El CEO agradece y no rebate</td><td class="dice">"¿Qué decisión mía te está costando en tu área?" · Si dice "paso": "Perfecto, gracias."</td></tr>
+<tr><td>Cierre</td><td>5</td><td>Plan si-entonces. Mención neutra de la elección por defecto</td><td class="dice">"Esta semana [custodio] nos escribe a todos para elegir si seguimos así o con el segundo desarrollador. Escoge lo que te sirva; no me voy a enterar del motivo."</td></tr>
+</table>
+<p><strong>Versión de 30 min.</strong> Marcador 5 · tema 15 · plan 10. Desacuerdo por escrito.</p>
+<h4>Preguntas poderosas para la sesión 3</h4>
+<ol class="preguntas">
+<li>¿Qué crees que yo no estoy viendo?</li>
+<li>¿Qué me dirías si no fuera tu jefe?</li>
+<li>De lo que hemos hablado, ¿qué te ha servido y qué no?</li>
+<li>¿Qué conducta ya no requiere esfuerzo?</li>
+<li>¿Qué pasa si no decides?</li>
+<li>¿Qué información te falta y quién la tiene?</li>
+<li>¿Qué decidirías si fuera reversible?</li>
+</ol>
+<div class="grid3">
+<div class="tarjeta"><h4>Tarea</h4><p>Plan y registro. Responder al custodio la elección por defecto. Medición anónima del mes 3. Círculo de pares (60 min, sin el CEO). Conversación con el segundo desarrollador.</p></div>
+<div class="tarjeta"><h4>Señal de avance</h4><p>El directivo dice algo incómodo sobre usted, o usa la línea escrita. Y usted no se defiende.</p></div>
+<div class="tarjeta"><h4>Error a evitar</h4><p>Preguntar después quién eligió al segundo desarrollador o por qué. Es una opción del diseño, no un mensaje personal.</p></div>
+</div>
+
+<h3>El hito del mes 3: lo que usted mira y lo que puede llevar al comité</h3>
+<p>El tablero automático del custodio le muestra sesiones hechas en ventana, cuántas fueron compactas, módulos completados y, si hay 5 respuestas o más, los resultados agregados de la medición. Es lo único que puede llevar al comité: proceso y datos agregados, sin nombres, en 5 minutos.</p>
+<ul class="check">
+<li>¿Estoy dentro de la ventana de 10 días hábiles en todas las díadas?</li>
+<li>¿Cuántas sesiones fueron compactas? Si son muchas, ¿paso a versión compacta o a menos directivos?</li>
+<li>¿Hice los módulos 1 a 3?</li>
+<li>¿Respondí al menos 2 de los seguimientos asincrónicos de cada directivo hasta ahora?</li>
+<li>Si la seguridad psicológica agregada bajó, ¿qué del proceso la afecta (cancelaciones, compactas, mezcla con gestión)? Nunca: ¿quién?</li>
+</ul>
+
+<h3>El círculo de pares del mes 3: 60 minutos sin el CEO</h3>
+<p>Los directivos se reúnen solos. Facilita uno de ellos, por turno. Cada uno presenta <strong>un aprendizaje y una dificultad</strong>, no indicadores, y recibe una sugerencia de sus pares. Lo que se dice en el círculo no sale del círculo.</p>
+<table>
+<tr><th>Minuto</th><th>Agenda del facilitador de turno</th></tr>
+<tr><td>0–5</td><td class="dice">"Recordemos la regla: lo de aquí no sale de aquí, y no hablamos de cifras del área."</td></tr>
+<tr><td>5–50</td><td>Cada directivo, unos 9 minutos: 3 min para su aprendizaje y su dificultad, 5 min de sugerencias de los pares (<span class="dice">"Yo en tu lugar probaría…"</span>), 1 min para que diga qué se lleva</td></tr>
+<tr><td>50–60</td><td>Cada uno dice qué va a probar antes del próximo círculo. Se acuerda quién facilita el de cierre</td></tr>
+</table>
+<div class="evidencia"><strong>Por qué sin el CEO y sin cifras.</strong> Los grupos de pares dieron más beneficio entre dueños de empresas no competidoras (Cai y Szeidl, 2017) y en grupos con facilitador (Pololi et al., 2023). Aquí los directivos compiten por presupuesto y sucesión, y no hay facilitador experto: es una analogía débil. Por eso se mide la franqueza percibida. Si sale baja, la alternativa es un círculo con directivos de otras empresas.</div>
+
+<!-- SESIÓN 4 -->
+<div class="no-cortar"><h2 class="sesion-titulo">Sesión 4 · Mes 4 · Develop: subir el escalón y cuidar la frontera con el desempeño</h2>
+<div class="ficha">
+<div><b>Objetivo</b>Llevar la conducta foco a una situación más difícil y aplicar bien el protocolo amarillo si aparece un tema de gestión</div>
+<div><b>Duración</b>60 min · 30 min en modo crisis</div>
+<div><b>Llega con</b>Módulo 4 hecho. Si hay un tema amarillo legítimo, su fuente de gestión nombrada</div>
+</div></div>
+<table class="guion">
+<tr><th>Bloque</th><th>Min</th><th>Qué se hace</th><th>Qué se dice</th></tr>
+<tr><td>Apertura: marcador</td><td>10</td><td>Marcador. Si en la sesión 3 cambió algo por lo que le dijeron, el CEO lo cuenta en una frase</td><td class="dice">"La vez pasada me dijiste [X]. Esta semana intenté [Y]; dime si lo notaste."</td></tr>
+<tr><td>Desarrollo: tema y escalón</td><td>30</td><td>Si la conducta ya sale en situaciones fáciles, se escoge una más difícil. De lo más fácil a lo más difícil</td><td class="dice">"Ya lo haces con tu equipo. ¿Dónde te cuesta más: con pares, con clientes, conmigo?"</td></tr>
+<tr><td>Ensayo (opcional)</td><td>10</td><td>Ensayo del escalón difícil</td><td class="dice">"Hazlo como lo harías el lunes. Yo te pongo la objeción más dura."</td></tr>
+<tr><td>Desacuerdo</td><td>5</td><td>Menú desde el mes 3, otra pregunta que la del mes pasado</td><td class="dice">"¿Qué crees que yo no estoy viendo de tu área?"</td></tr>
+<tr><td>Cierre</td><td>5</td><td>Plan si-entonces del escalón nuevo y SBI</td><td class="dice">"Escribe el plan para la situación difícil, con fecha."</td></tr>
+</table>
+<p><strong>Versión de 30 min.</strong> Marcador 5 · tema 15 · plan 10.</p>
+<div class="destacado"><strong>Si hay un tema amarillo, cuatro pasos y fuera de la sesión.</strong><br>
+1. Nombrar con la fuente: <span class="dice">"Esto ya está en [indicador o informe]; es un tema de gestión."</span><br>
+2. Pedir acuerdo: <span class="dice">"Propongo verlo en nuestra reunión de gestión del [fecha]. ¿Estás de acuerdo? Si no, lo dejamos aquí y lo consultamos con [garante]."</span><br>
+3. Mover: se trata en gestión, con información de gestión.<br>
+4. Volver: si el directivo quiere, en la siguiente sesión se trabaja solo la parte de desarrollo: qué habilidad necesita.</div>
+<h4>Preguntas poderosas para la sesión 4</h4>
+<ol class="preguntas">
+<li>¿Dónde te sale ya sin pensarlo?</li>
+<li>¿Cuál sería el siguiente escalón, uno solo?</li>
+<li>¿Qué necesita esa persona de ti?</li>
+<li>¿Qué parte del problema es tuya?</li>
+<li>¿Qué éxito pasado te dice que puedes con esto?</li>
+<li>¿Cómo sabrás que salió bien?</li>
+</ol>
+<div class="grid3">
+<div class="tarjeta"><h4>Tarea</h4><p>Plan del escalón y registro. Pedir retroalimentación a un par (bimestral). Observar a un líder en una reunión real o conversar con el segundo desarrollador.</p></div>
+<div class="tarjeta"><h4>Señal de avance</h4><p>El directivo propone por su cuenta un escalón más difícil y nombra a quién va a pedirle retroalimentación.</p></div>
+<div class="tarjeta"><h4>Error a evitar</h4><p>Convertir un problema de desempeño en "tarea de mentoría" sin que el directivo lo acepte. La regla funciona en las dos direcciones.</p></div>
+</div>
+
+<!-- SESIÓN 5 -->
+<div class="no-cortar"><h2 class="sesion-titulo">Sesión 5 · Mes 5 · Develop: llevar la conducta a otros contextos y preparar el cierre</h2>
+<div class="ficha">
+<div><b>Objetivo</b>Generalizar la conducta a situaciones nuevas y que el directivo vea qué va a sostener sin la estructura</div>
+<div><b>Duración</b>60 min · 30 min en modo crisis</div>
+<div><b>Llega con</b>Las fechas de la sesión 6, el círculo de cierre y el seguimiento del mes 9 confirmadas</div>
+</div></div>
+<table class="guion">
+<tr><th>Bloque</th><th>Min</th><th>Qué se hace</th><th>Qué se dice</th></tr>
+<tr><td>Apertura: marcador</td><td>10</td><td>Marcador con mirada larga: del mes 1 al 5</td><td class="dice">"Lee tu registro desde el mes 1. ¿Qué ves?"</td></tr>
+<tr><td>Desarrollo: tema y generalización</td><td>30</td><td>Tema del directivo. Se busca otro contexto donde aplicar la conducta: otra reunión, otro público, su propio equipo</td><td class="dice">"¿Dónde más te serviría esto que no hemos tocado?" · "¿Qué de esto le enseñarías a alguien de tu equipo?"</td></tr>
+<tr><td>Ensayo (opcional)</td><td>10</td><td>Ensayo en el contexto nuevo</td><td class="dice">"Probemos con un público que no conoces."</td></tr>
+<tr><td>Desacuerdo</td><td>5</td><td>Menú desde el mes 3</td><td class="dice">"¿Qué me dirías si no fuera tu jefe?"</td></tr>
+<tr><td>Cierre</td><td>5</td><td>Plan si-entonces. Pedido para la sesión 6</td><td class="dice">"Para la última sesión, trae tu hoja completa: qué se volvió hábito y qué sigue."</td></tr>
+</table>
+<p><strong>Versión de 30 min.</strong> Marcador 5 · tema 15 · plan 10.</p>
+<h4>Preguntas poderosas para la sesión 5</h4>
+<ol class="preguntas">
+<li>¿Qué haces hoy que en el mes 1 no hacías?</li>
+<li>¿Qué se te va a caer primero cuando no tengamos sesión?</li>
+<li>¿Qué del entorno tendría que cambiar para sostenerlo?</li>
+<li>¿Quién en tu equipo necesita lo mismo que tú?</li>
+<li>¿Qué regla te llevas de estos meses?</li>
+<li>¿Qué harías distinto con lo que sabes hoy?</li>
+</ol>
+<div class="grid3">
+<div class="tarjeta"><h4>Tarea</h4><p>Plan en el contexto nuevo y registro. Preparar la hoja para el cierre. Seguimiento de mitad de mes.</p></div>
+<div class="tarjeta"><h4>Señal de avance</h4><p>El directivo nombra qué del entorno necesita para sostener la conducta, no solo qué hará él.</p></div>
+<div class="tarjeta"><h4>Error a evitar</h4><p>Bajar la guardia porque "ya va bien" y saltarse el cierre con plan. La estructura se sostiene hasta el final.</p></div>
+</div>
+
+<!-- SESIÓN 6 -->
+<div class="no-cortar"><h2 class="sesion-titulo">Sesión 6 · Mes 6 · Evaluate: cerrar sin graduación y medir</h2>
+<div class="ficha">
+<div><b>Objetivo</b>Revisar la hoja completa, nombrar qué se volvió hábito y qué sigue, reconocer en privado y acordar el seguimiento del mes 9</div>
+<div><b>Duración</b>60 min. Evite el modo crisis: es la sesión de cierre</div>
+<div><b>Llega con</b>Medición de cierre programada por el custodio. Una conducta concreta para reconocer</div>
+</div></div>
+<table class="guion">
+<tr><th>Bloque</th><th>Min</th><th>Qué se hace</th><th>Qué se dice</th></tr>
+<tr><td>Apertura: marcador del ciclo</td><td>10</td><td>El directivo recorre su hoja del mes 1 al 6</td><td class="dice">"Cuéntame el ciclo con tu hoja: dónde empezaste, dónde estás."</td></tr>
+<tr><td>Desarrollo: hábito y lo que sigue</td><td>30</td><td>Qué conducta se volvió hábito, cuál sigue en construcción, qué del entorno la sostiene y con quién la seguirá trabajando (segundo desarrollador, pares)</td><td class="dice">"¿Qué conducta ya es tuya?" · "¿Cuál sigue, y quién te puede acompañar cuando no estemos?"</td></tr>
+<tr><td>Reconocimiento privado</td><td>10</td><td>En el lugar del ensayo. El CEO reconoce conductas, no rasgos</td><td class="dice">"Quiero reconocerte algo concreto: en [situación], cuando [conducta], [impacto]. Eso lo noté y lo valoro."</td></tr>
+<tr><td>Desacuerdo</td><td>5</td><td>Pregunta sobre todo el ciclo</td><td class="dice">"Si lo repitiéramos, ¿qué cambiarías de cómo lo conduje?"</td></tr>
+<tr><td>Cierre</td><td>5</td><td>Plan si-entonces para sostener la conducta hasta el mes 9 y fecha del seguimiento</td><td class="dice">"Escribe tu plan para los próximos tres meses. Nos vemos 30 minutos en el mes 9 para ver qué se sostuvo."</td></tr>
+</table>
+<h4>Preguntas poderosas para la sesión 6</h4>
+<ol class="preguntas">
+<li>¿Qué conducta ya no tienes que pensar?</li>
+<li>¿Qué sigue costándote, y por qué crees?</li>
+<li>¿Qué te sirvió de estas sesiones y qué no?</li>
+<li>¿Qué quieres poder hacer en dos años que hoy no puedes?</li>
+<li>¿Qué experiencia te falta para eso?</li>
+<li>¿Cómo vas a saber, en el mes 9, que se sostuvo?</li>
+</ol>
+<div class="grid3">
+<div class="tarjeta"><h4>Tarea</h4><p>Medición de cierre. Círculo de cierre (60 min; el CEO entra los últimos 20). Plan de sostenimiento hasta el mes 9.</p></div>
+<div class="tarjeta"><h4>Señal de avance</h4><p>El directivo distingue con claridad lo que ya es hábito de lo que sigue, y tiene a alguien distinto del CEO para seguir.</p></div>
+<div class="tarjeta"><h4>Error a evitar</h4><p>Hacer una graduación, un ranking o una presentación de resultados ante pares. El reconocimiento es privado y por conductas.</p></div>
+</div>
+
+<h2>Entre sesiones: la relación no se cae en los 30 días de en medio</h2>
+<h3>El seguimiento asincrónico: una línea a mitad de mes, 5 minutos</h3>
+<div class="grid2">
+<div class="tarjeta"><h4>Lo que envía el directivo</h4><p class="dice">"Plan: hecho / a medias / no. Obstáculo: … Ajuste: …"</p><p class="mini">Por mensaje o nota de voz, como prefieran. No se archiva.</p></div>
+<div class="tarjeta"><h4>Lo que responde el CEO</h4><p class="dice">"¿Qué fue lo más difícil?"</p><p class="dice">"Bien por haberlo intentado en el comité; eso cuesta."</p><p class="mini">Una pregunta o un reconocimiento breve. Nunca un consejo largo ni una corrección.</p></div>
+</div>
+<h3>Las tareas del directivo: unos 30 minutos al mes</h3>
+<table>
+<tr><th>Tarea</th><th>Frecuencia</th><th>Tiempo</th><th>Para qué</th></tr>
+<tr><td>Ejecutar el plan si-entonces en el trabajo real</td><td>Cuando ocurre la situación</td><td>Sin tiempo adicional</td><td>Convertir la sesión en conducta</td></tr>
+<tr><td>Registrar una línea en la hoja: hice o no el plan y qué aprendí</td><td>Al cumplir o fallar el plan</td><td>5 min</td><td>Automonitoreo. Nadie lo revisa</td></tr>
+<tr><td>Enviar el seguimiento asincrónico</td><td>Mensual</td><td>5 min</td><td>Continuidad</td></tr>
+<tr><td>Preparar la agenda en una línea y, si quiere, "Lo que no te he dicho"</td><td>Mensual</td><td>10 min</td><td>Que el directivo lleve la voz</td></tr>
+<tr><td>Pedir retroalimentación a un par o colaborador sobre una conducta foco</td><td>Cada dos meses</td><td>15 min</td><td>Ampliar la fuente más allá del CEO</td></tr>
+<tr><td>Conversar con el segundo desarrollador u observar a un líder en una reunión real</td><td>Cada dos meses</td><td>5 min de notas</td><td>Aprender por observación</td></tr>
+</table>
+<div class="evidencia"><strong>Por qué no se deja caer la relación.</strong> Los efectos se desvanecieron cuando se disolvieron las parejas (Brooks et al., 2018) y al terminar la relación en emprendedores con baja orientación al aprendizaje (St-Jean y Tremblay, 2020). Ambos se trasladan por analogía: lo grave es que la relación se disuelva, no que una sesión sea corta. Las redes de desarrollo con varias fuentes respaldan el segundo desarrollador y la retroalimentación de pares (Higgins y Thomas, 2001).</div>
+
+<h2>Modo crisis: el diseño se dobla antes de romperse</h2>
+<div class="grid2">
+<div class="tarjeta"><h4>Cuándo</h4><p>Junta extraordinaria, cierre, viaje largo, crisis de caja, de cliente o reputacional. Usted lo decide solo, sin justificarlo ante nadie. El tablero solo cuenta cuántas sesiones fueron compactas.</p></div>
+<div class="tarjeta"><h4>Qué se hace</h4><ul><li>Sesión de <strong>30 min</strong>: marcador 5, tema 15, plan 10; desacuerdo por escrito.</li><li>Mover la sesión dentro de una <strong>ventana de 10 días hábiles</strong>, sin que cuente como cancelación.</li><li>Si dura más: <strong>pausa de hasta 6 semanas</strong>, sin reiniciar fase ni conteo.</li></ul></div>
+</div>
+<div class="alerta"><strong>Mínimos no negociables por directivo.</strong> Al menos <strong>5 de 6 sesiones</strong>, de ellas <strong>4 completas</strong> de 60 minutos · ninguna brecha de más de <strong>6 semanas</strong> · las reglas del doble rol nunca se suspenden · línea base y cierre medidos. Si un ciclo cae por debajo, se declara pausado y se reinicia cuando haya condiciones. No es un fracaso de nadie: es información para rediseñar.</div>
+
+<!-- PARTE 5 -->
+<section class="capitulo">
+  <div class="num">05</div>
+  <div class="kicker">Herramientas</div>
+  <h1>Cuatro formatos bastan, y ninguno lo revisa el jefe</h1>
+  <p class="bajada">Hoja de la díada, política de una página, instrumento anónimo e informe de una página. Más el guion de bolsillo y las listas de chequeo. Nada más se llena.</p>
+</section>
+
+<table>
+<tr><th>Formato</th><th>De quién es</th><th>Cuándo</th><th>Quién lo ve</th></tr>
+<tr><td><strong>1. Hoja de la díada</strong> (acuerdo, plan de desarrollo y registro)</td><td>Del directivo</td><td>Se abre en la sesión 1 y se actualiza cada mes</td><td>Solo el directivo. Se lee junto al CEO en la sesión 1</td></tr>
+<tr><td><strong>2. Política de una página</strong></td><td>Del CEO, firmada</td><td>Mes 1, antes de anunciar</td><td>Todo el equipo y el garante</td></tr>
+<tr><td><strong>3. Instrumento de medición</strong> (10 min, anónimo)</td><td>Del custodio</td><td>Línea base, meses 3, 6 y 9</td><td>Nadie ve respuestas individuales; agregados con 5 o más respuestas</td></tr>
+<tr><td><strong>4. Informe de una página</strong></td><td>Del CEO</td><td>Mes 6, actualizado en el mes 9</td><td>CEO, comité y junta, solo agregados</td></tr>
+</table>
+<p class="mini">El registro de sesión y el plan de desarrollo no son formatos aparte: viven en la hoja de la díada. El tablero de indicadores lo genera el custodio desde el calendario y el instrumento; no se llena a mano.</p>
+
+<!-- FORMATO 1 -->
+<div class="plantilla" style="break-before:page">
+<h3 style="margin-top:0">Formato 1 · Hoja de la díada</h3>
+<p class="mini">Una página por directivo. Es suya. Se guarda en un soporte personal, fuera de los sistemas de la empresa. No se firma. Nadie más la revisa.</p>
+<h4>1. Acuerdo</h4>
+<p class="campo">Directivo:</p><div class="linea"></div>
+<p class="campo">Mentor:</p><div class="linea"></div>
+<p class="campo">Fechas de las 6 sesiones (60 min): S1 ______ S2 ______ S3 ______ S4 ______ S5 ______ S6 ______ · Seguimiento mes 9: ______</p>
+<p class="campo">Garante: ____________________________ · Custodio: ____________________________</p>
+<p style="font-size:9.2pt;margin-top:.5em">Reglas que leímos juntos: ventana de reprogramación de 10 días hábiles · modo crisis de 30 min · lo dicho aquí no se usa como evidencia ni se cita · <strong>límites de la confidencialidad:</strong> riesgo para la vida o la salud, acoso, riesgo grave de seguridad en la operación, conducta ilegal o fraude en curso (se activa el canal formal y se avisa antes) · <strong>semáforo:</strong> verde lo que yo traigo; amarillo solo con fuente de gestión previa; rojo salud mental, legal, acoso, disciplinario · <strong>no autoincriminación</strong> · desacuerdo sobre el color: lo decide el garante · elección por defecto en el mes 3 ante el custodio.</p>
+<h4>2. Mis dos conductas foco y mi jugada maestra</h4>
+<p class="campo">Conducta foco 1 (observable):</p><div class="linea"></div>
+<p class="campo">Conducta foco 2 (observable):</p><div class="linea"></div>
+<p class="campo">Jugada maestra (reto de conducta, sin indicador de negocio):</p><div class="linea"></div>
+<p class="campo">Mi segundo desarrollador:</p><div class="linea"></div>
+<h4>3. Diagnóstico de barreras</h4>
+<table>
+<tr><th>Pregunta</th><th>Conducta 1</th><th>Conducta 2</th></tr>
+<tr><td>¿Sé exactamente cómo hacerlo? <span class="mini">(capacidad psicológica)</span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td></tr>
+<tr><td>¿Tengo las herramientas o la información? <span class="mini">(capacidad física)</span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td></tr>
+<tr><td>¿Mi agenda deja un momento real para hacerlo? <span class="mini">(oportunidad física)</span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td></tr>
+<tr><td>¿Mi entorno (jefe, pares, equipo) lo facilita en vez de castigarlo? <span class="mini">(oportunidad social)</span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td></tr>
+<tr><td>¿Creo que vale la pena y que me sale? <span class="mini">(motivación reflexiva)</span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td></tr>
+<tr><td>¿Me sale por hábito lo contrario? <span class="mini">(motivación automática)</span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td><td>Sí <span class="casilla"></span> No <span class="casilla"></span></td></tr>
+</table>
+</div>
+<div class="plantilla">
+<p class="mini" style="margin:0">Formato 1 · Hoja de la díada (continuación)</p>
+<h4>4. Registro: una línea por sesión</h4>
+<table>
+<tr><th style="width:7%">S</th><th style="width:48%">Plan si-entonces (si…, entonces…, cuándo, dónde)</th><th style="width:17%">¿Lo hice?</th><th>Qué aprendí</th></tr>
+<tr><td>1</td><td></td><td class="mini">Sí · a medias · no</td><td></td></tr>
+<tr><td>2</td><td></td><td class="mini">Sí · a medias · no</td><td></td></tr>
+<tr><td>3</td><td></td><td class="mini">Sí · a medias · no</td><td></td></tr>
+<tr><td>4</td><td></td><td class="mini">Sí · a medias · no</td><td></td></tr>
+<tr><td>5</td><td></td><td class="mini">Sí · a medias · no</td><td></td></tr>
+<tr><td>6</td><td></td><td class="mini">Sí · a medias · no</td><td></td></tr>
+</table>
+<h4>5. Agenda de la próxima sesión y "Lo que no te he dicho"</h4>
+<p class="campo">Agenda (una línea):</p><div class="linea"></div>
+<p class="campo">Lo que no te he dicho (opcional; lo leo en el bloque de desacuerdo solo si quiero):</p><div class="linea"></div><div class="linea"></div>
+</div>
+
+<!-- FORMATO 2 -->
+<div class="plantilla">
+<h3 style="margin-top:0">Formato 2 · Política de una página</h3>
+<p class="mini">La firma el CEO antes de anunciar el programa. Una copia queda con el garante. Complete los espacios.</p>
+<p><strong>1. Propósito.</strong> Durante seis meses, el CEO sostiene con cada directivo que lo elija una sesión mensual de desarrollo directivo, separada de la evaluación, que termina en una conducta practicada.</p>
+<p><strong>2. Separación de la evaluación.</strong> Lo dicho en la mentoría no se usa como evidencia, no se cita y no entra en evaluación, compensación, sucesión ni ninguna decisión sobre personas. La sesión va en otro día que el 1:1 operativo y nunca en la misma semana que una evaluación formal.</p>
+<p><strong>3. Frontera con la sucesión.</strong> Ninguna información de la mentoría entra al proceso de sucesión: ni contenido, ni hoja, ni asistencia, ni haber declinado o cambiado de mentor, ni ser o no mentor de segundo nivel.</p>
+<p><strong>4. No autoincriminación.</strong> El CEO no pasa a gestión lo que el directivo trae como tema de desarrollo. Para mover un tema a gestión debe nombrar una fuente de gestión previa e independiente.</p>
+<p><strong>5. Garante.</strong> <span style="display:inline-block;border-bottom:1px solid #aab;width:200px"></span> resuelve en dos semanas los desacuerdos sobre el color de un tema y recibe reclamos.</p>
+<p><strong>6. Custodio.</strong> <span style="display:inline-block;border-bottom:1px solid #aab;width:200px"></span>, sin rol en compensación, evaluación ni sucesión, administra la agenda, la medición anónima y las declinaciones.</p>
+<p><strong>7. Consecuencia.</strong> Si el garante confirma que algo de la mentoría se usó contra un directivo, se suspende el ciclo de ese mentor, el directivo sigue con su segundo desarrollador y el garante informa de forma agregada a <span style="display:inline-block;border-bottom:1px solid #aab;width:140px"></span> (junta o dueño).</p>
+<p class="campo">Firma del CEO: ______________________ Fecha: __________ · Recibido por el garante: ______________________</p>
+</div>
+
+<!-- FORMATO 3 -->
+<div class="plantilla">
+<h3 style="margin-top:0">Formato 3 · Instrumento de medición anónimo (unos 10 minutos)</h3>
+<p class="mini">Enlace común sin identificación. Se responde fuera de la oficina del CEO. Escala de 1 (nunca o totalmente en desacuerdo) a 5 (siempre o totalmente de acuerdo). Los ítems son de trabajo (criterio Inside) y se pilotean en el primer ciclo; si la empresa tiene escalas validadas en español, las usa. En la línea base, los ítems sobre la conducta del mentor se refieren a "las conversaciones de desarrollo con mi jefe hasta hoy".</p>
+<table>
+<tr><th style="width:6%">#</th><th>Ítem</th><th style="width:22%">Bloque · momentos</th></tr>
+<tr><td>1</td><td>Mi jefe me pregunta antes de darme un consejo.</td><td rowspan="5">Conducta del mentor · LB, 3, 6, 9</td></tr>
+<tr><td>2</td><td>Cuando me da retroalimentación, habla de lo que hice, no de cómo soy.</td></tr>
+<tr><td>3</td><td>En las sesiones tengo un espacio real para decirle en qué no estoy de acuerdo.</td></tr>
+<tr><td>4</td><td>Cuando le dije algo incómodo, no hubo represalia ni frialdad después.</td></tr>
+<tr><td>5</td><td>Mi jefe respeta la separación entre estas sesiones y mi evaluación.</td></tr>
+<tr><td>6</td><td>Mi jefe da a todos la misma oportunidad en este programa.</td><td>Equidad · 3, 6</td></tr>
+<tr><td>7–11</td><td>Confío en mi jefe para hablar de mi desarrollo · Me entiende cuando hablo de mis dificultades · Las conversaciones me ayudan a decidir mejor · Siento que le importa mi crecimiento · Salgo de las sesiones con algo concreto para hacer.</td><td>Calidad de la relación · LB, 3, 6</td></tr>
+<tr><td>12–15</td><td>Con mi jefe puedo admitir un error sin que se use en mi contra · Puedo plantearle problemas difíciles · Puedo pedirle ayuda sin sentir que pierdo valor · No me reprocha cuando me arriesgo con una idea.</td><td>Seguridad psicológica en la relación · LB, 3, 6, 9</td></tr>
+<tr><td>16–20</td><td>Sé dirigir a mi equipo en momentos difíciles · Puedo delegar decisiones importantes · Doy malas noticias con claridad · Logro que mis pares colaboren · Sé tomar decisiones con información incompleta.</td><td>Autoeficacia de liderazgo · LB, 6, 9</td></tr>
+<tr><td>21–23</td><td>Me siento parte de esta empresa · Lo que le pasa a la empresa me importa como propio · Me enorgullece trabajar aquí.</td><td>Compromiso afectivo · LB, 6, 9</td></tr>
+<tr><td>24–26</td><td>Me veo trabajando aquí en dos años · No estoy buscando activamente otro trabajo · Si me ofrecieran algo parecido afuera, me quedaría.</td><td>Intención de permanencia · LB, 6, 9</td></tr>
+<tr><td>27</td><td>En el círculo de pares pude hablar con franqueza.</td><td>Franqueza · 3, 6</td></tr>
+<tr><td>28</td><td>Estas sesiones me sirven.</td><td>Reacción (alerta) · 3, 6, 9</td></tr>
+<tr><td>29–30</td><td>Mi jefe ha estado distante o poco disponible en las sesiones · He sentido que la sesión se usa para algo distinto de mi desarrollo.</td><td>Señales de alerta · 3, 6, 9</td></tr>
+</table>
+<p class="campo">Pregunta abierta opcional: ¿qué cambiaría del programa?</p><div class="linea"></div>
+<p class="mini">Reglas: ningún resultado se muestra con menos de 5 respuestas · promedio del programa y tres bandas (bajo, medio, alto) · nunca promedios por mentor en el segundo nivel · ventanas fijas, nunca justo después de una sesión puntual · cada directivo guarda su propio resultado para compararse.</p>
+</div>
+
+<!-- FORMATO 4 -->
+<div class="plantilla">
+<h3 style="margin-top:0">Formato 4 · Informe de costo y resultados de una página</h3>
+<p class="mini">Lo arma el CEO en el mes 6 con el tablero del custodio. Solo agregados. No aísla el efecto ni calcula retorno causal.</p>
+<table>
+<tr><th style="width:22%">Nivel</th><th style="width:40%">Qué se reporta</th><th>Resultado</th></tr>
+<tr><td>Proceso</td><td>Díadas con mínimos cumplidos (meta ≥ 80 %); sesiones compactas; módulos; tasa de declinación y de cambio al segundo desarrollador</td><td></td></tr>
+<tr><td>1. Reacción</td><td>"Estas sesiones me sirven" (alerta)</td><td></td></tr>
+<tr><td>2. Aprendizaje</td><td>Rúbrica del mentor: módulo 1 frente a mes 6 (meta 5 de 5)</td><td></td></tr>
+<tr><td>3. Conducta</td><td>Conducta del mentor según los directivos; conductas foco según observadores, en bandas</td><td></td></tr>
+<tr><td>4. Resultados</td><td>Relación, seguridad psicológica, autoeficacia, compromiso y permanencia (agregados); horas del CEO en temas delegados; decisiones que asumió el equipo; rotación voluntaria (descriptiva)</td><td></td></tr>
+<tr><td>Costos</td><td>Horas del CEO (unas 42) × costo hora + horas de directivos (unas 12 cada uno) × costo hora + horas del custodio (unas 12) × costo hora + materiales</td><td></td></tr>
+<tr><td>Pregunta orientadora</td><td>¿Cuántas salidas de directivos evitadas, al costo de reemplazo que la empresa ya usa, pagarían el programa? (no es un resultado)</td><td></td></tr>
+<tr><td>Decisión</td><td>¿Se activa la cascada? (criterios en la parte 9) · ¿Qué se ajusta en el próximo ciclo?</td><td></td></tr>
+</table>
+</div>
+
+<h2>El guion de bolsillo: lo que el mentor lleva a la sesión</h2>
+<p>Una página en el teléfono o en una tarjeta. Solo para el mentor.</p>
+<table class="guion">
+<tr><th>Bloque</th><th>Min</th><th colspan="2">Frases de ejemplo</th></tr>
+<tr><td>1. Marcador</td><td>10</td><td colspan="2" class="dice">"¿Cómo te fue con el plan de la última vez?" · "¿Qué lo hizo fácil o difícil?" · "¿Qué aprendiste que no sabías?"</td></tr>
+<tr><td>2. Tema</td><td>30</td><td colspan="2" class="dice">"¿Qué trajiste hoy?" · "¿Qué has intentado?" · "¿Qué opciones ves?" · "¿Qué te frena?" · Si sirve: "Te cuento algo que me pasó…" (3 min, con lo que aprendí)</td></tr>
+<tr><td>3. Ensayo</td><td>10</td><td colspan="2" class="dice">"¿Ensayamos la reunión del jueves? Yo hago de [contraparte]." · "¿Qué funcionó? ¿Qué cambiarías?"</td></tr>
+<tr><td>4. Desacuerdo</td><td>5</td><td colspan="2" class="dice">Una pregunta del menú · "¿Escribiste algo en tu línea de lo que no me has dicho?" · Si dice "paso": "Perfecto, gracias."</td></tr>
+<tr><td>5. Cierre</td><td>5</td><td colspan="2" class="dice">"Escribe tu plan: si pasa [situación], entonces vas a [conducta], el [cuándo], en [dónde]." · "En [situación], cuando hiciste [conducta], el efecto fue [impacto]."</td></tr>
+</table>
+<div class="grid2">
+<div class="tarjeta"><h4>Menú de desacuerdo (rota; dígalo en sus palabras)</h4><p><strong>Meses 1 y 2, sobre el proceso:</strong> <span class="dice">"¿Qué cambiarías de cómo estamos haciendo estas sesiones?"</span> · <span class="dice">"¿Qué consejo mío de la última vez no te sirvió?"</span></p><p><strong>Desde el mes 3:</strong> <span class="dice">"¿Qué decisión mía te está costando en tu área?"</span> · <span class="dice">"¿Qué crees que yo no estoy viendo?"</span> · <span class="dice">"¿Qué me dirías si no fuera tu jefe?"</span></p><p><strong>Cómo responder:</strong> agradecer, preguntar más si el otro quiere, no rebatir nunca y, si algo cambia, contarlo después.</p></div>
+<div class="tarjeta"><h4>Banco de preguntas por tipo de tema</h4><p><strong>Decisión difícil:</strong> ¿Qué pasa si no decides? ¿Qué información te falta y quién la tiene? ¿Qué decidirías si fuera reversible?</p><p><strong>Relación con pares:</strong> ¿Qué necesita esa persona de ti? ¿Qué parte del problema es tuya?</p><p><strong>Liderar a su equipo:</strong> ¿Qué haría tu mejor colaborador en tu lugar? ¿Qué haces tú que deberían hacer ellos?</p><p><strong>Carrera:</strong> ¿Qué quieres poder hacer en dos años que hoy no puedes? ¿Qué experiencia te falta?</p><p><strong>Error reciente:</strong> ¿Qué harías distinto con lo que sabes hoy? ¿Qué regla te llevas?</p></div>
+</div>
+
+<h2>Cuatro listas de chequeo sostienen la calidad sin un tercero</h2>
+<div class="grid2">
+<div class="no-cortar">
+<h4>Rúbrica del mentor (cinco puntos, sí o no)</h4>
+<ul class="check">
+<li>Abrí con el plan anterior antes de cualquier otro tema.</li>
+<li>Dejé que el directivo pusiera el tema.</li>
+<li>Hice al menos dos preguntas abiertas antes del primer consejo.</li>
+<li>Di retroalimentación sobre una conducta concreta (situación, comportamiento, impacto), no sobre la persona.</li>
+<li>Cerré con un plan si-entonces escrito por el directivo.</li>
+</ul>
+<p class="mini">Se usa sobre la práctica grabada del módulo 1 y del mes 6, y como autochequeo después de cada sesión.</p>
+</div>
+<div class="no-cortar">
+<h4>Después de cada sesión (2 minutos)</h4>
+<ul class="check">
+<li>No guardé notas de contenido. Solo la fecha está en el calendario.</li>
+<li>No mencioné nada de la sesión a otra persona.</li>
+<li>Si me dijeron algo incómodo, no lo rebatí ni lo voy a rebatir después.</li>
+<li>Si algo me preocupa como jefe, lo voy a tratar por gestión con información de gestión.</li>
+<li>La próxima sesión está dentro de las 6 semanas.</li>
+</ul>
+</div>
+</div>
+<div class="grid2">
+<div class="no-cortar">
+<h4>Autoevaluación trimestral del mentor (5 min, meses 3 y 6)</h4>
+<p class="mini">Frecuencia: nunca · a veces · casi siempre · siempre. Queda con usted.</p>
+<ul class="check">
+<li>Dejé que el otro pusiera el tema.</li>
+<li>Pregunté antes de aconsejar.</li>
+<li>Cerré con un plan escrito por el otro.</li>
+</ul>
+<p class="campo">Qué cambio el próximo trimestre:</p><div class="plantilla" style="margin:.2em 0;padding:.3em .6em"><div class="linea"></div></div>
+</div>
+<div class="no-cortar">
+<h4>Antes del cierre del ciclo (mes 6)</h4>
+<ul class="check">
+<li>Medición de cierre programada en ventana fija.</li>
+<li>Círculo de cierre agendado; mis 20 minutos al final preparados.</li>
+<li>Una conducta concreta para reconocer en privado a cada directivo.</li>
+<li>Fechas del seguimiento del mes 9 en el calendario.</li>
+<li>Informe de una página con datos agregados del custodio.</li>
+</ul>
+</div>
+</div>
+
+<!-- PARTE 6 -->
+<section class="capitulo">
+  <div class="num">06</div>
+  <div class="kicker">Situaciones difíciles</div>
+  <h1>Las situaciones difíciles se resuelven con el sistema, no con la persona</h1>
+  <p class="bajada">Once casos frecuentes, con lo que conviene decir, lo que no y a dónde se lleva cada uno. Ninguno se resuelve con su intuición sola.</p>
+</section>
+
+<div class="caso">
+<h3>1. El directivo no avanza: tres planes seguidos sin cumplir</h3>
+<p><strong>Lo que pasa por dentro.</strong> La tentación es leerlo como falta de compromiso. Casi siempre es una barrera de oportunidad (la operación se come el momento) o un plan demasiado grande.</p>
+<p><strong>Qué decir:</strong> <span class="dice">"Llevamos tres planes que no se dieron. No me preocupa a mí; me interesa qué lo está impidiendo. Volvamos a tu diagnóstico del mes 1: ¿qué cambió?"</span> · <span class="dice">"¿Cuál es la versión más pequeña de esto que sí harías esta semana?"</span></p>
+<p><strong>Qué no decir:</strong> <span class="dice">"Así no vamos a llegar a ningún lado."</span></p>
+<p><strong>Qué hacer:</strong> rehacer el diagnóstico de barreras, achicar el plan, atar la conducta a una reunión que ya existe. El registro sigue siendo privado: usted no pide verlo.</p>
+</div>
+
+<div class="caso">
+<h3>2. El directivo no trae temas, o solo trae temas operativos</h3>
+<p><strong>Qué decir:</strong> <span class="dice">"Este espacio es para ti, no para la operación. Si hoy no hay un tema, te propongo una pregunta: ¿qué quieres poder hacer en dos años que hoy no puedes?"</span></p>
+<p><strong>Qué no hacer:</strong> traer usted el tema o insistir. Insistir convierte la mentoría en interrogatorio.</p>
+<p><strong>Qué hacer:</strong> mantener la estructura, contar un caso propio cuando sirva y usar el menú de desacuerdo. Con alta distancia de poder, el silencio suele ser cautela, no desinterés.</p>
+</div>
+
+<div class="caso">
+<h3>3. El tema se vuelve de desempeño</h3>
+<p><strong>Si lo trajo el directivo como desarrollo,</strong> es verde aunque muestre una debilidad: <span class="dice">"Gracias por traerlo. Trabajémoslo aquí. ¿Cuál es la próxima vez que te vas a enfrentar a esto?"</span></p>
+<p><strong>Si existe una fuente de gestión previa</strong> (indicador, informe, queja formal): <span class="dice">"Esto ya está en [fuente]; es un tema de gestión. Propongo verlo en nuestra reunión del [fecha]. ¿Estás de acuerdo? Si no, lo dejamos aquí y lo consultamos con [garante]."</span></p>
+<p><strong>Qué no decir nunca:</strong> <span class="dice">"Esto ya es de desempeño, lo vemos en la evaluación."</span> sobre algo que el directivo le contó.</p>
+</div>
+
+<div class="caso">
+<h3>4. No se ponen de acuerdo sobre el color del tema</h3>
+<p><strong>Qué decir:</strong> <span class="dice">"No estamos de acuerdo, y está bien. Hoy se queda en verde. Si alguno de los dos quiere, lo llevamos a [garante], que solo mira si existe una fuente de gestión previa."</span></p>
+<p><strong>Qué hacer:</strong> el garante decide en dos semanas sin ver el contenido de la sesión. Usted no presiona ni insiste en la siguiente sesión.</p>
+</div>
+
+<div class="alerta" style="break-inside:avoid">
+<h3 style="margin-top:0">5. Aparece un tema personal o de salud mental: escuchar, no tratar, remitir</h3>
+<p><strong>Señales:</strong> tristeza o ansiedad persistentes, consumo problemático, ideas de hacerse daño, una crisis personal que desborda.</p>
+<p><strong>Qué decir:</strong> <span class="dice">"Gracias por confiarme esto. Te escucho. Quiero ser claro: acompañarte en esto no es mi rol y no quiero hacerlo mal. Hay personas preparadas para ayudarte. ¿Te parece si vemos juntos a quién puedes acudir hoy?"</span></p>
+<p><strong>Canales:</strong> la EPS, el programa de bienestar o de riesgo psicosocial de la empresa, la ARL, una línea de atención en crisis.</p>
+<p><strong>Si hay riesgo para la vida:</strong> active de inmediato la ruta de emergencia. Es uno de los límites de la confidencialidad; dígaselo al directivo: <span class="dice">"Esto no lo puedo guardar solo, porque tu vida importa. Voy a [acción] contigo."</span></p>
+<p><strong>Qué no hacer:</strong> dar consejos de terapia, minimizar (<span class="dice">"todos estamos cansados"</span>), contarlo a otras personas fuera de la ruta, ni registrarlo en ningún lado. El tema es rojo: sale de la mentoría y no se vuelve de desempeño.</p>
+</div>
+
+<div class="caso">
+<h3>6. Algo toca un límite: posible fraude, acoso o riesgo grave</h3>
+<p><strong>Si el directivo avisa antes:</strong> <span class="dice">"Gracias por avisar. Puedes contármelo a mí o por la línea ética. Si me lo cuentas y es algo en curso, tengo que activar el canal formal y te lo diré antes de hacerlo."</span></p>
+<p><strong>Si ya lo contó:</strong> <span class="dice">"Esto toca uno de los límites que leímos en la hoja. Voy a llevarlo a [comité de convivencia / jurídica / seguridad y salud en el trabajo]. Quería que lo supieras por mí."</span></p>
+<p><strong>Si es heredado y ya no está en curso:</strong> se trabaja como desarrollo, cómo corregirlo.</p>
+</div>
+
+<div class="caso">
+<h3>7. Quiebre de confianza: el directivo cree que algo se usó en su contra</h3>
+<p><strong>Qué decir:</strong> <span class="dice">"Entiendo que lo sientas así. No me corresponde decidir si tienes razón: para eso está [garante]. Llévalo directamente; yo no voy a preguntar nada."</span></p>
+<p><strong>Qué pasa después:</strong> si el garante confirma el incumplimiento, se suspende su ciclo como mentor con esa persona; el directivo continúa con su segundo desarrollador; el garante informa de forma agregada a la junta o al dueño. Es la consecuencia que usted firmó en la política.</p>
+<p><strong>Qué no hacer:</strong> defenderse en la sesión, pedir pruebas o hablar del tema con otros directivos.</p>
+</div>
+
+<div class="caso">
+<h3>8. Usted no tiene tiempo</h3>
+<p><strong>Orden de respuesta:</strong> 1) mover dentro de la ventana de 10 días hábiles; 2) sesión de 30 minutos en modo crisis; 3) pausa de hasta 6 semanas sin reiniciar; 4) si pasa de nuevo, versión compacta (3 directivos o sesiones de 45 min) en el siguiente ciclo; 5) si ni eso, posponer.</p>
+<p><strong>Qué decir al directivo:</strong> <span class="dice">"Esta semana estoy en modo crisis. ¿Hacemos 30 minutos el jueves, con marcador, tu tema y el plan? El desacuerdo me lo dejas por escrito en tu hoja."</span></p>
+<p><strong>Qué no hacer:</strong> cancelar sin fecha nueva. Dos meses sin sesión rompen el mínimo de 6 semanas, y lo que se pierde es la relación.</p>
+</div>
+
+<div class="caso">
+<h3>9. Un directivo elige a su segundo desarrollador en vez de a usted</h3>
+<p><strong>Qué decir</strong> (si se lo comenta): <span class="dice">"Me parece muy bien. Lo importante es que sigas trabajando en tus conductas."</span></p>
+<p><strong>Qué no hacer:</strong> preguntar por qué, al directivo ni al custodio; tratarlo distinto en la operación. Todos eligen en el mes 3 justamente para que cambiar no sea visible.</p>
+</div>
+
+<div class="caso">
+<h3>10. La crítica le duele</h3>
+<p><strong>En la sesión:</strong> <span class="dice">"Gracias, no lo había visto así. ¿Me das un ejemplo de cuándo pasó?"</span> Y nada más.</p>
+<p><strong>Después:</strong> si cambia algo, cuéntelo en la sesión siguiente: <span class="dice">"Cambié [X] por lo que me dijiste."</span> En el círculo de cierre lo cuenta de forma agregada, sin atribuir a nadie.</p>
+<p><strong>Qué no hacer:</strong> rebatir, ni en la sesión ni días después con un comentario frío. Una sola represalia apaga el espacio para todo el equipo.</p>
+</div>
+
+<div class="caso">
+<h3>11. Proceso disciplinario, sucesión inminente o la junta pide usar la mentoría</h3>
+<p><strong>Proceso disciplinario o evaluación crítica de un directivo:</strong> la sesión se maneja como una reprogramación más, sin anuncio. Ningún contenido entra al proceso.</p>
+<p><strong>Sucesión entre directivos en los próximos 3 meses:</strong> usted no inicia ciclo con los candidatos; trabajan con su segundo desarrollador o entran en la cohorte siguiente.</p>
+<p><strong>Si la junta le pide su lectura de quién está listo:</strong> <span class="dice">"La mentoría desarrolla a todo el equipo y no produce listas. Le puedo traer datos agregados de capacidad del equipo: horas que delegué, decisiones que asumió el equipo y rotación. La sucesión va por su propio proceso, con evaluación de desempeño y otros insumos; [garante] verifica que no use nada de la mentoría."</span></p>
+</div>
+<div class="evidencia"><strong>Por qué estas respuestas.</strong> La seguridad psicológica se asocia con los efectos de la mentoría formal (Chen et al., 2014) y con el aprendizaje en equipos (Edmondson, 1999). La mentoría negativa (distanciamiento, manipulación, falta de pericia) es más frecuente en relaciones formales (Eby y Allen, 2002). Los programas mal implementados pueden tener efectos adversos (DuBois et al., 2002). Los protocolos concretos de cada caso son criterio Inside.</div>
+
+<!-- PARTE 7 -->
+<section class="capitulo">
+  <div class="num">07</div>
+  <div class="kicker">Recomendaciones específicas</div>
+  <h1>Veintidós decisiones pequeñas separan una mentoría que cambia conductas de una charla agradable</h1>
+  <p class="bajada">Cada fila dice qué hacer, qué evitar y por qué, en una línea, con su fuente o como criterio Inside.</p>
+</section>
+
+<table class="haga">
+<tr><th>Haga</th><th>No haga</th><th>Por qué</th></tr>
+<tr><td>1. Bloquee las 6 sesiones en el mes 1, cruzadas con juntas, cierres y viajes</td><td>Agendar mes a mes "cuando haya espacio"</td><td>La disponibilidad del mentor se correlacionó con la calidad de la mentoría (Martin Kommer, 2018)</td></tr>
+<tr><td>2. Use el modo de 30 minutos en semanas rojas</td><td>Cancelar sin fecha nueva</td><td>Los efectos se desvanecieron al disolverse las parejas (Brooks et al., 2018)</td></tr>
+<tr><td>3. Ofrezca la misma estructura a todos sus directos</td><td>Escoger a los de "más potencial"</td><td>El potencial previo predijo cuánta mentoría dio el jefe (Green y Bauer, 1995)</td></tr>
+<tr><td>4. Si son más de 5, arme cohortes por sorteo</td><td>Decidir usted quién empieza</td><td>La mentoría informal puede generar percepción de injusticia (Rocha, 2012)</td></tr>
+<tr><td>5. Deje que el directivo abra y ponga el tema</td><td>Llegar con su lista de temas</td><td>Mentores en culturas de mayor distancia de poder decidieron más y preguntaron menos (Lunsford et al., 2025)</td></tr>
+<tr><td>6. Haga dos preguntas abiertas antes del primer consejo</td><td>Contar "lo que a mí me funcionó" de entrada</td><td>El apoyo a la autonomía se asocia con mejores resultados (Firzly et al., 2022); el número dos es criterio Inside</td></tr>
+<tr><td>7. Cierre siempre con un plan si-entonces escrito por el directivo</td><td>Terminar con "seguimos"</td><td>Los planes si-entonces mejoran el logro de metas, d = 0,65 (Gollwitzer y Sheeran, 2006)</td></tr>
+<tr><td>8. Abra cada sesión con el plan anterior</td><td>Empezar por el tema nuevo</td><td>Fijar y revisar metas de conducta tiene un efecto pequeño y positivo (Epton et al., 2017)</td></tr>
+<tr><td>9. Dé retroalimentación sobre una conducta con SBI</td><td>Juzgar rasgos: "eres muy…"</td><td>Más de un tercio de las retroalimentaciones empeoran el desempeño cuando apuntan a la persona (Kluger y DeNisi, 1996)</td></tr>
+<tr><td>10. Ensaye la reunión real si los dos quieren</td><td>Hacer juegos de rol en público</td><td>El desempeño experto se relaciona con la práctica deliberada (Ericsson et al., 1993)</td></tr>
+<tr><td>11. Cuente un caso propio de error, en 3 minutos, cuando sirva</td><td>Contar 15 minutos de sus éxitos</td><td>El modelado de rol predice los resultados de la mentoría (Dickson et al., 2013)</td></tr>
+<tr><td>12. Agradezca la crítica y cuente después qué cambió</td><td>Rebatir, en la sesión o días después</td><td>La seguridad psicológica se asocia con los efectos de la mentoría formal (Chen et al., 2014)</td></tr>
+<tr><td>13. Acepte el "paso" sin costo</td><td>Insistir hasta obtener una crítica</td><td>Una franqueza forzada se vuelve teatro; criterio Inside</td></tr>
+<tr><td>14. Mantenga la sesión en otro día que el 1:1 operativo</td><td>Pegarla al comité de resultados</td><td>Concentrar jefe, coach y mentor puede volver negativo el efecto (Woo, 2017)</td></tr>
+<tr><td>15. Para proponer un amarillo, nombre la fuente de gestión previa</td><td>Pasar a desempeño lo que el directivo le confió</td><td>Ningún estudio prueba cómo separar evaluar y desarrollar; regla de no autoincriminación, criterio Inside</td></tr>
+<tr><td>16. No guarde notas de contenido</td><td>Llevar una carpeta por directivo</td><td>Lo que no existe no se puede usar en una evaluación; criterio Inside</td></tr>
+<tr><td>17. Anime al directivo a tener un segundo desarrollador</td><td>Ser su única fuente de desarrollo</td><td>La evidencia de redes de desarrollo respalda tener varias fuentes de apoyo (Higgins y Thomas, 2001)</td></tr>
+<tr><td>18. Practique con un par y una rúbrica antes de cada módulo nuevo</td><td>Leer la guía y suponer que ya sabe</td><td>El modelado conductual transfiere más con práctica sobre escenarios propios (Taylor et al., 2005)</td></tr>
+<tr><td>19. Revise la medición agregada y ajuste el proceso</td><td>Tratar de adivinar quién respondió qué</td><td>Buscar quién respondió rompe el anonimato y apaga la franqueza; umbral de 5, criterio Inside</td></tr>
+<tr><td>20. Remita los temas de salud mental a un profesional</td><td>Hacer de terapeuta</td><td>No es el rol del mentor ni del jefe; límite del modelo, criterio Inside</td></tr>
+<tr><td>21. Reconozca en privado y por conductas</td><td>Hacer graduación o ranking ante pares</td><td>Los grupos de pares rindieron más entre no competidores (Cai y Szeidl, 2017); el reconocimiento privado es criterio Inside</td></tr>
+<tr><td>22. Haga el seguimiento del mes 9</td><td>Dar el ciclo por cerrado en el mes 6</td><td>Los efectos de autoeficacia se desvanecieron al terminar la relación (St-Jean y Tremblay, 2020)</td></tr>
+</table>
+
+<!-- PARTE 8 -->
+<section class="capitulo">
+  <div class="num">08</div>
+  <div class="kicker">Medir y cerrar el ciclo</div>
+  <h1>Se mide para aprender, no para probar causalidad, y se cierra sin graduación</h1>
+  <p class="bajada">El primer ciclo es un estudio de factibilidad y de proceso. Responde si la estructura se sostuvo y hacia dónde se movieron las cosas. No responde si la mentoría causó los cambios.</p>
+</section>
+
+<h2>Se mide en cinco bloques, y cada dato lo ve solo quien debe verlo</h2>
+<table>
+<tr><th>Bloque</th><th>Qué se mide</th><th>Quién lo ve</th><th>Meta de referencia (criterio Inside)</th></tr>
+<tr><td><strong>Proceso</strong></td><td>Sesiones en ventana y mínimos; módulos; seguimientos respondidos; declinación y cambio al segundo desarrollador</td><td>CEO; agregado al comité</td><td>Mínimos en ≥ 80 % de las díadas; 4 de 4 módulos antes de la sesión 4; ≥ 4 de 5 seguimientos</td></tr>
+<tr><td><strong>Conducta del mentor</strong></td><td>Pregunta antes de aconsejar, retroalimentación sobre conducta, desacuerdo sin sanción, separación con la evaluación, equidad</td><td>Agregado con umbral de 5</td><td>Suben entre los meses 3 y 6; separación ≥ 4 sobre 5</td></tr>
+<tr><td><strong>Conducta del directivo</strong></td><td>Conductas foco, calificadas por un observador que el custodio sortea entre dos que propone el directivo</td><td>Solo el directivo; bandas agregadas al programa</td><td>Mejora en al menos una conducta</td></tr>
+<tr><td><strong>Resultados del directivo</strong></td><td>Relación, seguridad psicológica, autoeficacia, compromiso, permanencia, franqueza en el círculo</td><td>El directivo (su dato) y agregado</td><td>Se mantienen o suben; franqueza ≥ 4</td></tr>
+<tr><td><strong>Negocio</strong> (solo programa)</td><td>Horas del CEO en temas que delegó; decisiones que asumió el equipo; rotación voluntaria (descriptiva)</td><td>CEO y junta</td><td>Horas bajan; decisiones suben</td></tr>
+</table>
+<div class="alerta"><strong>Anonimato real o nada.</strong> Ningún resultado se muestra con menos de 5 respuestas. Si usted tiene 3 o 4 directivos, no recibe su agregado de conducta ni de seguridad psicológica; cada directivo conserva el suyo, y la alarma funciona por las salidas que no dependen de usted (elección por defecto y garante). Es un límite honesto del diseño en equipos pequeños.</div>
+<p><strong>Si no hay con qué comparar.</strong> Si la empresa tiene dos o más unidades con su propio equipo directivo, se sortea cuál empieza; la otra sirve de lista de espera. Si no, el informe reporta el cambio antes y después con un criterio de cambio mínimo: medio punto en una escala de 1 a 5, sostenido en el mes 9. Se presenta como señal, no como prueba. Nunca se compara con los subalternos de los directivos ni con la segunda cohorte del mismo CEO.</p>
+<div class="evidencia"><strong>Por qué medir así.</strong> La calidad de la relación se asocia con el capital social del directivo, y la similitud percibida es su antecedente más fuerte (Eby et al., 2013). Las organizaciones suelen medir sus programas solo por incorporación, retención y ascenso (Morgan, 2020). Con 5 personas por cohorte, cualquier cambio puede ser ruido. Kirkpatrick y Phillips ordenan el informe, pero sin retorno causal.</div>
+
+<h2>La autoevaluación: cada uno se compara consigo mismo</h2>
+<div class="grid2">
+<div class="tarjeta"><h4>El mentor</h4><ul><li>Autoevaluación trimestral de 3 ítems (meses 3 y 6) y una línea de qué cambiar.</li><li>Rúbrica de cinco puntos sobre una práctica grabada en el mes 6, frente a la del módulo 1. Meta: 5 de 5.</li><li>Los agregados de conducta del mentor, si hay 5 respuestas o más.</li></ul></div>
+<div class="tarjeta"><h4>El directivo</h4><ul><li>Su propio resultado del instrumento en la línea base y en los meses 3, 6 y 9.</li><li>Su registro de planes en la hoja.</li><li>La calificación de su observador sobre las conductas foco.</li></ul><p class="mini">Todo es solo suyo. Ningún dato del directivo es requisito de nada.</p></div>
+</div>
+<p><strong>Si un indicador se cae dos mediciones seguidas</strong> (por ejemplo, la seguridad psicológica agregada), usted revisa con el custodio qué del proceso la afecta: cancelaciones, sesiones compactas, mezcla con gestión. Nunca a una persona.</p>
+
+<h2>El cierre: sin graduación, con reconocimiento privado</h2>
+<table>
+<tr><th>Momento</th><th>Qué pasa</th><th>Guion</th></tr>
+<tr><td><strong>Sesión 6</strong></td><td>Revisión de la hoja: qué se volvió hábito y qué sigue. Reconocimiento privado por conductas</td><td class="dice">"En [situación], cuando [conducta], [impacto]. Eso lo noté y lo valoro."</td></tr>
+<tr><td><strong>Círculo de cierre</strong> (60 min, sin el CEO los primeros 40)</td><td>Cada directivo presenta un aprendizaje y una dificultad. No indicadores</td><td>La misma agenda del círculo del mes 3</td></tr>
+<tr><td><strong>Últimos 20 min del círculo</strong></td><td>Entra el CEO solo para contar qué cambió él por lo que le dijeron, de forma agregada, y responder preguntas</td><td class="dice">"En estos seis meses me dijeron, entre todos, que interrumpo, que decido muy rápido y que no explico mis cambios de prioridad. Cambié dos cosas: [X] y [Y]. La tercera me sigue costando."</td></tr>
+<tr><td><strong>Comité directivo</strong> (5 min)</td><td>Indicadores de proceso y resultados agregados del programa. Nunca contenido, nombres ni datos por persona</td><td class="dice">"Hicimos [n] de [n] sesiones, [n] compactas. La seguridad psicológica agregada [se mantuvo / subió]. Esto vamos a ajustar."</td></tr>
+<tr><td><strong>Mes 9</strong> (30 min por díada)</td><td>Qué se sostuvo sin la estructura, qué se cayó y qué necesita el entorno</td><td class="dice">"¿Qué de lo que practicamos sigue en pie sin las sesiones? ¿Qué se cayó primero? ¿Qué del entorno lo empujó?"</td></tr>
+</table>
+<div class="evidencia"><strong>Por qué sin graduación.</strong> Los grupos de pares dieron más beneficio entre no competidores (Cai y Szeidl, 2017); sus directivos sí compiten, y una presentación de resultados los pondría a compararse. El seguimiento del mes 9 responde a que los efectos de autoeficacia se desvanecieron al terminar la relación (St-Jean y Tremblay, 2020), mientras que los del modelado conductual se mantuvieron o crecieron (Taylor et al., 2005). La fecha del mes 9 es criterio Inside.</div>
+
+<!-- PARTE 9 -->
+<section class="capitulo">
+  <div class="num">09</div>
+  <div class="kicker">La cascada</div>
+  <h1>La cascada es una decisión de programa, no una lista de elegidos</h1>
+  <p class="bajada">Que el directivo mentoree a su equipo es una hipótesis con evidencia baja. Se activa con datos agregados, se entra por voluntad y se mide por separado.</p>
+</section>
+
+<h2>La pregunta no es si su directivo está listo, sino si el programa lo está</h2>
+<p>Al cierre del primer ciclo, usted decide si activa el segundo nivel. Lo decide con datos agregados, no mirando a nadie en particular. Los cuatro criterios son criterio Inside:</p>
+<ul class="check">
+<li>Se cumplieron los mínimos no negociables en al menos el 80 % de las díadas.</li>
+<li>La seguridad psicológica y la calidad de la relación agregadas no cayeron entre la línea base y el cierre.</li>
+<li>El ítem agregado "mi jefe respeta la separación con la evaluación" está en 4 o más sobre 5.</li>
+<li>El comité aprobó como carga de trabajo unas 4,3 horas al mes para cada directivo que sea mentor.</li>
+</ul>
+<p>Si falta alguno, se repite el primer nivel ajustado antes de bajar.</p>
+<div class="evidencia"><strong>Por qué con tanta cautela.</strong> Un programa de 8 meses aumentó el sentido de trabajo significativo también en los subordinados de los mentorados, frente a controles (Farago, 2018), pero es una sola tesis. Que el mentorado se vuelva mentor depende del mentor y de la relación (Bozeman y Feeney, 2008). Y una mentoría obligada arriesga la mentoría negativa (Eby et al., 2004).</div>
+
+<h3>Quién puede ser mentor de segundo nivel: tres condiciones y nada más</h3>
+<div class="grid3">
+<div class="tarjeta"><div class="cifra">1</div><strong>Quiere</strong> hacerlo. Lo decide él y se lo informa al custodio.</div>
+<div class="tarjeta"><div class="cifra">2</div><strong>Completa</strong> los 4 módulos de formación, en grupo.</div>
+<div class="tarjeta"><div class="cifra">3</div><strong>Tiene el tiempo</strong> acordado como carga de trabajo.</div>
+</div>
+<div class="alerta"><strong>Lo que usted no hace.</strong> No aprueba ni veta personas. No usa porcentaje de planes cumplidos, calificación de la relación ni práctica evaluada en público. No arma lista de candidatos. No ser mentor no tiene ninguna consecuencia, y ser mentor se reconoce como contribución, nunca como requisito de ascenso.</div>
+
+<h3>Autochequeo para el directivo que está pensando en mentorear</h3>
+<p>Esta lista es del directivo, no del CEO. Nadie la revisa.</p>
+<div class="plantilla">
+<ul class="check">
+<li>Quiero hacerlo, no siento que "toca".</li>
+<li>Puedo proteger unas 4,3 horas al mes durante seis meses (unas 5,5 en el mes 1).</li>
+<li>Viví la estructura fija como directivo y la entiendo.</li>
+<li>Acepto las reglas del doble rol con mi equipo: no autoincriminación, garante, custodio, voluntariedad, elección por defecto.</li>
+<li>Tengo con quién practicar en el círculo de mentores.</li>
+</ul>
+<p class="campo">Lo que más me cuesta de la conducta del mentor (para trabajarlo en el módulo 1):</p><div class="linea"></div>
+</div>
+
+<h2>En el segundo nivel cambian las personas y las horas; las reglas no</h2>
+<table>
+<tr><th>Elemento</th><th>Primer nivel (CEO)</th><th>Segundo nivel (directivo como mentor)</th></tr>
+<tr><td>Personas a la vez</td><td>Hasta 5</td><td><strong>Hasta 3</strong></td></tr>
+<tr><td>Horas del mentor al mes</td><td>6,6 en promedio</td><td><strong>Unas 4,3</strong>: 3 × (60 + 5 + 5 min) + círculo de mentores de 45 min. Mes 1, con el módulo 1: unas 5,5</td></tr>
+<tr><td>Formación</td><td>4 módulos individuales con par de práctica</td><td>Los mismos 4 módulos, <strong>en grupo dentro del círculo de mentores</strong></td></tr>
+<tr><td>Estructura de la sesión</td><td>Fija, 5 bloques</td><td>La misma, con el guion de bolsillo y el banco de preguntas</td></tr>
+<tr><td>Foco de las conductas</td><td>Dirección y liderazgo de líderes</td><td>Conductas del cargo y de liderazgo de equipo; Ser · Hacer · Orquestar como menú</td></tr>
+<tr><td>Doble rol</td><td>Reglas completas</td><td><strong>Las mismas, completas</strong>, si es jefe directo</td></tr>
+<tr><td>Modo crisis y mínimos</td><td>Los de esta guía</td><td>Los mismos</td></tr>
+<tr><td>Soporte</td><td>Par de práctica y datos agregados</td><td><strong>Círculo mensual de mentores</strong>, sin el CEO</td></tr>
+<tr><td>Medición</td><td>Agregado del CEO si hay 5 o más respuestas</td><td>Nunca promedio por mentor (3 personas no cumplen el umbral); se reporta el agregado de todo el nivel</td></tr>
+</table>
+
+<h2>El círculo mensual de mentores: 45 minutos sin el CEO</h2>
+<table>
+<tr><th>Minutos</th><th>Agenda fija, con facilitación rotativa</th></tr>
+<tr><td>0–15</td><td>Un reto de mentoría, <strong>sin nombres</strong>: <span class="dice">"Uno de mis directivos no trae temas…"</span> El grupo sugiere usando esta guía</td></tr>
+<tr><td>15–40</td><td>Práctica en parejas de un bloque de la sesión, con la rúbrica de cinco puntos. En los meses 1 a 4, la práctica es la del módulo correspondiente</td></tr>
+<tr><td>40–45</td><td>Cada uno dice un compromiso para su próxima sesión</td></tr>
+</table>
+<div class="evidencia"><strong>Por qué un círculo y no la supervisión del CEO.</strong> Si el CEO supervisa a sus mentores, en la práctica los evalúa. La evidencia de grupos de pares viene de dueños de empresas distintas (Cai y Szeidl, 2017) y de académicos con facilitador (Pololi et al., 2023); aquí son colegas sin facilitador experto, así que es analogía débil y la facilitación rotativa es criterio Inside.</div>
+
+<h2>Pásele la guía completa y después no pregunte cómo le va con cada persona</h2>
+<ol>
+<li><strong>Entréguela completa,</strong> no un resumen. Es la misma guía; las reglas no se diluyen al bajar.</li>
+<li><strong>No le explique cómo mentorear.</strong> Él ya vivió la estructura. Lo que necesita es practicar, y eso pasa en el círculo de mentores.</li>
+<li><strong>Nombre con él el custodio y el garante</strong> del segundo nivel: deben estar fuera de su línea y sin rol en la evaluación de su equipo.</li>
+<li><strong>Cuéntele un error suyo</strong> como mentor en 3 minutos y qué aprendió. Es el caso propio del módulo 2, ahora de mentor a mentor.</li>
+<li><strong>Después, no pregunte</strong> cómo le va con cada persona. Los datos del segundo nivel llegan agregados.</li>
+</ol>
+
+<h2>Cinco preguntas sobre el doble rol tienen respuesta fija</h2>
+<table>
+<tr><th style="width:38%">Pregunta</th><th>Respuesta</th></tr>
+<tr><td>¿Y si en la sesión me entero de algo que, como jefe, no puedo ignorar?</td><td>Si es uno de los cuatro límites, active el canal formal y avise antes. Si no, no lo use como evidencia; si le preocupa, dígalo de frente y trabájelo por gestión con información de gestión.</td></tr>
+<tr><td>¿Puedo proponer como tema un problema de desempeño que veo?</td><td>Solo si el directivo lo acepta. Si no, va por gestión.</td></tr>
+<tr><td>¿Puedo usar lo que veo para recomendar a alguien como sucesor?</td><td>No. La sucesión va por su propio proceso.</td></tr>
+<tr><td>Soy directivo y mentor de mi equipo: ¿me aplican las mismas reglas?</td><td>Todas: no autoincriminación, garante, custodio, voluntariedad, elección por defecto, modo crisis y mínimos.</td></tr>
+<tr><td>¿Qué pasa si una semana no tengo tiempo?</td><td>Modo crisis: 30 minutos dentro de la ventana de 10 días hábiles. Si tampoco, se mueve. Lo único que no se negocia son los mínimos.</td></tr>
+</table>
+
+<section class="cierre-final">
+<img src="{{LOGO}}" class="logo">
+<p style="font-family:Poppins;font-size:15pt;color:var(--navy);margin-top:1.4em;font-weight:600">Mentoría Desde Adentro</p>
+<p style="color:var(--gris)">Modelo de desarrollo directivo del CEO · Guía del mentor</p>
+<p class="mini" style="margin-top:.6em">Esta guía es una adaptación de evidencia internacional con evaluación propia desde el primer ciclo. Lo marcado como criterio Inside es diseño que el piloto debe probar.<br>Diciembre de 2026 · Sapiens Strategy S.A.S. · Inside Transformación S.A.S.</p>
+</section>
+
+</body>
+</html>
