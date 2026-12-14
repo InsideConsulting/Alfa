@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Capa v3 · Informe para CEOs
+   Concepto: "los anillos del año". La partitura de 15 sesiones leída de adentro hacia afuera:
+   cada conversación es un anillo de crecimiento alrededor de una persona (el núcleo naranja).
+   Portada monumental en noche, apertura editorial en crema, aperturas de parte con anillos
+   encendidos según su tramo, pestañas de parte en el margen exterior, firma y contraportada.
+   ========================================================================== */
+
+/* ---------- detalles tipográficos globales ---------- */
+body{font-feature-settings:"kern","liga","calt"}
+table,.cifras3 b,.indice .ip-p,.fi-guion li b,.fi-meta,.ex-cab span,.tabla-mes td{font-variant-numeric:tabular-nums lining-nums}
+.titular{text-wrap:balance}
+.entradilla{text-wrap:pretty}
+p{orphans:3;widows:3}
+
+/* ---------- PORTADA ---------- */
+.portada-v3{padding:0;display:block;background:var(--noche)}
+.portada-v3 .pv3-arte{position:absolute;inset:0;z-index:1}
+.portada-v3 .pv3-arte svg{width:100%;height:100%;display:block}
+.pv3-cab{position:absolute;z-index:3;top:.6in;left:.75in;right:.75in;display:flex;justify-content:space-between;align-items:center}
+.pv3-cab .logo{height:38px}
+.pv3-edicion{font-family:"Inter";font-weight:600;font-size:7.4pt;letter-spacing:.2em;text-transform:uppercase;color:#c9cde0}
+.pv3-titulo{position:absolute;z-index:3;left:.68in;top:1.62in;right:.4in}
+.pv3-modelo{font-family:"Inter";font-weight:600;font-size:10.5pt;letter-spacing:.02em;color:var(--amarillo);margin:0 0 .16in .06in;
+  padding-left:.16in;border-left:3pt solid var(--naranja)}
+.portada-v3 h1{font-family:"Poppins";font-weight:800;font-size:104pt;line-height:.84;letter-spacing:-.055em;color:#fff;margin:0}
+.portada-v3 h1 span{display:block}
+.portada-v3 h1 span:nth-child(2){padding-left:.9in}
+.portada-v3 h1 span:nth-child(3){padding-left:.35in}
+.pv3-leyenda{position:absolute;z-index:3;left:0;bottom:1.25in;width:3.3in;margin:0;font-size:8pt;line-height:1.5;color:#c9cde0;
+  background:var(--noche);padding:.16in .3in .18in .75in;box-sizing:border-box;border-top:3pt solid var(--amarillo)}
+.pv3-leyenda b{color:#fff;font-weight:600}
+.pv3-pie{position:absolute;z-index:3;left:0;right:0;bottom:0;height:1.25in;background:var(--naranja);display:flex;justify-content:space-between;
+  align-items:center;padding:0 .75in;box-sizing:border-box}
+.pv3-ceo{font-family:"Poppins";font-weight:700;font-size:15pt;letter-spacing:-.02em;color:var(--noche)}
+.pv3-lema{font-family:"Inter";font-weight:600;font-size:7.6pt;letter-spacing:.16em;text-transform:uppercase;color:var(--noche);text-align:right;white-space:nowrap}
+
+/* ---------- APERTURA EDITORIAL (pág. 2) ---------- */
+.apertura-ed{background:var(--crema);color:var(--noche)}
+.aed-filete{position:absolute;left:0;top:0;bottom:0;width:.28in;background:var(--naranja)}
+.aed-cab{position:absolute;top:.62in;left:.95in;right:3.6in;white-space:nowrap;display:flex;justify-content:space-between;font-size:7pt;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gris);border-bottom:.6pt solid var(--linea);padding-bottom:.12in}
+.aed-arte{position:absolute;right:0;top:0;width:4.2in;height:4.2in}
+.aed-arte svg{width:100%;height:100%;display:block}
+.aed-cuerpo{position:absolute;left:.95in;right:.9in;top:3.05in}
+.aed-ante{font-family:"Inter";font-weight:600;font-size:10.5pt;line-height:1.4;color:var(--naranja-texto);margin:0 0 .22in;max-width:4.6in}
+.apertura-ed h1{font-family:"Poppins";font-weight:800;font-size:44pt;line-height:1.0;letter-spacing:-.04em;color:var(--noche);margin:0 0 .34in;max-width:6.4in;text-wrap:balance}
+.apertura-ed h1 em{font-style:normal;color:var(--naranja-texto)}
+.aed-sub{font-family:"Poppins";font-weight:500;font-size:16pt;line-height:1.3;color:var(--navy);margin:0;max-width:4.8in;border-left:3pt solid var(--naranja);padding-left:.2in}
+.aed-partitura{position:absolute;left:0;right:0;bottom:1.05in}
+.aed-partitura svg{width:100%;height:auto;display:block}
+.aed-pie{position:absolute;left:.95in;right:.75in;bottom:.5in;display:flex;justify-content:space-between;align-items:center;border-top:.6pt solid var(--linea);
+  padding-top:.12in;font-size:7pt;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.aed-pie img{height:15px}
+
+/* ---------- APERTURAS DE PARTE ---------- */
+.apertura-v3 .ap3-arte{position:absolute;inset:0;z-index:0}
+.apertura-v3 .ap3-arte svg{width:100%;height:100%;display:block}
+.apertura-v3 .ap-num{z-index:1;font-size:400pt;top:-.42in;left:.4in;line-height:1;letter-spacing:-.06em}
+.apertura-v3 .ap3-parte{position:absolute;z-index:2;left:.75in;top:.62in;margin:0;font-size:7.2pt;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#c9cde0}
+.apertura--naranja .ap3-parte,.apertura--crema .ap3-parte{color:var(--noche)}
+.apertura-v3 .ap-texto{z-index:2;bottom:1.05in;right:.9in}
+.apertura-v3 h2{font-size:36pt;line-height:1.02;text-wrap:balance}
+.apertura-v3 .ap-pie{z-index:2}
+.apertura-v3 .ap-lista li{grid-template-columns:.62in 1fr}
+.apertura--teal.apertura-v3 .ap-num{color:var(--amarillo)}
+
+/* ---------- EXHIBITS ---------- */
+.ex-cab{border-top:3pt solid var(--noche);padding-top:.07in;gap:.12in;align-items:center}
+.ex-cab span{background:var(--noche);color:#fff;font-size:6.8pt;letter-spacing:.08em;text-transform:uppercase;padding:.025in .07in;border-radius:2px;line-height:1.3}
+.ex-pie b{font-variant:small-caps;letter-spacing:.04em;font-size:7.4pt}
+
+/* ---------- citas y frases destacadas ---------- */
+.frase-viva{position:relative}
+.callout{border-left:3pt solid var(--naranja)}
+
+/* ---------- FIRMA ---------- */
+.firma-pag{background:#fff;color:var(--noche)}
+.fp-arte{position:absolute;inset:0;z-index:0}
+.fp-arte svg{width:100%;height:100%;display:block}
+.fp-cab{position:absolute;z-index:2;top:.62in;left:.75in;right:.75in;display:flex;justify-content:space-between;align-items:center;
+  border-bottom:.6pt solid var(--linea);padding-bottom:.12in;font-size:7pt;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.fp-cab img{height:20px}
+.fp-cuerpo{position:absolute;z-index:2;left:2.05in;right:.9in;top:2.2in}
+.fp-comilla{position:absolute;left:-1.3in;top:-.5in;font-family:"Poppins";font-weight:800;font-size:150pt;line-height:1;color:var(--naranja)}
+.fp-nota p{font-family:"Poppins";font-weight:500;font-size:15pt;line-height:1.45;letter-spacing:-.01em;color:var(--noche);margin:0 0 .18in}
+.fp-firma{margin-top:.55in}
+.fp-nombre{font-family:"Poppins";font-weight:800;font-size:40pt;line-height:1;letter-spacing:-.045em;color:var(--noche);margin:0}
+.fp-trazo{width:3.6in;margin:.02in 0 .14in -.02in}
+.fp-trazo svg{width:100%;height:auto;display:block}
+.fp-cargo{font-family:"Inter";font-weight:600;font-size:9.5pt;color:var(--navy);margin:0 0 .03in}
+.fp-correo{font-family:"Inter";font-weight:500;font-size:9.5pt;color:var(--naranja-texto);margin:0}
+
+/* ---------- CONTRAPORTADA ---------- */
+.contra-v3{padding:0;display:block}
+.cv3-arte{position:absolute;inset:0}
+.cv3-arte svg{width:100%;height:100%;display:block}
+.cv3-centro{position:absolute;left:.75in;right:.75in;top:7.75in;text-align:center}
+.cv3-logo{height:52px;margin-bottom:.26in}
+.cv3-lema{font-family:"Poppins";font-weight:700;font-size:24pt;letter-spacing:-.03em;color:#fff;margin:0 0 .12in}
+.cv3-modelo{font-size:8pt;letter-spacing:.16em;text-transform:uppercase;color:#c9cde0;margin:0}
+.cv3-pie{position:absolute;left:.75in;right:.75in;bottom:.5in;display:flex;justify-content:space-between;gap:.3in;border-top:.6pt solid rgba(255,255,255,.28);
+  padding-top:.12in;font-size:6.8pt;letter-spacing:.04em;color:#8f95b0;white-space:nowrap}
+.cv3-firma b{color:#fff;font-weight:600}
