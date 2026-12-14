@@ -41,3 +41,28 @@ def test_fuentes_incrustadas(tmp_path):
 def test_sin_logo_falla(tmp_path):
     with pytest.raises(FileNotFoundError):
         html_a_pdf(_html(tmp_path), tmp_path / "x.pdf", tmp_path / "no_existe.png")
+
+
+def _html_con_portada(tmp):
+    h = tmp / "p.html"
+    h.write_text('<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>'
+                 '<section class="portada"><img src="{{LOGO}}" class="logo"><h1>Título</h1></section>'
+                 '<h2>Cuerpo</h2><p>Texto del cuerpo.</p></body></html>', encoding="utf-8")
+    return h
+
+
+def test_portada_a_sangre_y_sin_pie(tmp_path):
+    from PIL import Image
+    import subprocess
+    pdf = tmp_path / "p.pdf"
+    n = html_a_pdf(_html_con_portada(tmp_path), pdf, _logo(tmp_path), pie="Mentoría Desde Adentro")
+    assert n == 2
+    paginas = PdfReader(str(pdf)).pages
+    assert "Mentoría Desde Adentro" not in paginas[0].extract_text()
+    assert "Mentoría Desde Adentro" in paginas[1].extract_text()
+    subprocess.run(["pdftoppm", "-r", "20", "-png", "-f", "1", "-l", "1", str(pdf), str(tmp_path / "c")], check=True)
+    img = Image.open(next(tmp_path.glob("c*.png"))).convert("RGB")
+    w, h = img.size
+    for x, y in [(1, 1), (w - 2, 1), (1, h - 2), (w - 2, h - 2)]:
+        r, g, b = img.getpixel((x, y))
+        assert r < 60 and b > 40, f"esquina ({x},{y}) no es navy: {(r, g, b)}"
