@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mentoría Desde Adentro · Informe ejecutivo para la CEO</title>
+<link rel="stylesheet" href="marca_inside.css">
+<style>
+body{font-size:9.3pt;line-height:1.45}
+h2{font-size:15.5pt;margin:0 0 .35em;line-height:1.15}
+h3{font-size:10.8pt;margin:.7em 0 .3em}
+p{margin:0 0 .5em}
+.pag{break-before:page}
+.kicker{font-family:"Poppins";font-weight:600;font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--naranja-texto);margin-bottom:.3em}
+.lead{font-size:10pt;color:#2a3050;margin-bottom:.6em}
+table{font-size:8.4pt;margin:.45em 0}
+th{padding:4px 6px;font-size:8.2pt}
+td{padding:4px 6px}
+.destacado,.evidencia,.alerta{margin:.55em 0;padding:.5em .8em}
+.evidencia{font-size:8.6pt}
+.tarjeta{padding:.5em .7em}
+.tarjeta h4{margin:0 0 .25em;font-size:9.6pt}
+.tarjeta p,.tarjeta li{font-size:8.6pt}
+.grid2{gap:10px}.grid3{gap:9px}
+ul,ol{margin:.2em 0 .5em;padding-left:1.2em}
+li{margin-bottom:.18em}
+.cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:.5em 0 .7em}
+.cifras div{background:var(--crema);border-top:3px solid var(--naranja);padding:.45em .6em}
+.cifras .cifra{font-size:21pt}
+.cifras span{display:block;font-size:8pt;color:var(--gris);line-height:1.3;margin-top:.2em}
+.reglas{counter-reset:r;list-style:none;padding:0;margin:.3em 0 0}
+.reglas li{counter-increment:r;position:relative;padding:.38em .6em .38em 2.4em;border-bottom:1px solid #e4e6ee;margin:0}
+.reglas li::before{content:counter(r);position:absolute;left:.4em;top:.28em;font-family:"Poppins";font-weight:800;font-size:13pt;color:var(--naranja);line-height:1.2}
+.mes td{font-size:7.6pt;line-height:1.3;padding:2.6px 5px}
+.mes th{font-size:7.9pt;padding:4px 5px}
+.mes td:first-child{font-family:"Poppins";font-weight:700;color:var(--navy);text-align:center}
+.mes tr.q td{background:#fff4ea}
+.mes tr.rv td{background:#fdeee0}
+.fase{font-family:"Poppins";font-weight:600;font-size:7pt;color:var(--naranja-texto);display:block;letter-spacing:.04em;text-transform:uppercase}
+.guion{border-left:4px solid var(--navy);background:#f3f5fb;padding:.5em .8em;margin:.5em 0;font-size:8.8pt}
+.guion p{margin:0 0 .35em}
+.guion em{color:var(--navy-deep)}
+.semaforo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:.4em 0}
+.semaforo div{padding:.45em .6em;border-radius:4px;font-size:8.5pt}
+.verde{background:#e5f4f1;border-top:4px solid var(--teal)}
+.amarillo{background:#fff5df;border-top:4px solid var(--amarillo)}
+.rojo{background:#fbe9e3;border-top:4px solid #C0392B}
+.check{padding-left:1.2em;margin:.2em 0 .4em}
+.check li{font-size:8.7pt;margin-bottom:.22em}
+.bolsillo{border:2px solid var(--navy);border-radius:8px;padding:.7em .9em;margin:.3em 0 .6em}
+.bolsillo h3{margin:.1em 0 .4em;color:var(--naranja-texto)}
+.bloque{display:grid;grid-template-columns:3.1em 1fr;gap:.5em;border-bottom:1px dashed #c9ccd9;padding:.28em 0;font-size:8.6pt}
+.bloque b.m{font-family:"Poppins";font-size:11pt;color:var(--naranja-texto)}
+.referencias p{font-size:7.6pt;margin-bottom:.25em;line-height:1.35}
+.peq{font-size:8pt;color:var(--gris)}
+.nota{font-size:7.9pt;color:var(--gris);margin-top:.3em}
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <img src="{{LOGO}}" class="logo">
+  <div class="sub">Informe ejecutivo para la CEO</div>
+  <h1>Mentoría Desde Adentro</h1>
+  <div class="sub">Modelo de desarrollo directivo del CEO</div>
+  <p style="color:#dfe2ee;font-size:12pt;max-width:78%;margin-top:1.2em;line-height:1.5">Un directivo, doce meses, quince conversaciones y unas 2,3 horas al mes de su agenda. Lo que necesita para ejecutarlo sola, encuentro por encuentro.</p>
+  <div class="onda"></div>
+  <div class="pie">Diciembre de 2026 · Inside Consulting</div>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="kicker">En una página</div>
+  <h2>Un año, un directivo y 2,3 horas al mes: lo que se le pide y lo que se gana</h2>
+  <p class="lead">Mentoría Desde Adentro es su forma de desarrollar a una persona de su equipo directivo durante 12 meses. Son 15 conversaciones de desarrollo, quincenales en los meses 1 a 3 y mensuales en los meses 4 a 12, separadas de la evaluación. Cada una termina en una conducta que el directivo practica antes del siguiente encuentro. En el mes 15 hay una conversación de seguimiento. El modelo funciona sin consultor.</p>
+
+  <div class="cifras">
+    <div><div class="cifra">2,3 h</div><span>al mes en promedio (unos 32 min por semana)</span></div>
+    <div><div class="cifra">5,3 h</div><span>en el mes 1, el más alto. Desde el mes 4, ningún mes pasa de 3 h</span></div>
+    <div><div class="cifra">27,9 h</div><span>en 12 meses; 28,8 h con el seguimiento del mes 15</span></div>
+    <div><div class="cifra">15</div><span>sesiones: 11 de 60 min y 4 de 90 min (meses 3, 6, 9 y 12)</span></div>
+  </div>
+
+  <p><strong>Lo difícil no son las horas, son los bloques.</strong> En el año usted reserva 15 sesiones, 1 seguimiento, 5 módulos cortos de formación (4 h en total), 4 conversaciones de 15 min con el garante y 9 respuestas de 5 min a un mensaje de su directivo. Por eso el calendario completo se crea en el mes 1. Su directivo dedica unas 2,2 h al mes.</p>
+
+  <div class="grid3">
+    <div class="tarjeta"><h4>Lo que gana usted</h4><p>Practica, con método, dos hábitos que se notan en toda su agenda: preguntar antes de aconsejar y soltar el control. Se mide en una conducta suya: las horas semanales que dedica a temas operativos delegables.</p></div>
+    <div class="tarjeta"><h4>Lo que gana su directivo</h4><p>Dos conductas foco practicadas en escenarios de dificultad creciente, una red de desarrollo más allá de usted y, al final, la capacidad de conducir su propio desarrollo. No se promete ascenso ni sucesión.</p></div>
+    <div class="tarjeta"><h4>Lo que gana la empresa</h4><p>Un modelo de desarrollo directivo probado en casa, con datos propios, antes de extenderlo. Al mes 12, un informe de una página dice qué funcionó, qué costó y qué ajustar.</p></div>
+  </div>
+
+  <h3>Las cinco reglas de oro</h3>
+  <ol class="reglas">
+    <li><strong>Su directivo pone la agenda; usted pregunta dos veces antes de aconsejar.</strong> En los primeros meses, el jefe con mucho poder tiende a decidir por el otro.</li>
+    <li><strong>Ningún encuentro termina sin un plan si-entonces escrito por él.</strong> "Si pasa X, entonces haré Y, el día Z." Tiene respaldo de meta-análisis (Gollwitzer y Sheeran, 2006).</li>
+    <li><strong>Lo que oye aquí nunca entra en evaluación, compensación ni sucesión.</strong> Un garante fuera de la línea lo vigila, no su buena fe.</li>
+    <li><strong>La sesión se mueve; no se cancela.</strong> Ventana de 10 días hábiles, 30 minutos en semana roja, virtual válida.</li>
+    <li><strong>Desde el mes 9, suelte el control sin alejarse.</strong> Su directivo conduce; usted pregunta más, aconseja menos y sostiene la cadencia hasta el cierre.</li>
+  </ol>
+  <p class="nota">Qué es evidencia y qué es criterio: la estructura de cada encuentro se apoya en meta-análisis de otros campos. La duración de 12 meses, la cadencia, el garante y el modo crisis son criterio de Inside: ninguna fuente compara 12 meses con 6 ni estudia a una CEO que mentorea a un directivo. Este primer uso es, por eso, un estudio de caso que se evalúa a sí mismo.</p>
+</section>
+
+<!-- 3 -->
+<section class="pag">
+  <div class="kicker">La línea de tiempo</div>
+  <h2>El año cabe en una página: intensidad al inicio, autonomía al final</h2>
+  <svg viewBox="0 0 720 780" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" style="width:100%;height:auto">
+<rect x="0" y="58" width="720" height="40" fill="#F7F5F0"/>
+<text x="6" y="82.0" font-size="10" font-weight="600" fill="#1A2E6E" font-family="Poppins, sans-serif">Fase</text>
+<text x="6" y="117.0" font-size="10" font-weight="600" fill="#1A2E6E" font-family="Poppins, sans-serif">Tramo</text>
+<rect x="0" y="128" width="720" height="30" fill="#F7F5F0"/>
+<text x="6" y="147.0" font-size="10" font-weight="600" fill="#1A2E6E" font-family="Poppins, sans-serif">Cadencia</text>
+<text x="6" y="197.0" font-size="10" font-weight="600" fill="#1A2E6E" font-family="Poppins, sans-serif">Encuentros</text>
+<rect x="0" y="228" width="720" height="34" fill="#F7F5F0"/>
+<text x="6" y="249.0" font-size="10" font-weight="600" fill="#1A2E6E" font-family="Poppins, sans-serif">Garante</text>
+<text x="6" y="287.0" font-size="10" font-weight="600" fill="#1A2E6E" font-family="Poppins, sans-serif">Medición</text>
+<rect x="0" y="304" width="720" height="34" fill="#F7F5F0"/>
+<text x="6" y="325.0" font-size="10" font-weight="600" fill="#1A2E6E" font-family="Poppins, sans-serif">Formación CEO</text>
+<text x="6" y="444.0" font-size="10" font-weight="600" fill="#1A2E6E" font-family="Poppins, sans-serif">Hitos</text>
+<rect x="0" y="542" width="720" height="170" fill="#F7F5F0"/>
+<text x="6" y="631.0" font-size="10" font-weight="600" fill="#1A2E6E" font-family="Poppins, sans-serif">Horas CEO/mes</text>
+<text x="125.25" y="30" font-size="10" text-anchor="middle" fill="#4A5068">Mes</text>
+<text x="125.25" y="47" font-size="15" font-weight="700" text-anchor="middle" fill="#101A3F" font-family="Poppins, sans-serif">1</text>
+<line x1="125.25" y1="56" x2="125.25" y2="712" stroke="#d9dbe5" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="167.75" y="30" font-size="10" text-anchor="middle" fill="#4A5068">Mes</text>
+<text x="167.75" y="47" font-size="15" font-weight="700" text-anchor="middle" fill="#101A3F" font-family="Poppins, sans-serif">2</text>
+<line x1="167.75" y1="56" x2="167.75" y2="712" stroke="#d9dbe5" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="210.25" y="30" font-size="10" text-anchor="middle" fill="#4A5068">Mes</text>
+<text x="210.25" y="47" font-size="15" font-weight="700" text-anchor="middle" fill="#101A3F" font-family="Poppins, sans-serif">3</text>
+<line x1="210.25" y1="56" x2="210.25" y2="712" stroke="#d9dbe5" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="252.75" y="30" font-size="10" text-anchor="middle" fill="#4A5068">Mes</text>
+<text x="252.75" y="47" font-size="15" font-weight="700" text-anchor="middle" fill="#101A3F" font-family="Poppins, sans-serif">4</text>
+<line x1="252.75" y1="56" x2="252.75" y2="712" stroke="#d9dbe5" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="295.25" y="30" font-size="10" text-anchor="middle" fill="#4A5068">Mes</text>
+<text x="295.25" y="47" font-size="15" font-weight="700" text-anchor="middle" fill="#101A3F" font-family="Poppins, sans-serif">5</text>
+<line x1="295.25" y1="56" x2="295.25" y2="712" stroke="#d9dbe5" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="337.75" y="30" font-size="10" text-anchor="middle" fill="#4A5068">Mes</text>
+<text x="337.75" y="47" font-size="15" font-weight="700" text-anchor="middle" fill="#101A3F" font-family="Poppins, sans-serif">6</text>
+<line x1="337.75" y1="56" x2="337.75" y2="712" stroke="#d9dbe5" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="380.25" y="30" font-size="10" text-anchor="middle" fill="#4A5068">Mes</text>
+<text x="380.25" y="47" font-size="15" font-weight="700" text-anchor="middle" fill="#101A3F" font-family="Poppins, sans-serif">7</text>
+<line x1="380.25" y1="56" x2="380.25" y2="712" stroke="#d9dbe5" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="422.75" y="30" font-size="10" text-anchor="middle" fill="#4A5068">Mes</text>
+<text x="422.75" y="47" font-size="15" font-weight="700" text-anchor="middle" fill="#101A3F" font-family="Poppins, sans-serif">8</text>
+<line x1="422.75" y1="56" x2="422.75" y2="712" stroke="#d9dbe5" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="465.25" y="30" font-size="10" text-anchor="middle" fill="#4A5068">Mes</text>
+<text x="465.25" y="47" font-size="15" font-weight="700" text-anchor="middle" fill="#101A3F" font-family="Poppins, sans-serif">9</text>
+<line x1="465.25" y1="56" x2="465.25" y2="712" stroke="#d9dbe5" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="507.75" y="30" font-size="10" text-anchor="middle" fill="#4A5068">Mes</text>
+<text x="507.75" y="47" font-size="15" font-weight="700" text-anchor="middle" fill="#101A3F" font-family="Poppins, sans-serif">10</text>
+<line x1="507.75" y1="56" x2="507.75" y2="712" stroke="#d9dbe5" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="550.25" y="30" font-size="10" text-anchor="middle" fill="#4A5068">Mes</text>
+<text x="550.25" y="47" font-size="15" font-weight="700" text-anchor="middle" fill="#101A3F" font-family="Poppins, sans-serif">11</text>
+<line x1="550.25" y1="56" x2="550.25" y2="712" stroke="#d9dbe5" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="592.75" y="30" font-size="10" text-anchor="middle" fill="#4A5068">Mes</text>
+<text x="592.75" y="47" font-size="15" font-weight="700" text-anchor="middle" fill="#101A3F" font-family="Poppins, sans-serif">12</text>
+<line x1="592.75" y1="56" x2="592.75" y2="712" stroke="#d9dbe5" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="662.0" y="30" font-size="10" text-anchor="middle" fill="#4A5068">Mes</text>
+<text x="662.0" y="47" font-size="15" font-weight="700" text-anchor="middle" fill="#101A3F" font-family="Poppins, sans-serif">15</text>
+<line x1="662.0" y1="56" x2="662.0" y2="712" stroke="#d9dbe5" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="634.0" y="40" font-size="13" fill="#4A5068" text-anchor="middle">//</text>
+<rect x="105.5" y="64" width="39.5" height="28" rx="4" fill="#101A3F"/>
+<text x="125.25" y="82.0" font-size="9.5" font-weight="600" text-anchor="middle" fill="#fff" font-family="Poppins, sans-serif">Insight</text>
+<rect x="148.0" y="64" width="39.5" height="28" rx="4" fill="#1A2E6E"/>
+<text x="167.75" y="82.0" font-size="8.6" font-weight="600" text-anchor="middle" fill="#fff" font-family="Poppins, sans-serif">Structure</text>
+<rect x="190.5" y="64" width="379.5" height="28" rx="4" fill="#F27405"/>
+<text x="380.25" y="82.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#fff" font-family="Poppins, sans-serif">Develop · práctica, transferencia y autonomía</text>
+<rect x="573.0" y="64" width="39.5" height="28" rx="4" fill="#0F8E7C"/>
+<text x="592.75" y="82.0" font-size="8.6" font-weight="600" text-anchor="middle" fill="#fff" font-family="Poppins, sans-serif">Evaluate</text>
+<rect x="642.25" y="64" width="39.5" height="28" rx="4" fill="#7d8399"/>
+<text x="662.0" y="82.0" font-size="8.6" font-weight="600" text-anchor="middle" fill="#fff" font-family="Poppins, sans-serif">Segui.</text>
+<line x1="192.0" y1="106" x2="228.5" y2="106" stroke="#C4580A" stroke-width="1.5"/>
+<text x="210.25" y="120" font-size="8.6" text-anchor="middle" fill="#C4580A">Intensiva</text>
+<line x1="234.5" y1="106" x2="356.0" y2="106" stroke="#C4580A" stroke-width="1.5"/>
+<text x="295.25" y="120" font-size="8.6" text-anchor="middle" fill="#C4580A">Consolidación</text>
+<line x1="362.0" y1="106" x2="483.5" y2="106" stroke="#C4580A" stroke-width="1.5"/>
+<text x="422.75" y="120" font-size="8.6" text-anchor="middle" fill="#C4580A">Transferencia</text>
+<line x1="489.5" y1="106" x2="568.5" y2="106" stroke="#C4580A" stroke-width="1.5"/>
+<text x="529.0" y="120" font-size="8.6" text-anchor="middle" fill="#C4580A">Autonomía</text>
+<rect x="105.5" y="133" width="124.5" height="20" rx="4" fill="#101A3F"/>
+<text x="167.75" y="147.0" font-size="9.5" font-weight="500" text-anchor="middle" fill="#fff" font-family="Poppins, sans-serif">Quincenal · 6 sesiones</text>
+<rect x="233.0" y="133" width="379.5" height="20" rx="4" fill="#1A2E6E"/>
+<text x="422.75" y="147.0" font-size="9.5" font-weight="500" text-anchor="middle" fill="#fff" font-family="Poppins, sans-serif">Mensual · 9 sesiones + 1 línea asincrónica a mitad de mes</text>
+<circle cx="115.75" cy="190" r="8.5" fill="#1A2E6E"/>
+<text x="115.75" y="193.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<circle cx="134.75" cy="190" r="8.5" fill="#1A2E6E"/>
+<text x="134.75" y="193.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<circle cx="158.25" cy="190" r="8.5" fill="#1A2E6E"/>
+<text x="158.25" y="193.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<circle cx="177.25" cy="190" r="8.5" fill="#1A2E6E"/>
+<text x="177.25" y="193.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<circle cx="200.75" cy="190" r="8.5" fill="#1A2E6E"/>
+<text x="200.75" y="193.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#fff">5</text>
+<rect x="208.75" y="179" width="22" height="22" rx="3" fill="#F27405"/>
+<text x="219.75" y="194" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">6</text>
+<text x="219.75" y="215" font-size="7.8" text-anchor="middle" fill="#C4580A">90′</text>
+<circle cx="252.75" cy="190" r="8.5" fill="#1A2E6E"/>
+<text x="252.75" y="193.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#fff">7</text>
+<circle cx="295.25" cy="190" r="8.5" fill="#1A2E6E"/>
+<text x="295.25" y="193.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#fff">8</text>
+<rect x="326.75" y="179" width="22" height="22" rx="3" fill="#F27405"/>
+<text x="337.75" y="194" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">9</text>
+<text x="337.75" y="215" font-size="7.8" text-anchor="middle" fill="#C4580A">90′</text>
+<circle cx="380.25" cy="190" r="8.5" fill="#1A2E6E"/>
+<text x="380.25" y="193.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#fff">10</text>
+<circle cx="422.75" cy="190" r="8.5" fill="#1A2E6E"/>
+<text x="422.75" y="193.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#fff">11</text>
+<rect x="454.25" y="179" width="22" height="22" rx="3" fill="#F27405"/>
+<text x="465.25" y="194" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">12</text>
+<text x="465.25" y="215" font-size="7.8" text-anchor="middle" fill="#C4580A">90′</text>
+<circle cx="507.75" cy="190" r="8.5" fill="#1A2E6E"/>
+<text x="507.75" y="193.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#fff">13</text>
+<circle cx="550.25" cy="190" r="8.5" fill="#1A2E6E"/>
+<text x="550.25" y="193.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#fff">14</text>
+<rect x="581.75" y="179" width="22" height="22" rx="3" fill="#F27405"/>
+<text x="592.75" y="194" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">15</text>
+<text x="592.75" y="215" font-size="7.8" text-anchor="middle" fill="#C4580A">90′</text>
+<circle cx="662.0" cy="190" r="10" fill="#fff" stroke="#0F8E7C" stroke-width="2"/>
+<text x="662.0" y="193.5" font-size="8" font-weight="700" text-anchor="middle" fill="#0F8E7C">45′</text>
+<rect x="106.25" y="235" width="38" height="20" rx="10" fill="#0F8E7C"/>
+<text x="125.25" y="248.5" font-size="8.4" font-weight="600" text-anchor="middle" fill="#fff">Invita</text>
+<rect x="190.25" y="235" width="40" height="20" rx="10" fill="#0F8E7C"/>
+<text x="210.25" y="248.5" font-size="8.4" font-weight="600" text-anchor="middle" fill="#fff">20′+15′</text>
+<rect x="317.75" y="235" width="40" height="20" rx="10" fill="#0F8E7C"/>
+<text x="337.75" y="248.5" font-size="8.4" font-weight="600" text-anchor="middle" fill="#fff">20′+15′</text>
+<rect x="445.25" y="235" width="40" height="20" rx="10" fill="#0F8E7C"/>
+<text x="465.25" y="248.5" font-size="8.4" font-weight="600" text-anchor="middle" fill="#fff">20′+15′</text>
+<rect x="572.75" y="235" width="40" height="20" rx="10" fill="#0F8E7C"/>
+<text x="592.75" y="248.5" font-size="8.4" font-weight="600" text-anchor="middle" fill="#fff">20′+15′</text>
+<rect x="105.25" y="273" width="40" height="20" rx="10" fill="#F9AA05"/>
+<text x="125.25" y="286.5" font-size="8.4" font-weight="600" text-anchor="middle" fill="#101A3F">Base</text>
+<rect x="317.75" y="273" width="40" height="20" rx="10" fill="#F9AA05"/>
+<text x="337.75" y="286.5" font-size="8.4" font-weight="600" text-anchor="middle" fill="#101A3F">Mitad</text>
+<rect x="572.75" y="273" width="40" height="20" rx="10" fill="#F9AA05"/>
+<text x="592.75" y="286.5" font-size="8.4" font-weight="600" text-anchor="middle" fill="#101A3F">Cierre</text>
+<rect x="642.0" y="273" width="40" height="20" rx="10" fill="#F9AA05"/>
+<text x="662.0" y="286.5" font-size="8.4" font-weight="600" text-anchor="middle" fill="#101A3F">Segui.</text>
+<rect x="105.25" y="311" width="40" height="20" rx="10" fill="#101A3F"/>
+<text x="125.25" y="324.5" font-size="8.4" font-weight="600" text-anchor="middle" fill="#fff">M1 · 2 h</text>
+<rect x="147.75" y="311" width="40" height="20" rx="10" fill="#101A3F"/>
+<text x="167.75" y="324.5" font-size="8.4" font-weight="600" text-anchor="middle" fill="#fff">M2·M4</text>
+<rect x="190.25" y="311" width="40" height="20" rx="10" fill="#101A3F"/>
+<text x="210.25" y="324.5" font-size="8.4" font-weight="600" text-anchor="middle" fill="#fff">M3</text>
+<rect x="317.75" y="311" width="40" height="20" rx="10" fill="#101A3F"/>
+<text x="337.75" y="324.5" font-size="8.4" font-weight="600" text-anchor="middle" fill="#fff">M5</text>
+<rect x="106.0" y="352" width="38.5" height="3" fill="#101A3F"/>
+<text x="125.25" y="367.0" font-size="8.2" text-anchor="middle" fill="#101A3F">Política</text>
+<text x="125.25" y="377.5" font-size="8.2" text-anchor="middle" fill="#101A3F">firmada,</text>
+<text x="125.25" y="388.0" font-size="8.2" text-anchor="middle" fill="#101A3F">garante,</text>
+<text x="125.25" y="398.5" font-size="8.2" text-anchor="middle" fill="#101A3F">calendario</text>
+<text x="125.25" y="409.0" font-size="8.2" text-anchor="middle" fill="#101A3F">de 12</text>
+<text x="125.25" y="419.5" font-size="8.2" text-anchor="middle" fill="#101A3F">meses,</text>
+<text x="125.25" y="430.0" font-size="8.2" text-anchor="middle" fill="#101A3F">anuncio</text>
+<text x="125.25" y="440.5" font-size="8.2" text-anchor="middle" fill="#101A3F">al</text>
+<text x="125.25" y="451.0" font-size="8.2" text-anchor="middle" fill="#101A3F">comité,</text>
+<text x="125.25" y="461.5" font-size="8.2" text-anchor="middle" fill="#101A3F">línea</text>
+<text x="125.25" y="472.0" font-size="8.2" text-anchor="middle" fill="#101A3F">base</text>
+<rect x="148.5" y="352" width="38.5" height="3" fill="#1A2E6E"/>
+<text x="167.75" y="367.0" font-size="8.2" text-anchor="middle" fill="#1A2E6E">PDI de</text>
+<text x="167.75" y="377.5" font-size="8.2" text-anchor="middle" fill="#1A2E6E">una</text>
+<text x="167.75" y="388.0" font-size="8.2" text-anchor="middle" fill="#1A2E6E">página:</text>
+<text x="167.75" y="398.5" font-size="8.2" text-anchor="middle" fill="#1A2E6E">2</text>
+<text x="167.75" y="409.0" font-size="8.2" text-anchor="middle" fill="#1A2E6E">conductas</text>
+<text x="167.75" y="419.5" font-size="8.2" text-anchor="middle" fill="#1A2E6E">foco,</text>
+<text x="167.75" y="430.0" font-size="8.2" text-anchor="middle" fill="#1A2E6E">jugada</text>
+<text x="167.75" y="440.5" font-size="8.2" text-anchor="middle" fill="#1A2E6E">maestra,</text>
+<text x="167.75" y="451.0" font-size="8.2" text-anchor="middle" fill="#1A2E6E">escalones</text>
+<rect x="191.0" y="352" width="38.5" height="3" fill="#C4580A"/>
+<text x="210.25" y="367.0" font-size="8.2" text-anchor="middle" fill="#C4580A">Elección</text>
+<text x="210.25" y="377.5" font-size="8.2" text-anchor="middle" fill="#C4580A">por</text>
+<text x="210.25" y="388.0" font-size="8.2" text-anchor="middle" fill="#C4580A">defecto</text>
+<text x="210.25" y="398.5" font-size="8.2" text-anchor="middle" fill="#C4580A">1 ante</text>
+<text x="210.25" y="409.0" font-size="8.2" text-anchor="middle" fill="#C4580A">el</text>
+<text x="210.25" y="419.5" font-size="8.2" text-anchor="middle" fill="#C4580A">garante</text>
+<rect x="318.5" y="352" width="38.5" height="3" fill="#C4580A"/>
+<text x="337.75" y="367.0" font-size="8.2" text-anchor="middle" fill="#C4580A">Elección</text>
+<text x="337.75" y="377.5" font-size="8.2" text-anchor="middle" fill="#C4580A">por</text>
+<text x="337.75" y="388.0" font-size="8.2" text-anchor="middle" fill="#C4580A">defecto</text>
+<text x="337.75" y="398.5" font-size="8.2" text-anchor="middle" fill="#C4580A">2,</text>
+<text x="337.75" y="409.0" font-size="8.2" text-anchor="middle" fill="#C4580A">acuerdo</text>
+<text x="337.75" y="419.5" font-size="8.2" text-anchor="middle" fill="#C4580A">renovado</text>
+<rect x="361.0" y="424" width="123.5" height="3" fill="#C4580A"/>
+<text x="422.75" y="439.0" font-size="8.2" text-anchor="middle" fill="#C4580A">Conductas en escenarios de</text>
+<text x="422.75" y="449.5" font-size="8.2" text-anchor="middle" fill="#C4580A">alto alcance · cascada</text>
+<text x="422.75" y="460.0" font-size="8.2" text-anchor="middle" fill="#C4580A">opcional</text>
+<rect x="403.5" y="352" width="38.5" height="3" fill="#C4580A"/>
+<text x="422.75" y="367.0" font-size="8.2" text-anchor="middle" fill="#C4580A">Mapa de</text>
+<text x="422.75" y="377.5" font-size="8.2" text-anchor="middle" fill="#C4580A">red</text>
+<rect x="446.0" y="482" width="123.5" height="3" fill="#C4580A"/>
+<text x="507.75" y="497.0" font-size="8.2" text-anchor="middle" fill="#C4580A">El directivo conduce</text>
+<text x="507.75" y="507.5" font-size="8.2" text-anchor="middle" fill="#C4580A">marcador y cierre; usted</text>
+<text x="507.75" y="518.0" font-size="8.2" text-anchor="middle" fill="#C4580A">suelta</text>
+<rect x="531.0" y="352" width="38.5" height="3" fill="#C4580A"/>
+<text x="550.25" y="367.0" font-size="8.2" text-anchor="middle" fill="#C4580A">Plan de</text>
+<text x="550.25" y="377.5" font-size="8.2" text-anchor="middle" fill="#C4580A">sostenimiento</text>
+<rect x="573.5" y="352" width="38.5" height="3" fill="#0F8E7C"/>
+<text x="592.75" y="367.0" font-size="8.2" text-anchor="middle" fill="#0F8E7C">Cierre</text>
+<text x="592.75" y="377.5" font-size="8.2" text-anchor="middle" fill="#0F8E7C">sin</text>
+<text x="592.75" y="388.0" font-size="8.2" text-anchor="middle" fill="#0F8E7C">graduación,</text>
+<text x="592.75" y="398.5" font-size="8.2" text-anchor="middle" fill="#0F8E7C">informe</text>
+<text x="592.75" y="409.0" font-size="8.2" text-anchor="middle" fill="#0F8E7C">de una</text>
+<text x="592.75" y="419.5" font-size="8.2" text-anchor="middle" fill="#0F8E7C">página</text>
+<rect x="642.75" y="352" width="38.5" height="3" fill="#4A5068"/>
+<text x="662.0" y="367.0" font-size="8.2" text-anchor="middle" fill="#4A5068">¿Qué se</text>
+<text x="662.0" y="377.5" font-size="8.2" text-anchor="middle" fill="#4A5068">sostuvo?</text>
+<rect x="112.25" y="572.08" width="26" height="127.92" fill="#F27405" rx="2"/>
+<text x="125.25" y="568.08" font-size="9" font-weight="700" text-anchor="middle" fill="#101A3F">5,3</text>
+<rect x="154.75" y="620.08" width="26" height="79.92" fill="#1A2E6E" rx="2"/>
+<text x="167.75" y="616.08" font-size="9" font-weight="700" text-anchor="middle" fill="#101A3F">3,3</text>
+<rect x="197.25" y="610.0" width="26" height="90.0" fill="#1A2E6E" rx="2"/>
+<text x="210.25" y="606.0" font-size="9" font-weight="700" text-anchor="middle" fill="#101A3F">3,8</text>
+<rect x="239.75" y="670.0" width="26" height="30.0" fill="#1A2E6E" rx="2"/>
+<text x="252.75" y="666.0" font-size="9" font-weight="700" text-anchor="middle" fill="#101A3F">1,25</text>
+<rect x="282.25" y="670.0" width="26" height="30.0" fill="#1A2E6E" rx="2"/>
+<text x="295.25" y="666.0" font-size="9" font-weight="700" text-anchor="middle" fill="#101A3F">1,25</text>
+<rect x="324.75" y="629.92" width="26" height="70.08" fill="#1A2E6E" rx="2"/>
+<text x="337.75" y="625.92" font-size="9" font-weight="700" text-anchor="middle" fill="#101A3F">2,9</text>
+<rect x="367.25" y="670.0" width="26" height="30.0" fill="#1A2E6E" rx="2"/>
+<text x="380.25" y="666.0" font-size="9" font-weight="700" text-anchor="middle" fill="#101A3F">1,25</text>
+<rect x="409.75" y="670.0" width="26" height="30.0" fill="#1A2E6E" rx="2"/>
+<text x="422.75" y="666.0" font-size="9" font-weight="700" text-anchor="middle" fill="#101A3F">1,25</text>
+<rect x="452.25" y="647.92" width="26" height="52.08" fill="#1A2E6E" rx="2"/>
+<text x="465.25" y="661.92" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">2,2</text>
+<rect x="494.75" y="670.0" width="26" height="30.0" fill="#1A2E6E" rx="2"/>
+<text x="507.75" y="666.0" font-size="9" font-weight="700" text-anchor="middle" fill="#101A3F">1,25</text>
+<rect x="537.25" y="670.0" width="26" height="30.0" fill="#1A2E6E" rx="2"/>
+<text x="550.25" y="666.0" font-size="9" font-weight="700" text-anchor="middle" fill="#101A3F">1,25</text>
+<rect x="579.75" y="629.92" width="26" height="70.08" fill="#1A2E6E" rx="2"/>
+<text x="592.75" y="625.92" font-size="9" font-weight="700" text-anchor="middle" fill="#101A3F">2,9</text>
+<rect x="649.0" y="677.92" width="26" height="22.080000000000002" fill="#0F8E7C" rx="2"/>
+<text x="662.0" y="673.92" font-size="9" font-weight="700" text-anchor="middle" fill="#101A3F">0,9</text>
+<line x1="104" y1="700" x2="716" y2="700" stroke="#4A5068" stroke-width="0.8"/>
+<line x1="104" y1="644.08" x2="614.0" y2="644.08" stroke="#C4580A" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="401.5" y="656.08" font-size="8.6" text-anchor="middle" fill="#C4580A" font-weight="600">promedio 2,3 h/mes</text>
+<circle cx="16" cy="740" r="7" fill="#1A2E6E"/><text x="28" y="743.5" font-size="9" fill="#101A3F">Sesión de 60 min (número de sesión)</text>
+<rect x="210" y="732" width="16" height="16" rx="3" fill="#F27405"/><text x="232" y="743.5" font-size="9" fill="#101A3F">Revisión o cierre de 90 min</text>
+<circle cx="390" cy="740" r="7" fill="#fff" stroke="#0F8E7C" stroke-width="2"/><text x="402" y="743.5" font-size="9" fill="#101A3F">Seguimiento de 45 min</text>
+<rect x="530" y="733" width="26" height="14" rx="7" fill="#0F8E7C"/><text x="562" y="743.5" font-size="9" fill="#101A3F">Garante: directivo + usted</text>
+<rect x="6" y="758" width="26" height="14" rx="7" fill="#F9AA05"/><text x="38" y="768.5" font-size="9" fill="#101A3F">Medición (instrumento de 15 min y observadores)</text>
+<rect x="300" y="758" width="26" height="14" rx="7" fill="#101A3F"/><text x="332" y="768.5" font-size="9" fill="#101A3F">Módulo de formación de la CEO (4 h en total)</text>
+</svg>
+  <p class="nota">Si la agenda se rompe, la línea de tiempo se estira hasta 3 meses (el año puede durar hasta 15) en lugar de reiniciarse. La cascada (su directivo mentorea a otros) es opcional, la decide él ante el garante y no entra en las horas de usted.</p>
+</section>
+
+<!-- 4 -->
+<section class="pag">
+  <div class="kicker">Cada encuentro</div>
+  <h2>Cada encuentro tiene la misma forma: cinco bloques y un plan al salir</h2>
+  <p class="lead">La estructura fija le ahorra preparación (10 minutos bastan) y le da a su directivo algo predecible. Lo que varía es el tema, que siempre trae él.</p>
+
+  <table>
+    <tr><th style="width:23%">Bloque (60 min)</th><th style="width:8%">Min</th><th>Qué pasa</th></tr>
+    <tr><td><strong>1. Marcador</strong></td><td>10</td><td>Él cuenta si hizo su plan, qué pasó y qué aprendió. Usted pregunta qué lo facilitó o lo impidió. Desde el mes 9 lo conduce él.</td></tr>
+    <tr><td><strong>2. Tema del directivo</strong></td><td>30</td><td>Él presenta su tema. Usted hace al menos dos preguntas abiertas antes de cualquier consejo. Si sirve, cuenta un caso propio en 3 minutos.</td></tr>
+    <tr><td><strong>3. Ensayo (opcional)</strong></td><td>10</td><td>Ensayan una conversación real próxima. Usted hace de contraparte solo si los dos quieren.</td></tr>
+    <tr><td><strong>4. Desacuerdo</strong></td><td>5</td><td>Una pregunta del menú, en sus palabras; o la línea escrita "Lo que no te he dicho"; o "paso", sin costo.</td></tr>
+    <tr><td><strong>5. Cierre</strong></td><td>5</td><td>Él escribe su plan si-entonces. Usted da retroalimentación sobre una conducta, nunca sobre la persona. Desde el mes 9, él se da retroalimentación primero.</td></tr>
+  </table>
+
+  <div class="grid2">
+    <div>
+      <h3>Revisión de 90 min (meses 3, 6, 9) y cierre (mes 12)</h3>
+      <table>
+        <tr><th>Bloque</th><th style="width:16%">Min</th></tr>
+        <tr><td>Marcador del trimestre: qué se volvió hábito y qué no</td><td>15</td></tr>
+        <tr><td>Lo que dicen los datos, solo lo que él quiera compartir. Usted pregunta, no interpreta</td><td>15</td></tr>
+        <tr><td>Retroalimentación a usted con la rúbrica, voluntaria. Usted agradece y no rebate</td><td>10</td></tr>
+        <tr><td>Ajuste del trimestre: subir el escalón o cambiar de conducta foco</td><td>25</td></tr>
+        <tr><td>Desacuerdo</td><td>10</td></tr>
+        <tr><td>Cierre: plan y acuerdo del trimestre</td><td>15</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Las preguntas que más trabajo hacen</h3>
+      <p class="peq" style="margin-bottom:.2em"><strong>Para abrir y entender</strong></p>
+      <ul>
+        <li>"¿Cómo te fue con el plan de la última vez? ¿Qué lo hizo fácil o difícil?"</li>
+        <li>"¿Qué trajiste hoy? ¿Qué has intentado? ¿Qué opciones ves? ¿Qué te frena?"</li>
+        <li>Desde el mes 9: "¿Qué te dirías tú?"</li>
+      </ul>
+      <p class="peq" style="margin-bottom:.2em"><strong>Para el desacuerdo</strong></p>
+      <ul>
+        <li>Meses 1 a 3, sobre el proceso: "¿Qué consejo mío no te sirvió?"</li>
+        <li>Desde el mes 4, sobre sus decisiones: "¿Qué crees que yo no estoy viendo?" · "¿Qué me dirías si no fuera tu jefa?"</li>
+      </ul>
+      <p class="peq" style="margin-bottom:.2em"><strong>Para cerrar</strong></p>
+      <ul>
+        <li>"Si pasa [situación], entonces vas a [conducta], el [cuándo], en [dónde]."</li>
+        <li>"En [situación], cuando hiciste [conducta], el efecto fue [impacto]."</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="evidencia"><strong>Por qué esta forma.</strong> Los planes si-entonces mejoraron el logro de metas (d = 0,65; Gollwitzer y Sheeran, 2006). La retroalimentación mejora el desempeño en promedio, pero en más de un tercio de los casos lo empeora cuando apunta a la persona y no a la tarea (Kluger y DeNisi, 1996). El entrenamiento con modelos y práctica sobre situaciones propias transfiere mejor al trabajo (Taylor et al., 2005). Son resultados de otros campos, trasladados a la mentoría.</div>
+</section>
+
+<!-- 5 -->
+<section class="pag">
+  <div class="kicker">Mes a mes</div>
+  <h2>Cada mes tiene un objetivo y una señal de que avanza</h2>
+  <table class="mes">
+    <tr><th style="width:5%">Mes</th><th style="width:15%">Encuentro</th><th style="width:19%">Objetivo</th><th style="width:21%">Qué hace usted</th><th style="width:20%">Qué hace su directivo</th><th style="width:20%">Señal de avance</th></tr>
+    <tr class="q"><td>1</td><td><span class="fase">Insight</span>S1 y S2, 60 min cada una. S1 presencial si se puede</td><td>Preparar las condiciones y conocerlo: historia, aspiración y lo que otros ven</td><td>Módulo 1 (2 h). Anuncio al comité. Deja que él ponga el tema y pregunta antes de aconsejar</td><td>Línea base (15 min). Pide feedforward a 3 personas. Escribe qué quiere poder hacer en 12 meses</td><td>Línea base aplicada, calendario de 12 meses creado, hoja de la díada leída en S1</td></tr>
+    <tr class="q"><td>2</td><td><span class="fase">Structure</span>S3 y S4, 60 min</td><td>Dos conductas foco con sus barreras y escalones por trimestre</td><td>Módulos 2 y 4. Retroalimentación sobre conducta; caso propio si sirve</td><td>Escribe su plan de desarrollo de una página. Ejecuta el primer plan. Escoge segundo desarrollador y dos observadores</td><td>Plan de desarrollo escrito por él; primer plan ejecutado o intentado</td></tr>
+    <tr class="rv"><td>3</td><td><span class="fase">Develop · intensiva</span>S5 de 60 min y S6, revisión de 90 min. Garante</td><td>Practicar la conducta 1 en el escenario más fácil; primera revisión</td><td>Módulo 3. Abre el desacuerdo sobre el proceso. 15 min de proceso con el garante</td><td>Dos planes ejecutados y registrados. Prepara su lectura del trimestre</td><td>Elección por defecto 1 ante el garante: seguir, cambiar de mentor o pausar</td></tr>
+    <tr><td>4</td><td><span class="fase">Consolidación</span>S7, 60 min + 1 línea asincrónica</td><td>Conducta 1 en escenarios más difíciles</td><td>Recibe desacuerdos sobre sus decisiones sin rebatir</td><td>Expresa un desacuerdo o una mala noticia, de palabra o por escrito</td><td>Al menos un uso de la conducta 1 en un escenario difícil</td></tr>
+    <tr><td>5</td><td><span class="fase">Consolidación</span>S8, 60 min + asincrónico</td><td>Arrancar la conducta 2 y aprender por observación</td><td>Caso propio si sirve al tema</td><td>Pide retroalimentación a un par; observa a un líder en una reunión real</td><td>Conducta 2 con su primer plan ejecutado</td></tr>
+    <tr class="rv"><td>6</td><td><span class="fase">Revisión de mitad</span>S9, revisión de 90 min. Garante. Medición</td><td>Medir la mitad y renovar el acuerdo del segundo semestre</td><td>Módulo 5. Empieza a retirar el apoyo. Autoevaluación con la rúbrica</td><td>Responde el instrumento, lee a sus observadores y decide qué comparte</td><td>Elección por defecto 2; acuerdo renovado; decide si abre la cascada</td></tr>
+    <tr><td>7</td><td><span class="fase">Transferencia</span>S10, 60 min + asincrónico</td><td>Llevar las conductas a escenarios de alto alcance (junta, cliente global, crisis)</td><td>Acompaña la generalización</td><td>Un plan en un escenario de alto alcance</td><td>Primer uso de una conducta foco en alto alcance</td></tr>
+    <tr><td>8</td><td><span class="fase">Transferencia</span>S11, 60 min + asincrónico</td><td>Ampliar su red y hablar de carrera sin tocar sucesión</td><td>No promete ni insinúa nada sobre cargos</td><td>Mapa de su red de desarrollo; conversa con su segundo desarrollador</td><td>Una relación de desarrollo nueva o reactivada</td></tr>
+    <tr class="rv"><td>9</td><td><span class="fase">Revisión</span>S12, revisión de 90 min. Garante</td><td>Ver qué ya es hábito y pasarle la conducción</td><td>Pregunta más, aconseja menos</td><td>Conduce el marcador y se da retroalimentación antes que usted</td><td>Él conduce el marcador y el cierre de la revisión</td></tr>
+    <tr><td>10</td><td><span class="fase">Autonomía</span>S13, 60 min + asincrónico</td><td>Él conduce la sesión; usted acompaña</td><td>Menos guion, menos recordatorios</td><td>Lleva su propia estructura; formula el plan sin ayuda</td><td>Plan formulado sin preguntas guía suyas</td></tr>
+    <tr><td>11</td><td><span class="fase">Preparar cierre</span>S14, 60 min + asincrónico</td><td>Escribir cómo se sostiene lo ganado sin la estructura</td><td>Sostiene la cadencia; no se distancia</td><td>Plan de sostenimiento de una página y nota para sí mismo para el mes 15</td><td>Plan de sostenimiento escrito</td></tr>
+    <tr class="rv"><td>12</td><td><span class="fase">Evaluate</span>S15, cierre de 90 min. Garante. Medición</td><td>Medir, cerrar sin graduación y decidir qué sigue</td><td>Reconoce en privado conductas, no rasgos. Cuenta qué cambió usted. Informe de una página (45 min)</td><td>Responde el instrumento; revisa qué se volvió hábito y qué sigue</td><td>Informe entregado; decisión sobre mantenimiento, cascada y extensión</td></tr>
+    <tr><td>15</td><td><span class="fase">Seguimiento</span>45 min, virtual válida. Medición</td><td>Ver qué se sostuvo sin la estructura</td><td>Pregunta qué necesita el entorno</td><td>Responde el instrumento; relee su nota del mes 11</td><td>Conductas sostenidas o caídas identificadas, con un ajuste del entorno</td></tr>
+  </table>
+  <p class="nota">Sombreado: fase quincenal (meses 1 a 3) y revisiones de 90 minutos. "Asincrónico": a mitad de mes él envía una línea ("Plan: hecho / a medias / no. Obstáculo… Ajuste…") y usted responde con una pregunta o un reconocimiento, en 5 minutos. Escalones del año: trimestre 1, conducta 1 en lo fácil; trimestre 2, conducta 1 en lo difícil y arranque de la 2; trimestre 3, ambas en alto alcance; trimestre 4, él conduce.</p>
+</section>
+
+<!-- 6 -->
+<section class="pag">
+  <div class="kicker">El doble rol</div>
+  <h2>Usted es su jefa y su mentora: los dos carriles no se cruzan, y quien lo garantiza no es usted</h2>
+  <p class="lead">Ser jefa y mentora a la vez tiene ventajas reales, pero el riesgo principal va contra este diseño: el efecto del coaching gerencial sobre el compromiso llegó a ser negativo cuando una misma persona concentraba los roles (Woo, 2017). En un año, ese riesgo dura el doble. Ningún estudio prueba cómo separarlos; estas reglas son criterio de Inside.</p>
+
+  <table>
+    <tr><th style="width:20%">Se separa</th><th>Cómo</th></tr>
+    <tr><td><strong>Espacio y calendario</strong></td><td>"Desarrollo directivo" va en otro día que el 1:1 operativo, nunca pegado a resultados. La evaluación formal no cae en la misma semana que una sesión.</td></tr>
+    <tr><td><strong>Agenda e indicadores</strong></td><td>La pone él. Usted no lleva temas ni indicadores de su área. La jugada maestra es un reto de conducta, no una meta.</td></tr>
+    <tr><td><strong>Notas y datos</strong></td><td>La hoja de la díada es de él, fuera de los sistemas de la empresa. Usted no guarda notas de contenido. Sus mediciones son suyas; usted conoce solo lo que él le cuente.</td></tr>
+    <tr><td><strong>Información</strong></td><td>Nada de lo dicho se usa como evidencia ni entra en evaluación, compensación o sucesión.</td></tr>
+  </table>
+
+  <div class="semaforo">
+    <div class="verde"><strong>Verde · se trabaja aquí.</strong> Habilidades, carrera, decisiones difíciles, pares, errores. Todo lo que él trae por su cuenta es verde, aunque revele una debilidad.</div>
+    <div class="amarillo"><strong>Amarillo · va a gestión.</strong> Solo un tema de desempeño que ya existe en una fuente de gestión previa e independiente: un indicador, un informe, una queja formal.</div>
+    <div class="rojo"><strong>Rojo · fuera de la mentoría.</strong> Salud mental o crisis personal (se remite a un profesional), temas legales, acoso, procesos disciplinarios.</div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>El garante: la protección que no depende de usted</h3>
+      <p>Persona fuera de la línea del directivo, sin voto en su evaluación ni compensación: idealmente un miembro independiente de la junta. <strong>Si no existe, no se empieza.</strong> Unas 4 h al año.</p>
+      <ul>
+        <li>Hace la invitación y recibe la respuesta. Usted conoce la decisión, nunca los motivos.</li>
+        <li>Meses 3, 6, 9 y 12: 20 min con él ("¿Se respeta la separación?" "¿Sigues, cambias de mentor o pausas?") y 15 min de proceso con usted.</li>
+        <li>Resuelve en dos semanas si un tema es amarillo, mirando solo si existe la fuente previa.</li>
+        <li>Si confirma que algo de la mentoría se usó en su contra, la mentoría con usted se suspende y él sigue con su segundo desarrollador.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Si un tema se vuelve de desempeño</h3>
+      <p>Usted nunca pasa a amarillo, por su cuenta, algo que él trajo como desarrollo. Si existe la fuente previa, siga cuatro pasos: nombrar la fuente, pedir acuerdo, moverlo a gestión con información de gestión y volver solo a la parte de desarrollo, si él quiere.</p>
+      <div class="guion">
+        <p><em>"Esto que traes también está en [el informe del trimestre]. Lo vemos en nuestra reunión de gestión del [fecha], con esa información. Si no estás de acuerdo, lo consultamos con el garante. Aquí seguimos con lo que quieras desarrollar."</em></p>
+        <p style="margin:0"><strong>Si pregunta "¿me estás preparando para tu cargo?":</strong> <em>"No. Esto desarrolla conductas. La sucesión la decide la junta por otro proceso, sin nada de lo que hablamos aquí. ¿Qué de tu carrera quieres trabajar?"</em></p>
+      </div>
+    </div>
+  </div>
+  <p class="nota"><strong>La regla honesta.</strong> Usted no puede olvidar lo que oye. El acuerdo dice: "No uso lo que me cuentes como evidencia ni lo cito. Si algo me preocupa como jefa, te lo digo de frente y lo trabajamos por gestión". Límites de la confidencialidad: riesgo para la vida o la salud, acoso, riesgo grave para la seguridad de las personas, ilegalidad o fraude en curso. En esos casos se activa el canal formal y se le avisa antes.</p>
+</section>
+
+<!-- 7 -->
+<section class="pag">
+  <div class="kicker">Cuando la agenda se rompe</div>
+  <h2>En semana roja la mentoría se encoge, pero no se cae</h2>
+  <p class="lead">Lo que más daña no es una sesión corta, sino una relación que se disuelve. En dos estudios con emprendedores, los efectos se desvanecieron cuando la relación terminó (Brooks et al., 2018; St-Jean y Tremblay, 2020). Es una analogía, no una prueba. Por eso el modelo trae reglas para doblarse sin romperse.</p>
+
+  <div class="grid2">
+    <div class="tarjeta">
+      <h4>Modo crisis: sesión de 30 minutos</h4>
+      <p>Para juntas extraordinarias, resultados trimestrales, viajes largos o crisis de caja, cliente, regulatoria o reputacional. Usted lo decide sola, sin justificarlo.</p>
+      <div class="bloque"><b class="m">5′</b><span>Marcador</span></div>
+      <div class="bloque"><b class="m">15′</b><span>Tema del directivo</span></div>
+      <div class="bloque" style="border:0"><b class="m">10′</b><span>Plan si-entonces y retroalimentación. El desacuerdo va por escrito</span></div>
+      <p style="margin-top:.4em">Por video o, solo en crisis, por teléfono.</p>
+    </div>
+    <div class="tarjeta">
+      <h4>Las reglas de la agenda global</h4>
+      <ul>
+        <li><strong>Ventana de 10 días hábiles</strong> para mover una sesión sin que cuente como cancelada.</li>
+        <li><strong>Franja ancla:</strong> día y hora fijos en su huso horario.</li>
+        <li><strong>Regla de husos:</strong> si queda fuera de 7:00 a 20:00 para cualquiera de los dos, se mueve o se hace de 30 min. Nadie mentorea de madrugada.</li>
+        <li><strong>Pausas:</strong> hasta 2 al año, de máximo 6 semanas cada una y 10 en total. Se retoma con una sesión normal; no se reinicia ninguna fase.</li>
+        <li>En la fase quincenal, si no cabe ni la de 30 min, se reemplaza por un mensaje asincrónico y cuenta como no hecha.</li>
+        <li>Quien maneja su agenda conoce la regla: el bloque se mueve, nunca se cancela sin fecha nueva.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Los mínimos no negociables del año</h3>
+  <table>
+    <tr><th style="width:5%">#</th><th>Mínimo</th></tr>
+    <tr><td>1</td><td>Al menos <strong>12 de 15 sesiones</strong>, de ellas <strong>9 completas</strong> (60 o 90 min).</td></tr>
+    <tr><td>2</td><td>Al menos <strong>5 de las 6 sesiones</strong> de la fase quincenal (meses 1 a 3): ahí está la apuesta de intensidad.</td></tr>
+    <tr><td>3</td><td><strong>Revisiones de los meses 6 y 12 hechas.</strong> Se pueden mover hasta 3 semanas y hacer virtuales, pero no en 30 min.</td></tr>
+    <tr><td>4</td><td>Ninguna brecha de más de <strong>6 semanas</strong> entre dos sesiones, salvo pausas declaradas.</td></tr>
+    <tr><td>5</td><td>Las reglas del doble rol <strong>nunca se suspenden</strong>, ni en crisis.</td></tr>
+    <tr><td>6</td><td>Línea base, medición de mitad y medición de cierre <strong>aplicadas</strong>.</td></tr>
+  </table>
+  <p>Si el año cae por debajo de los mínimos, se declara pausado y se reanuda desde la fase en que iba. No es un fracaso de nadie: es información para rediseñar.</p>
+
+  <div class="alerta"><strong>Si ya sabe que no sostendrá 15 bloques, elija en el mes 1 la versión compacta.</strong> Es mensual desde el mes 1: 12 sesiones (8 de 60 min y 4 revisiones de 90 min en los meses 3, 6, 9 y 12), unas 2,05 h al mes y 24,6 h en el año. Mínimos: 10 de 12 sesiones, 8 completas, y las mismas reglas 3 a 6. Se pierde la intensidad del inicio. Si no cabe ni la compacta, posponga el ciclo: en estudios clásicos, quienes tuvieron mentoría formal no se diferenciaron en resultados de carrera de quienes no tuvieron mentor (Ragins y Cotton, 1999).</div>
+</section>
+
+<!-- 8 -->
+<section class="pag">
+  <div class="kicker">Cómo saber si funciona</div>
+  <h2>Con una sola persona no hay prueba de causa: se mide para aprender y ajustar</h2>
+  <p class="lead">Con un solo directivo, sin grupo de comparación y en un año en que pasan muchas cosas, cualquier cambio puede tener otra causa. Este primer uso es un estudio de caso que responde tres preguntas: ¿la cadencia cupo en su agenda?, ¿cambiaron las conductas según él y sus observadores?, ¿cambió usted como mentora? Ninguna encuesta es anónima con una persona, y el modelo no lo finge.</p>
+
+  <table>
+    <tr><th style="width:21%">Qué se mide</th><th style="width:33%">Cómo</th><th style="width:22%">Quién lo ve</th><th style="width:24%">Cuándo</th></tr>
+    <tr><td><strong>Proceso</strong></td><td>Sesiones hechas en ventana, completas o de 30 min; mínimos; módulos; mensajes asincrónicos respondidos (meta: 8 de 9)</td><td>Usted; a la junta, agregado</td><td>Cada mes</td></tr>
+    <tr><td><strong>Su conducta como mentora</strong></td><td>Rúbrica de 5 puntos (autoevaluación) y su grabación del módulo 5 frente a la del módulo 1. Retroalimentación voluntaria de él</td><td>Solo usted</td><td>Meses 1, 3, 6, 9 y 12</td></tr>
+    <tr><td><strong>Conductas foco de él</strong></td><td>Escala de 1 a 5 de dos observadores que él escoge (un par y un colaborador)</td><td>Solo él</td><td>Meses 1 o 2, 6, 12 y 15</td></tr>
+    <tr><td><strong>Resultados intermedios de él</strong></td><td>Instrumento de 15 min en su dispositivo: calidad de la relación, seguridad psicológica, autoeficacia, compromiso, intención de permanencia</td><td>Solo él; decide qué le cuenta</td><td>Meses 1, 6, 12 y 15</td></tr>
+    <tr><td><strong>Su agenda</strong></td><td>Horas semanales suyas en temas operativos que podría delegar, en toda su agenda</td><td>Usted; a la junta si quiere</td><td>Meses 1, 6 y 12</td></tr>
+    <tr><td><strong>Separación de carriles</strong></td><td>Pregunta del garante a él</td><td>El garante</td><td>Meses 3, 6, 9 y 12</td></tr>
+  </table>
+
+  <div class="grid2">
+    <div class="destacado" style="margin-top:.2em">
+      <strong>La señal de cambio, no la prueba.</strong> Medio punto en la escala de 1 a 5, en la dirección esperada, entre la línea base y el cierre, sostenido en el mes 15 y confirmado por al menos uno de sus observadores. La línea base se toma antes de que usted haga su formación.
+    </div>
+    <div class="evidencia" style="margin-top:.2em">
+      <strong>Por qué estas medidas.</strong> La calidad de la relación fue el correlato más fuerte del capital social del mentorado (Eby et al., 2013). La seguridad psicológica se asocia con los efectos de la mentoría formal (Chen et al., 2014). En líderes, los cambios de conducta se vieron sobre todo según sus colaboradores (Larsson et al., 2016): por eso cuentan los observadores.
+    </div>
+  </div>
+
+  <h3>El informe de una página del mes 12</h3>
+  <p>Lo escribe usted en 45 minutos. Reporta su dominio de la estructura, su conducta como mentora, sus indicadores de agenda y los costos en horas (unas 28,8 suyas, 27,8 de él, 4 del garante y 6 del custodio). Los datos de su directivo entran <strong>solo con su consentimiento escrito</strong>; si no los da, el informe dice "datos no compartidos", y no es una falla. No aísla el efecto ni lo convierte en dinero. Responde cinco preguntas: ¿se sostuvo la fase quincenal (5 de 6)? ¿Cuántas sesiones fueron virtuales o de 30 minutos, y en qué meses? ¿Soltó usted el control en los meses 9 a 11? ¿Recibió el garante reclamos o cambios de mentor? ¿Cuánto tiempo real pidió el año frente a las 27,9 h previstas? Con eso se decide si sigue otra díada, un ciclo con varios directivos o la cascada.</p>
+</section>
+
+<!-- 9 -->
+<section class="pag">
+  <div class="kicker">Para arrancar</div>
+  <h2>Las dos primeras semanas deciden si el año cabe en su agenda</h2>
+
+  <div class="grid2">
+    <div>
+      <h3>Antes de empezar: no inicie si…</h3>
+      <ul class="check">
+        <li>Hay una sucesión en la que él es candidato y se decide en los próximos 3 meses.</li>
+        <li>Hay una reestructuración, venta o fusión que pueda afectar su cargo.</li>
+        <li>No hay garante fuera de la línea y sin voto en su evaluación.</li>
+        <li>Hay un conflicto grave y abierto entre ustedes dos.</li>
+        <li>No puede explicar al comité por qué una sola persona sin aludir a potencial ni sucesión.</li>
+      </ul>
+      <h3>Semana 1</h3>
+      <ul class="check">
+        <li>Defina al garante y al custodio (logístico: agenda, recordatorios, enlace del instrumento; sin rol en compensación, evaluación ni sucesión).</li>
+        <li>Arranque de 30 min con los dos. Firme la política de una página.</li>
+        <li>Elija versión completa (15 sesiones) o compacta (12).</li>
+        <li>El garante invita a su directivo con tres opciones: con usted, con su segundo desarrollador o este año no.</li>
+        <li>Él responde la línea base (15 min), antes de su formación.</li>
+        <li>Con el custodio y quien maneja su agenda, cree el calendario de 12 meses: 15 sesiones, el mes 15 y las 4 conversaciones del garante. Cruce juntas, resultados, cierres y viajes. Ninguna revisión en semana de junta o de resultados.</li>
+      </ul>
+      <h3>Semana 2</h3>
+      <ul class="check">
+        <li>Módulo 1 (2 h): "Espejo de la mentora", estructura del encuentro y doble rol. Grabe 10 min de práctica con un par (otro CEO, un miembro de junta de confianza).</li>
+        <li>Anuncio al comité (15 min): qué es, qué no es, cómo se eligió y qué sigue para los demás, con fecha.</li>
+        <li>Sesión 1, presencial si coinciden. Él pide feedforward a tres personas para la sesión 2.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Guion del anuncio al comité</h3>
+      <div class="guion">
+        <p><em>"Voy a probar un modelo de desarrollo directivo que la empresa luego extenderá. Empiezo con [nombre] durante un año. No es una designación, ni un patrocinio, ni una evaluación de potencial. Lo elegí por [criterio de proceso: lo pidió, tiene un reto nuevo de dirección este año, la agenda es compatible]. Para ustedes, la ruta es [siguiente díada en el mes 13, otro mentor o un desarrollador de otra área], desde [fecha]."</em></p>
+      </div>
+      <p class="peq">Si más de una persona quiere participar, la regla recomendada es sorteo entre quienes lo pidan.</p>
+
+      <h3>Guion de apertura de la sesión 1</h3>
+      <div class="guion">
+        <p><em>"Gracias por aceptar. Este espacio es tuyo: tú pones el tema, yo pregunto más de lo que aconsejo."</em></p>
+        <p><em>"Lo que me cuentes aquí no lo uso como evidencia ni lo cito. No entra en tu evaluación, tu compensación ni en ninguna decisión de sucesión. Si algo me preocupa como jefa, te lo digo de frente y lo vemos en gestión."</em></p>
+        <p><em>"Hay límites: riesgo para la vida o la salud de alguien, acoso, riesgo grave de seguridad o un fraude en curso. Ahí activo el canal formal, y te aviso antes."</em></p>
+        <p><em>"[Garante] está para ti: cada trimestre te pregunta si seguimos, si prefieres a tu segundo desarrollador o si pausamos. No necesitas explicarme nada."</em></p>
+        <p style="margin:0"><em>"Cuéntame tu historia. ¿Qué quieres poder hacer dentro de doce meses que hoy no haces? ¿Qué te preocupa de este proceso?"</em></p>
+      </div>
+      <p class="peq">Al final de la sesión 1 leen juntos la hoja de la díada: acuerdo, límites, semáforo y garante. La hoja es de él y no se firma.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="pag">
+  <div class="kicker">Para tener a mano</div>
+  <h2>El encuentro en una tarjeta</h2>
+  <div class="bolsillo">
+    <div class="grid2" style="gap:18px">
+      <div>
+        <h3>60 minutos · cinco bloques</h3>
+        <div class="bloque"><b class="m">10′</b><span><strong>Marcador.</strong> "¿Cómo te fue con el plan? ¿Qué lo hizo fácil o difícil?"</span></div>
+        <div class="bloque"><b class="m">30′</b><span><strong>Su tema.</strong> Dos preguntas abiertas antes de cualquier consejo. Caso propio en 3 min, solo si sirve.</span></div>
+        <div class="bloque"><b class="m">10′</b><span><strong>Ensayo,</strong> si los dos quieren.</span></div>
+        <div class="bloque"><b class="m">5′</b><span><strong>Desacuerdo.</strong> Una pregunta, la línea escrita o "paso". Agradezca; no rebata.</span></div>
+        <div class="bloque" style="border:0"><b class="m">5′</b><span><strong>Cierre.</strong> Él escribe: "Si pasa…, entonces…, el…". Usted: "En [situación], cuando hiciste [conducta], el efecto fue [impacto]".</span></div>
+        <p class="peq" style="margin-top:.3em"><strong>En semana roja:</strong> 5′ marcador · 15′ tema · 10′ plan. Desde el mes 9, él conduce y se da retroalimentación primero.</p>
+      </div>
+      <div>
+        <h3>Rúbrica: ¿lo hice?</h3>
+        <ul class="check">
+          <li>Abrí con el plan anterior antes de cualquier otro tema.</li>
+          <li>Dejé que él pusiera el tema.</li>
+          <li>Hice dos preguntas abiertas antes del primer consejo.</li>
+          <li>Di retroalimentación sobre una conducta, no sobre la persona.</li>
+          <li>Cerramos con un plan si-entonces escrito por él.</li>
+        </ul>
+        <h3>Nunca</h3>
+        <ul>
+          <li>Usar lo que oí como evidencia, ni citarlo.</li>
+          <li>Pasar a desempeño lo que él trajo como desarrollo.</li>
+          <li>Insinuar algo sobre cargos o sucesión.</li>
+          <li>Cancelar sin fecha nueva dentro de 10 días hábiles.</li>
+          <li>Preguntar por qué cambió de mentor o pausó.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="referencias">
+    <h3 style="margin-top:.3em">Referencias</h3>
+    <p>Brooks, W., Donovan, K., &amp; Johnson, T. (2018). Mentors or teachers? Microenterprise training in Kenya. https://doi.org/10.1257/app.20170042</p>
+    <p>Chen, C., Liao, J., &amp; Wen, P. (2014). Why does formal mentoring matter? The mediating role of psychological safety and the moderating role of power distance orientation in the Chinese context. https://doi.org/10.1080/09585192.2013.816861</p>
+    <p>Eby, L. T., Allen, T. D., Hoffman, B. J., Baranik, L. E., et al. (2013). An interdisciplinary meta-analysis of the potential antecedents, correlates, and consequences of protégé perceptions of mentoring. https://doi.org/10.1037/a0029279</p>
+    <p>Gollwitzer, P. M., &amp; Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. https://doi.org/10.1016/s0065-2601(06)38002-1</p>
+    <p>Kluger, A. N., &amp; DeNisi, A. S. (1996). Effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory. https://doi.org/10.1037/0033-2909.119.2.254</p>
+    <p>Larsson, G., Sandahl, C., Söderhjelm, T. M., Sjøvold, E., &amp; Zander, A. (2016). Leadership behavior changes following a theory-based leadership development intervention: A longitudinal study of subordinates’ and leaders’ evaluations. https://doi.org/10.1111/sjop.12337</p>
+    <p>Ragins, B. R., &amp; Cotton, J. L. (1999). Mentor functions and outcomes: A comparison of men and women in formal and informal mentoring relationships. https://doi.org/10.1037/0021-9010.84.4.529</p>
+    <p>St-Jean, É., &amp; Tremblay, M. (2020). Mentoring for entrepreneurs: A boost or a crutch? Long-term effect of mentoring on self-efficacy. https://doi.org/10.1177/0266242619901058</p>
+    <p>Taylor, P. J., Russ-Eft, D. F., &amp; Chan, D. W. L. (2005). A meta-analytic review of behavior modeling training. https://doi.org/10.1037/0021-9010.90.4.692</p>
+    <p>Woo, H. R. (2017). Exploratory study examining the joint impacts of mentoring and managerial coaching on organizational commitment. https://doi.org/10.3390/su9020181</p>
+  </div>
+</section>
+
+</body>
+</html>
