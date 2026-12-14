@@ -57,7 +57,7 @@ const PHASES = [
 ];
 const CL = ['INMEL Ingeniería', 'Grupo Empresarial 4G', 'Renting Colombia', 'Bristol / Enertem', 'Bialtec', 'Mineros', 'Construcciones El Cóndor', 'Baker McKenzie', 'Grupo Nutresa', 'Opperar', 'Howden', 'Evolv Consulting', 'Mutual Ser EPS', 'AXA Colpatria', 'Consejo Colombiano de Seguridad', 'ARL SURA', 'emtelco', 'Vitroceramic', 'Comfama', 'UT Redes'];
 const CLHI = ['INMEL Ingeniería', 'Mineros', 'Construcciones El Cóndor', 'AXA Colpatria', 'Consejo Colombiano de Seguridad', 'ARL SURA', 'UT Redes', 'Grupo Empresarial 4G'];
-const STORIES = [['Renting Colombia', 'Riesgo psicosocial, 2022 a 2026.'], ['Construcciones El Cóndor', 'Escuela de líderes con AXA Colpatria.'], ['Grupo Empresarial 4G', 'Tres años de formación continua de líderes.'], ['Mutual Ser EPS', 'Riesgo psicosocial con 92 % de satisfacción.']];
+const STORIES = [['Renting Colombia', 'Riesgo psicosocial, 2022 a 2026.'], ['Construcciones El Cóndor', 'Desarrollo de líderes.'], ['Grupo Empresarial 4G', 'Tres años de formación continua de líderes.'], ['Mutual Ser EPS', 'Riesgo psicosocial con 92 % de satisfacción.']];
 const PICKS = ['Accidentalidad', 'Severidad', 'Ausentismo', 'Reporte de condiciones inseguras', 'Liderazgo visible', 'Riesgo psicosocial'];
 
 /* ---------------- Formaciones propias ---------------- */
@@ -79,7 +79,6 @@ const CFG = {
   pregunta:{f:questionForm, bg:.28, rot:'sway', amp:.4, sc:.72, ex:[1.45, 1.45]},
   sistemas:{f:systemsForm, bg:.2, rot:'none', mode:5, sc:.62, ex:[1.85, 1.2]},
   iceberg:{f:icebergForm, bg:.2, rot:'sway', amp:.35, tilt:.18, mode:2, hi:C.o, sc:.66, ex:[1.9, 1.6]},
-  cifra:{f:() => monthsForm(yr), bg:.22, rot:'sway', amp:.25, tilt:.12, sc:.66, ex:[1.85, 1.6]},
   escalera:{f:() => stairsForm(S2.stair), bg:.2, rot:'sway', amp:.3, tilt:.15, mode:6, sc:.66, ex:[2.05, 1.5]},
   lineas:{f:() => nodesForm(LINES.map(l => l.s), S2.line, LINES.map(l => l.c)), bg:.2, rot:'none', sc:.62, ex:[2.1, 1.35], cx:.52},
   resultados:{f:() => barsForm(CASES[S2.cs].bars.map(([h, c, l, v]) => [h, C[c], l, v])), bg:.22, rot:'sway', amp:.3, tilt:.1, sc:.66, ex:[1.8, 1.6], cx:.5},
@@ -94,11 +93,10 @@ function ENTER(id){
   if (id === 'iceberg') ui.fillT = S2.ice ? 1.05 : 0;
   if (id === 'indicadores') ui.fillT = S2.ind === 'p' ? .82 : .22;
   if (id === 'resultados') kpiRun();
-  if (id === 'cifra') calcRun(true);
 }
 
 /* segmento */
-function applySeg(){ const S = SEG[seg]; document.body.dataset.seg = seg; $$('[data-t]').forEach(el => { const v = S[el.dataset.t]; if (typeof v === 'string') el.textContent = v; }); $$('[data-seg]').forEach(b => b.setAttribute('aria-pressed', b.dataset.seg === seg)); buildCalc(); }
+function applySeg(){ const S = SEG[seg]; document.body.dataset.seg = seg; $$('[data-t]').forEach(el => { const v = S[el.dataset.t]; if (typeof v === 'string') el.textContent = v; }); $$('[data-seg]').forEach(b => b.setAttribute('aria-pressed', b.dataset.seg === seg)); }
 $$('[data-seg]').forEach(b => b.onclick = () => { seg = b.dataset.seg; store.set('seg', seg); applySeg(); });
 
 /* pregunta */
@@ -110,12 +108,6 @@ $$('[data-ans]').forEach(b => b.onclick = () => { press('[data-ans]', b); const 
 
 /* iceberg */
 $('#iceBtn').onclick = () => { S2.ice = true; $('#iceBtn').classList.add('hide'); $('#iceAns').classList.remove('hide'); countTo($('#iceNum'), 56000, v => '$' + nf(Math.round(v / 100) * 100) + ' M', 1800); if (st.id === 'iceberg') { ui.fillT = 1.05; setLabel('deep', '≈ $56.000 M de costo real'); } };
-
-/* calculadora */
-let calcV = {}, calcT = 0;
-function buildCalc(){ const S = SEG[seg], saved = store.get('calc-' + seg, {}); calcV = {}; $('#calc').innerHTML = S.calc.map(([k, l, d]) => { calcV[k] = saved[k] ?? d; return `<label>${l}<input id="c-${k}" data-k="${k}" type="text" inputmode="numeric" value="${nf(calcV[k])}"></label>`; }).join(''); $$('#calc input').forEach(inp => { inp.onblur = () => { inp.value = nf(calcV[inp.dataset.k] || 0); }; inp.oninput = () => { calcV[inp.dataset.k] = +inp.value.replace(/[^\d]/g, ''); store.set('calc-' + seg, calcV); calcRun(); }; }); calcRun(); }
-function calcRun(now){ const S = SEG[seg]; yr = Math.max(0, S.calc ? (calcV.n * calcV.a / 100 * calcV.c) || 0 : 0); $('#frG').textContent = cop(yr); $('#frL').textContent = cop(yr / 12) + ' / mes'; clearTimeout(calcT); if (st.id === 'cifra' && !now) calcT = setTimeout(() => recolor('cifra'), 450); }
-$$('[data-fr]').forEach(b => b.onclick = () => { press('[data-fr]', b); $('#frFb').classList.remove('hide'); });
 
 /* escalera */
 $('#steps').innerHTML = STAIRS.map((s, i) => `<button data-st="${i}" aria-pressed="false">${s[0]}<small>${s[1]}</small></button>`).join('');

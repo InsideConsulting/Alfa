@@ -1,5 +1,7 @@
 /* ===== Motor compartido Inside frontera: universo de partículas GPU, navegación y cierre ===== */
 const LOGO = "data:image/png;base64,__LOGO__";
+const PHOTO = "data:image/jpeg;base64,__PHOTO__";
+const CAL = 'https://calendly.com/camilo-rico-inside-consulting';
 document.querySelectorAll('[data-logo]').forEach(i => i.src = LOGO);
 document.documentElement.classList.add('js');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -220,14 +222,14 @@ function boot(){
   const kw = [...kin.children];
   addEventListener('pointermove', e => { if (RM || st.id !== 'cierre') return; kw.forEach(s => { const r = s.getBoundingClientRect(), dx = r.left + r.width / 2 - e.clientX, dy = r.top + r.height / 2 - e.clientY, d = Math.hypot(dx, dy), k = Math.max(0, 1 - d / 260); s.style.transform = `translate(${dx / (d + 1) * k * 16}px,${dy / (d + 1) * k * 16 - k * 6}px)`; s.style.color = k > .25 ? 'var(--ye)' : ''; }); }, {passive:true});
   const phIn = $('#phIn'), ph = $('#ph');
-  const savedPh = store.get('photo', null); if (savedPh) ph.innerHTML = `<img alt="Camilo Rico Guzmán" src="${savedPh}">`;
+  const savedPh = store.get('photo', null) || PHOTO; ph.innerHTML = `<img alt="Camilo Rico Guzmán" src="${savedPh}">`;
   phIn.onchange = () => { const fl = phIn.files[0]; if (!fl) return; const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'), s = 360; c.width = c.height = s; const g = c.getContext('2d'), m = Math.min(im.width, im.height); g.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, s, s); const u = c.toDataURL('image/jpeg', .86); ph.innerHTML = `<img alt="Camilo Rico Guzmán" src="${u}">`; store.set('photo', u); }; im.src = rd.result; }; rd.readAsDataURL(fl); };
   const hold = $('#hold'); let hT = 0, hRaf = 0, hP = 0;
   const hStop = () => { cancelAnimationFrame(hRaf); if (hP < 1) { hP = 0; hold.style.setProperty('--p', 0); } };
   hold.addEventListener('pointerdown', e => { e.preventDefault(); hT = performance.now() - hP * 1600; const run = n => { hP = Math.min(1, (n - hT) / 1600); hold.style.setProperty('--p', hP); if (hP < 1) hRaf = requestAnimationFrame(run); else commit(); }; hRaf = requestAnimationFrame(run); });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => hold.addEventListener(ev, hStop));
   hold.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); commit(); } });
-  function commit(){ hold.querySelector('span').textContent = 'Comprometido. Gracias.'; $('#done').classList.remove('hide'); if (st.id === 'cierre') recolor('cierre'); }
+  function commit(){ hold.querySelector('span').textContent = 'Listo. Abrimos la agenda de Camilo.'; $('#done').classList.remove('hide'); try { window.open(CAL, '_blank', 'noopener'); } catch (e) {} if (st.id === 'cierre') recolor('cierre'); }
   $('#copy').onclick = () => { navigator.clipboard?.writeText('administrativo@insideconsulting.co').then(() => $('#copy').textContent = 'Copiado', () => $('#copy').textContent = 'Seleccione y copie el correo'); };
   if (!ok) document.body.classList.add('nogl');
 }

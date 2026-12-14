@@ -64,3 +64,8 @@ body[data-seg=arl] .segonly.arl,body[data-seg=empresa] .segonly.empresa{display:
  .tabs button{font-size:14px;padding:8px 11px}
 }
 .kin{font-size:clamp(40px,5.2vw,80px)}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.logos span{display:grid;place-items:center;text-align:center;min-height:54px;padding:8px 10px;border-radius:12px;background:var(--cr);color:var(--nv);border:0;font:700 13px/1.15 Poppins,sans-serif;letter-spacing:-.01em}
+.logos span.hi{background:#fff;box-shadow:0 0 0 2px var(--or) inset}
+.ph{width:112px;height:112px}
+@media (max-width:760px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}}

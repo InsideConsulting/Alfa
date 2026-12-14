@@ -20,7 +20,7 @@ def build(name):
     css = (HERE / 'base.css').read_text() + (HERE / 'extra.css').read_text()
     body = (HERE / f'{name}.body.html').read_text()
     js = f"const KEY = '{d['key']}';\n" + (HERE / 'engine.js').read_text() + (HERE / f'{name}.js').read_text() + '\nboot();\n'
-    js = js.replace('__LOGO__', logo)
+    js = js.replace('__LOGO__', logo).replace('__PHOTO__', base64.b64encode((HERE / 'camilo.jpg').read_bytes()).decode())
     html = f'''<!DOCTYPE html>
 <html lang="es">
 <head>
