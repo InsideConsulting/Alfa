@@ -28,6 +28,11 @@ Concepto visual, paleta por capítulo, tratamiento tipográfico, sistema de info
 - HTML + CSS de impresión (`@page`, páginas nombradas para aperturas a sangre sin pie) → PDF con Playwright en **Node** (`skills/inside-redactor-mentoria/scripts/render_pdf.js` o una variante en esta skill). Fuentes incrustadas, sin Type3 en el cuerpo.
 - Revisa cada página con `pdftoppm -r 45 -png` y míralas: nada montado, cortado, huérfano ni viuda; portada sin pie.
 
+### Scripts de esta skill
+- `scripts/html_a_pdf_editorial.py entrada.html salida.pdf --pie "texto"`: parte el documento por los hijos directos de `<body>`. Todo `<section>` con clase `.portada-editorial`, `.portada`, `.apertura`, `.contraportada` o `.sangre` sale a sangre, en una sola página y **sin pie**; el resto sale con márgenes y pie (logo, texto y folio par/impar con la numeración real). Marcadores `{{LOGO}}` (fondo claro) y `{{LOGO_BLANCO}}` (fondo oscuro). Requiere Node con Playwright (`NODE_PATH=$(npm root -g)`, lo resuelve el script).
+- `scripts/cuento_a_html.py cuento.md cuento_citas.md destino.html`: integra un cuento del narrador. Llena los marcadores `<!-- CUENTO_CAP_n -->…<!-- /CUENTO_CAP_n -->`, `<!-- CUENTO_CITA_n -->…` y `<!-- CUENTO_60S -->…` (idempotente; el texto entra completo, con la línea "Lo que pasó aquí" como puente). Como módulo: `capitulos()`, `citas()`, `capitulo_html()`.
+- Regla de página: cada `section.pag` debe caber en 9,45 in de alto (caja de flujo). Mide antes de imprimir; si una sección pasa de ~9,3 in, se desborda a una página casi vacía.
+
 ## 5. Control de calidad (antes de entregar)
 1. ¿Un CEO entiende la idea de cada página leyendo solo titular y pieza destacada?
 2. ¿Hay al menos un punto focal por doble página?
