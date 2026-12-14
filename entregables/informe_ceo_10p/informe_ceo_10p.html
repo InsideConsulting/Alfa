@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mentoría Desde Adentro · Informe para CEOs · Inside Consulting</title>
+<link rel="stylesheet" href="editorial_inside.css">
+<style>
+/* ===== Dossier CEO · capa propia sobre editorial_inside.css ===== */
+body{font-size:9.4pt;line-height:1.55}
+.pag{break-before:page;position:relative}
+.pag:first-of-type{break-before:auto}
+h3{font-size:12pt;margin:.16in 0 .07in}
+p{margin:0 0 .6em}
+.titular{font-size:27pt;margin-bottom:.14in;max-width:6.8in}
+.titular--md{font-size:23pt}
+.entradilla{font-size:11.2pt;line-height:1.45;margin-bottom:.14in}
+.kicker{margin-bottom:.55em}
+.nota{font-size:7.6pt;line-height:1.45;color:var(--gris);margin-top:.08in}
+.cornisa{margin-bottom:.22in}
+.fig-ancha{margin:.06in 0 .04in}
+.fig-ancha svg{width:100%;height:auto;display:block}
+.ev{font-size:.85em;color:var(--gris)}
+.crit{display:inline-block;font-size:6.6pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0b6e61;border:.8pt solid #0b6e61;border-radius:2px;padding:0 4px;line-height:1.55;vertical-align:1px}
+.crit--osc{color:#7fe0d1;border-color:#7fe0d1}
+.reticula{row-gap:.12in}
+
+/* ---------- Portada ---------- */
+.portada-ceo .pe-partitura{position:absolute;left:0;right:0;top:2.35in;z-index:2}
+.portada-ceo .pe-partitura svg{width:100%;height:auto;display:block}
+.portada-ceo .pe-leyenda{margin:.02in .8in 0;font-size:8.4pt;line-height:1.5;color:#c9cde0;max-width:4.6in}
+.portada-ceo h1{font-size:50pt}
+.portada-ceo .pe-cuerpo{max-width:6.6in}
+
+/* ---------- Aperturas ---------- */
+.apertura .ap-num{font-size:300pt;top:.05in;left:.48in}
+.apertura--navy{background:var(--navy)}
+.apertura--teal{background:var(--teal)}
+.apertura--teal .ap-num{color:var(--amarillo)}
+.apertura--teal .kicker{color:#fff}
+.apertura--naranja .ap-relato,.apertura--naranja .ap-cita{color:var(--noche)}
+.apertura--naranja .ap-cita{border-color:var(--noche)}
+.apertura--amarillo{background:var(--amarillo);color:var(--noche)}
+.apertura--amarillo .ap-num{color:var(--noche)}
+.apertura--amarillo h2,.apertura--amarillo .ap-bajada,.apertura--amarillo .kicker,.apertura--amarillo .ap-pie,.apertura--amarillo .ap-relato,.apertura--amarillo .ap-cita{color:var(--noche)}
+.apertura--amarillo .ap-pie,.apertura--amarillo .ap-cita{border-color:rgba(16,26,63,.35)}
+.apertura--crema .ap-relato,.apertura--crema .ap-cita{color:var(--noche)}
+.apertura--crema .ap-cita{border-color:var(--naranja)}
+.ap-relato{position:absolute;right:.75in;top:.7in;width:2.5in;text-align:right;font-size:7.4pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#c9cde0;line-height:1.7}
+.ap-relato span{display:block}
+.ap-relato span+span{font-weight:400;letter-spacing:.08em;opacity:.85}
+.ap-cita{position:absolute;left:.75in;right:1.1in;top:4.62in;margin:0;font-family:"Poppins";font-weight:600;font-size:21pt;line-height:1.22;letter-spacing:-.02em;color:#fff;border-left:3pt solid var(--naranja);padding-left:.22in}
+.apertura--naranja .ap-cita{border-left-color:var(--noche)}
+.ap-partitura{position:absolute;left:0;right:0;top:3.55in}
+.ap-partitura svg{width:100%;height:auto;display:block}
+.apertura .ap-texto{bottom:1.05in}
+.apertura h2{font-size:40pt}
+.apertura .ap-bajada{font-size:11.5pt}
+
+/* ---------- Relato (cuento) ---------- */
+.relato-cab{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2.5pt solid var(--noche);padding-bottom:.08in;margin-bottom:.16in}
+.relato-cab h2{font-size:22pt;margin:0;letter-spacing:-.03em}
+.relato-momento{order:2;margin:0;font-size:7.4pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--naranja-texto)}
+.relato-texto{column-count:2;column-gap:.32in;column-rule:.6pt solid var(--linea);font-size:9.6pt;line-height:1.52;color:#20253a;hyphens:auto}
+.relato-texto p{margin:0 0 .42em;orphans:2;widows:2}
+.relato-texto p.dialogo{margin-bottom:.22em}
+.relato-texto p.capitular::first-letter{float:left;font-family:"Poppins";font-weight:800;font-size:46pt;line-height:.85;color:var(--naranja);padding:.04in .08in 0 0}
+.relato-texto p.capitular::first-line{font-weight:600;color:var(--noche)}
+.relato-texto em{font-style:italic}
+.puente{margin-top:.16in;background:var(--crema);border-left:3pt solid var(--teal);padding:.11in .16in;font-size:8.6pt;line-height:1.45;color:var(--navy);break-inside:avoid}
+.puente b{display:block;font-size:6.8pt;letter-spacing:.18em;text-transform:uppercase;color:#0b6e61;margin-bottom:.03in}
+
+/* ---------- Sumario ---------- */
+.sumario{list-style:none;padding:0;margin:.18in 0 0;border-top:2.5pt solid var(--noche)}
+.sumario li{display:grid;grid-template-columns:.42in 1fr .4in;align-items:baseline;border-bottom:.6pt solid var(--linea);padding:.055in 0}
+.su-n{font-family:"Poppins";font-weight:800;font-size:12pt;color:var(--naranja-texto)}
+.su-t{font-family:"Poppins";font-weight:700;font-size:10.4pt;color:var(--noche);line-height:1.25}
+.su-t small{display:block;font-family:"Inter";font-weight:400;font-size:7.8pt;color:var(--gris)}
+.su-p{font-family:"Poppins";font-weight:700;font-size:10pt;text-align:right;color:var(--noche)}
+.leyenda-ev{font-size:8.2pt}
+.leyenda-ev p{margin-bottom:.5em}
+.niveles{list-style:none;padding:0!important;margin:0 0 .5em!important}
+.niveles li{margin:0 0 .15em}
+.niveles b{display:inline-block;width:.3in;color:var(--amarillo);font-family:"Poppins"}
+.nota-osc{font-size:7.6pt;color:#aab0c8;border-top:.6pt solid rgba(255,255,255,.2);padding-top:.06in;margin:0}
+.sesenta{margin-top:.16in;border-top:2.5pt solid var(--naranja);padding-top:.1in;font-size:8.3pt;line-height:1.5;color:var(--navy)}
+.sesenta p{margin:0 0 .45em}
+
+/* ---------- En una página ---------- */
+.cifras4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter);margin:.06in 0 .02in}
+.cifras4>div{border-top:2.5pt solid var(--noche);padding-top:.06in}
+.cifras4 b{display:block;font-family:"Poppins";font-weight:800;font-size:52pt;line-height:.95;letter-spacing:-.05em;color:var(--naranja-texto)}
+.cifras4 span{display:block;font-family:"Poppins";font-weight:700;font-size:11pt;color:var(--noche);margin:.02in 0 .04in}
+.cifras4 p{font-size:8pt;line-height:1.4;color:var(--gris);margin:0}
+.destacada{font-size:12.5pt;margin:.14in 0}
+.destacada--sm{font-size:11pt}
+.gana h4{font-family:"Poppins";font-size:11pt;margin:0 0 .04in;color:var(--noche)}
+.gana p{font-size:8.7pt;line-height:1.48;margin:0}
+.h-reglas{margin-top:.16in}
+.reglas{counter-reset:r;list-style:none;padding:0;margin:0}
+.reglas li{counter-increment:r;position:relative;padding:.05in 0 .05in .45in;border-top:.6pt solid var(--linea);font-size:8.9pt;line-height:1.45}
+.reglas li::before{content:counter(r);position:absolute;left:0;top:.01in;font-family:"Poppins";font-weight:800;font-size:18pt;color:var(--naranja-texto)}
+
+/* ---------- Parte 1 ---------- */
+.cifra-heroe .ch-num{font-size:84pt}
+.cifra-heroe--sm .ch-num{font-size:54pt}
+.cifra-heroe{margin-bottom:.14in}
+.cifra-heroe .ch-unidad{font-size:13pt}
+.mecanismos{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--noche);color:#dfe2ee;margin:.08in calc(-1 * var(--margen-x)) 0;padding:.2in var(--margen-x)}
+.mecanismos>div{padding:0 .12in;border-left:.6pt solid rgba(255,255,255,.2)}
+.mecanismos>div:first-child{border-left:0;padding-left:0}
+.mecanismos b{display:block;font-family:"Poppins";font-weight:800;font-size:19pt;color:var(--naranja);letter-spacing:-.02em}
+.mecanismos p{font-size:8.2pt;line-height:1.42;margin:.03in 0 .05in}
+.mecanismos small{font-size:6.8pt;color:#aab0c8}
+.cuatro-lineas{display:grid;grid-template-columns:1fr 1fr;gap:.14in var(--gutter);margin:.04in 0 .1in}
+.cuatro-lineas>div{position:relative;border-top:2.5pt solid var(--noche);padding:.08in 0 0 .5in}
+.cl-n{position:absolute;left:0;top:.02in;font-family:"Poppins";font-weight:800;font-size:30pt;line-height:1;color:var(--naranja-texto)}
+.cuatro-lineas h4{font-family:"Poppins";font-size:11pt;margin:0 0 .04in;color:var(--noche)}
+.cuatro-lineas p{font-size:8.5pt;line-height:1.48;margin:0}
+.cita-gigante--sm{padding-left:.75in;margin:.18in 0 .1in}
+.cita-gigante--sm .cg-comilla{font-size:110pt;top:-.3in}
+.cita-gigante--sm blockquote{font-size:19pt}
+.lateral{margin-bottom:.12in}
+.lateral ul,.lateral ol{padding-left:1.05em}
+.lat-pie{margin:.08in 0 0;padding-top:.07in;border-top:.6pt solid var(--linea);font-size:8pt}
+.lateral--noche .lat-pie{border-color:rgba(255,255,255,.2)}
+
+/* ---------- Parte 2 ---------- */
+.promesa{font-family:"Poppins";font-weight:500;font-size:12pt;line-height:1.42;color:var(--navy);border-left:3pt solid var(--naranja);padding-left:.18in;margin:.06in 0 .12in}
+.principios{display:grid;grid-template-columns:repeat(4,1fr);gap:.1in var(--gutter)}
+.principios>div{border-top:1.5pt solid var(--noche);padding-top:.05in}
+.principios span{font-family:"Poppins";font-weight:800;font-size:13pt;color:var(--naranja-texto)}
+.principios h4{font-family:"Poppins";font-size:9.4pt;line-height:1.2;margin:.01in 0 .03in;color:var(--noche)}
+.principios p{font-size:7.9pt;line-height:1.4;margin:0}
+.principios .pr-nota{border-top:1.5pt solid var(--teal);background:var(--crema);padding:.07in .09in}
+.principios .pr-nota p{color:var(--gris);font-size:7.6pt}
+.roles{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gutter);margin-bottom:.04in}
+.rol{border-top:3pt solid var(--noche);background:var(--crema);padding:.07in .07in .04in;font-size:7.4pt;line-height:1.34}
+.rol h4{font-family:"Poppins";font-size:9.6pt;line-height:1.15;margin:0 0 .05in;color:var(--noche);min-height:.3in}
+.rol p{margin:0 0 .05in}
+.rol p b{color:var(--noche)}
+.rol .no b{color:var(--naranja-texto)}
+.rol--nar{border-top-color:var(--naranja)} .rol--teal{border-top-color:var(--teal)} .rol--gris{border-top-color:var(--gris)}
+.h-mapa{margin-top:.14in}
+.lateral--alerta{border-top-color:var(--naranja-texto)}
+.lateral--alerta .kicker{color:var(--naranja-texto)}
+.lateral--espejo .creencias{list-style:none;padding:0!important}
+.lateral--espejo .creencias li{font-family:"Poppins";font-weight:600;color:var(--noche);font-size:9pt}
+.semana{border-top:2.5pt solid var(--noche);padding-top:.06in;margin-bottom:.12in}
+.semana h4{font-family:"Poppins";font-size:12pt;color:var(--noche);margin:0 0 .04in}
+.semana h4 span{color:var(--naranja-texto);margin-right:.1in}
+.semana ol{margin:0;padding-left:1.15em;font-size:8.7pt;line-height:1.45}
+.semana li{margin-bottom:.2em}
+.semana li::marker{font-weight:700;color:var(--naranja-texto)}
+.agenda-reglas{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+.agenda-reglas>div{background:var(--noche);color:#dfe2ee;padding:.09in .1in;font-size:7.9pt;line-height:1.4}
+.agenda-reglas b{font-family:"Poppins";color:#fff;font-size:9.4pt}
+.agenda-reglas p{margin:.03in 0 0}
+
+/* ---------- Parte 3 ---------- */
+.ciclo-wrap{margin-bottom:.06in}
+.ciclo-svg svg{width:100%;height:auto}
+.bloques{list-style:none;padding:0;margin:0}
+.bloques li{display:grid;grid-template-columns:.36in 1fr;gap:.06in;border-top:.6pt solid var(--linea);padding:.06in 0}
+.bl-n{display:flex;align-items:center;justify-content:center;width:.28in;height:.28in;border-radius:50%;font-family:"Poppins";font-weight:800;color:#fff;font-size:10pt}
+.bl-1{background:var(--noche)}.bl-2{background:var(--naranja)}.bl-3{background:var(--amarillo);color:var(--noche)}.bl-4{background:var(--teal)}.bl-5{background:var(--navy)}
+.bloques h4{font-family:"Poppins";font-size:10.5pt;margin:0;color:var(--noche)}
+.bloques h4 em{font-style:normal;color:var(--naranja-texto);margin-left:.05in}
+.bloques p{font-size:8.3pt;line-height:1.42;margin:.02in 0}
+.bloques .frase{font-size:8pt;color:var(--navy);font-style:italic}
+.lateral--crisis{border-top-color:var(--noche)}
+.crisis-flex{display:flex;gap:.14in;align-items:center}
+.crisis-svg{flex:0 0 1.2in}
+.crisis-svg svg{width:100%;height:auto}
+.nota--lado{margin-top:0}
+.preguntas{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+.pq{border-top:3pt solid var(--noche);padding-top:.07in}
+.pq h4{font-family:"Poppins";font-size:11pt;color:var(--noche);margin:0 0 .06in}
+.pq p{font-family:"Poppins";font-weight:500;font-size:9pt;line-height:1.35;color:var(--navy);margin:0 0 .08in}
+.pq .pq-sub{font-family:"Inter";font-weight:600;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--naranja-texto);margin:0 0 .03in}
+.pq--des{border-top-color:var(--teal)} .pq--cerrar{border-top-color:var(--naranja)}
+.cita-gigante--banda{padding:.36in var(--margen-x) .3in 1.85in;margin:.2in calc(-1 * var(--margen-x))}
+.cita-gigante--banda .cg-comilla{top:.02in}
+.cita-gigante--banda blockquote{font-size:19pt}
+.rubrica{margin:0;padding-left:1.2em;font-size:8.7pt}
+.rubrica li{margin-bottom:.15em}
+.rubrica li::marker{font-family:"Poppins";font-weight:800;color:var(--naranja-texto)}
+
+/* ---------- Parte 4 ---------- */
+.tl-wrap{margin-top:.02in}
+.meses{display:flex;flex-direction:column;gap:.1in}
+.mes{display:grid;grid-template-columns:1.05in 1fr;gap:.14in;border-top:2.5pt solid var(--noche);padding-top:.07in;break-inside:avoid}
+.mes--quin{border-top-color:var(--naranja)}
+.mes-n b{display:block;font-family:"Poppins";font-weight:800;font-size:54pt;line-height:.9;letter-spacing:-.05em;color:var(--naranja-texto)}
+.mes--rev .mes-n b{color:var(--noche)}
+.mes-n span{display:block;font-family:"Poppins";font-weight:700;font-size:9pt;color:var(--noche);margin-top:.04in;line-height:1.2}
+.mes-enc{font-size:7pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin:0 0 .02in}
+.mes-c h4{font-family:"Poppins";font-size:11pt;line-height:1.22;color:var(--noche);margin:0 0 .05in}
+.mes-g{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);margin-bottom:.05in}
+.mes small{display:block;font-size:6.6pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--naranja-texto);margin-bottom:.01in}
+.mes-g p{font-size:8.3pt;line-height:1.4;margin:0}
+.mes-pq{font-family:"Poppins";font-weight:500;font-size:9pt;line-height:1.35;color:var(--navy);background:var(--crema);padding:.05in .09in;margin:0 0 .05in}
+.mes-pq small{font-family:"Inter";color:#0b6e61}
+.mes-se{font-size:8.3pt;margin:0;line-height:1.4}
+.mes-se small{color:var(--noche)}
+.h-rev{margin-top:.2in}
+.rev-tabla{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter);margin-top:.06in}
+.rev-tabla>div{border-top:1.5pt solid var(--noche);padding-top:.05in;font-size:8pt;line-height:1.4}
+.rev-tabla b{font-family:"Poppins";font-size:10.5pt;color:var(--naranja-texto)}
+.rev-tabla p{margin:.02in 0 0}
+
+/* ---------- Parte 5 ---------- */
+.carriles{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.4;margin-top:.06in}
+.carriles th{text-align:left;vertical-align:top;font-family:"Poppins";font-weight:700;font-size:8.8pt;color:var(--noche);width:1.25in;padding:.06in .08in .06in 0;border-top:.6pt solid var(--linea)}
+.carriles td{padding:.06in 0;border-top:.6pt solid var(--linea)}
+.semaforo{display:flex;flex-direction:column;gap:.07in;margin-bottom:.12in}
+.sem{display:grid;grid-template-columns:.34in 1fr;gap:.08in;align-items:start;border:.6pt solid var(--linea);padding:.08in .1in;border-radius:4px}
+.sem i{display:block;width:.3in;height:.3in;border-radius:50%}
+.sem--v i{background:#2e8b57}.sem--a i{background:var(--amarillo)}.sem--r i{background:#c0392b}
+.sem b{font-family:"Poppins";font-size:9.6pt;color:var(--noche)}
+.sem p{font-size:8pt;line-height:1.4;margin:.02in 0 0}
+.protocolo{background:var(--noche);color:#dfe2ee;margin:.12in calc(-1 * var(--margen-x)) 0;padding:.18in var(--margen-x)}
+.protocolo h4{font-family:"Poppins";color:#fff;font-size:12pt;margin:0 0 .08in}
+.protocolo ol{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter);list-style:none;padding:0;margin:0 0 .1in;counter-reset:p}
+.protocolo li{counter-increment:p;font-size:8.3pt;line-height:1.4;border-top:1.5pt solid var(--naranja);padding-top:.05in}
+.protocolo li::before{content:counter(p);display:block;font-family:"Poppins";font-weight:800;font-size:18pt;color:var(--naranja);line-height:1}
+.protocolo li b{color:#fff}
+.protocolo p{font-size:8.3pt;margin:0;color:#c9cde0}
+.grados{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
+.grados>div{background:var(--crema);border-top:3pt solid var(--teal);padding:.1in .12in}
+.grados span{font-family:"Poppins";font-weight:800;font-size:30pt;line-height:1;color:var(--teal)}
+.grados h4{font-family:"Poppins";font-size:10.5pt;line-height:1.2;color:var(--noche);margin:.03in 0 .04in}
+.grados p{font-size:8.2pt;line-height:1.42;margin:0}
+.reglas-suc{padding-left:1.1em;margin:0;font-size:8.4pt;line-height:1.42}
+.reglas-suc li{margin-bottom:.3em}
+.reglas-suc li::marker{font-family:"Poppins";font-weight:800;color:var(--naranja-texto)}
+.dialogo-caso{margin:0 0 .14in;border:1.5pt solid var(--noche);padding:.12in .14in;break-inside:avoid}
+.dc-k{font-size:6.8pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--naranja-texto);margin:0 0 .04in}
+.dc-q{font-family:"Poppins";font-weight:700;font-size:14pt;line-height:1.2;color:var(--noche);margin:0 0 .08in}
+.dc-mal,.dc-bien{font-size:8.5pt;line-height:1.42;margin:0 0 .06in;padding-left:.12in;border-left:2.5pt solid}
+.dc-mal{border-color:#c0392b;color:var(--gris)}
+.dc-bien{border-color:#2e8b57;margin:0}
+.dc-mal b,.dc-bien b{display:block;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase}
+.dc-mal b{color:#a5281b}.dc-bien b{color:#1f6b40}
+.dialogo-caso--ancho{display:grid;grid-template-columns:2.2in 1fr 1fr;gap:.06in .18in;margin-top:.16in}
+.dialogo-caso--ancho .dc-k{grid-column:1/-1}
+.dialogo-caso--ancho .dc-q{font-size:12pt;margin:0}
+.dificiles{display:grid;grid-template-columns:1fr 1fr;gap:.12in var(--gutter)}
+.dificiles>div{border-top:2.5pt solid var(--noche);padding-top:.06in}
+.dificiles>div:nth-child(3){border-top-color:#c0392b}
+.dificiles h4{font-family:"Poppins";font-size:10.6pt;line-height:1.22;color:var(--noche);margin:0 0 .04in}
+.dificiles p{font-size:8.5pt;line-height:1.45;margin:0}
+.crisis-reglas{display:grid;grid-template-columns:1fr 1fr;gap:.12in var(--gutter);margin:.04in 0}
+.crisis-reglas>div{border-top:2.5pt solid var(--naranja);padding-top:.04in}
+.crisis-reglas b{font-family:"Poppins";font-weight:800;font-size:38pt;line-height:1;color:var(--noche);letter-spacing:-.04em}
+.crisis-reglas p{font-size:8.3pt;line-height:1.42;margin:.03in 0 0}
+.minimos ol{padding-left:1.1em;font-size:8.5pt;line-height:1.45}
+.minimos li{margin-bottom:.3em}
+.minimos li::marker{color:var(--amarillo);font-family:"Poppins";font-weight:800}
+.minimos b{color:#fff}
+.compacta{display:grid;grid-template-columns:1.25in 1fr;gap:.2in;background:var(--crema);border-top:3pt solid var(--naranja);padding:.15in .18in;margin-top:.14in}
+.cp-num b{display:block;font-family:"Poppins";font-weight:800;font-size:64pt;line-height:.9;letter-spacing:-.05em;color:var(--naranja-texto)}
+.cp-num span{font-family:"Poppins";font-weight:700;color:var(--noche)}
+.compacta h4{font-family:"Poppins";font-size:11.5pt;color:var(--noche);margin:0 0 .05in}
+.compacta p{font-size:8.6pt;line-height:1.45;margin:0}
+
+/* ---------- Parte 6 ---------- */
+.andamio{display:flex;flex-direction:column;gap:0;margin-top:.12in}
+.andamio>div{display:grid;grid-template-columns:.9in 1fr;gap:.1in;border-top:.6pt solid var(--linea);padding:.08in 0}
+.andamio>div:nth-child(1){padding-left:0}
+.andamio>div:nth-child(2){padding-left:.25in}
+.andamio>div:nth-child(3){padding-left:.5in}
+.andamio b{font-family:"Poppins";font-weight:800;font-size:15pt;color:var(--naranja-texto)}
+.andamio p{font-size:8.7pt;margin:0}
+.cita-gigante--lado{padding-left:.7in;margin:.1in 0 .3in}
+.cita-gigante--lado .cg-comilla{font-size:110pt;top:-.3in}
+.cita-gigante--lado blockquote{font-size:19pt}
+.condiciones{padding-left:1.15em;margin:0;font-size:8.6pt;line-height:1.45}
+.condiciones li{margin-bottom:.35em}
+.condiciones li::marker{font-family:"Poppins";font-weight:800;color:var(--naranja-texto)}
+.tabla-cascada,.tabla-medicion{width:100%;border-collapse:collapse;font-size:8pt;line-height:1.38}
+.tabla-cascada thead th,.tabla-medicion thead th{font-family:"Poppins";font-weight:700;font-size:8.4pt;text-align:left;color:#fff;background:var(--noche);padding:.06in .07in}
+.tabla-cascada tbody th,.tabla-medicion tbody th{text-align:left;vertical-align:top;font-family:"Poppins";font-weight:700;font-size:8.4pt;color:var(--noche);padding:.06in .07in;border-bottom:.6pt solid var(--linea)}
+.tabla-cascada td,.tabla-medicion td{vertical-align:top;padding:.06in .07in;border-bottom:.6pt solid var(--linea)}
+.tabla-medicion tbody tr:nth-child(odd){background:var(--crema)}
+.tabla-medicion{margin:.04in 0 .06in;font-size:7.8pt}
+
+/* ---------- Parte 7 ---------- */
+.lista-cierre{padding-left:1.05em;margin:0;font-size:8.6pt;line-height:1.45}
+.lista-cierre li{margin-bottom:.25em}
+.lista-cierre li::marker{color:var(--naranja-texto)}
+.h-quien{margin-top:.14in}
+.senal{align-items:center;margin-top:.08in}
+.senal .cifra-heroe{margin:0}
+.riesgos{margin:0;font-size:8.2pt;line-height:1.4}
+.riesgos dt{font-family:"Poppins";font-weight:700;color:var(--noche);border-top:.6pt solid var(--linea);padding-top:.05in;margin:0}
+.riesgos dd{margin:.01in 0 .06in;color:var(--tinta)}
+
+/* ---------- Herramientas ---------- */
+.apertura--herr .ap-num--herr{color:var(--naranja-texto)}
+.herr-lista{position:absolute;left:.75in;right:.75in;top:4.2in;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.12in .2in}
+.herr-lista>div{border-top:2.5pt solid var(--noche);padding-top:.06in;font-family:"Poppins";font-weight:600;font-size:11pt;line-height:1.25;color:var(--noche)}
+.herr-lista b{display:block;font-weight:800;font-size:22pt;color:var(--naranja-texto);line-height:1}
+.ficha-c{position:relative}
+.ficha-c .corte{position:absolute;top:-.08in;left:.2in;background:#fff;padding:0 .08in;display:flex;align-items:center;gap:.08in;font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.ficha-c{border:1.2pt dashed #9aa0b4;padding:.24in .22in .18in;min-height:9.1in;margin-top:.08in}
+.fc-cab{display:grid;grid-template-columns:.7in 1fr auto;gap:.14in;align-items:start;border-bottom:2.5pt solid var(--noche);padding-bottom:.1in;margin-bottom:.14in}
+.fc-cab img{height:22px;margin-top:.04in}
+.fc-n{font-family:"Poppins";font-weight:800;font-size:46pt;line-height:.9;color:var(--naranja-texto)}
+.fc-cab h2{font-size:21pt;margin:0 0 .03in}
+.fc-cab .kicker{margin:0 0 .03in}
+.fc-uso{font-size:8.2pt;color:var(--gris);margin:0}
+.fc-intro{font-size:8.3pt;line-height:1.45;color:var(--tinta);margin:.04in 0 .1in}
+.fh{font-family:"Poppins";font-size:11pt;color:var(--noche);margin:0 0 .05in}
+.tarjeta{border:1.5pt solid var(--noche);border-radius:6px;padding:.12in .14in;margin-bottom:.12in}
+.tarjeta h4{font-family:"Poppins";font-size:11.5pt;color:var(--noche);margin:0 0 .06in}
+.tj{padding-left:0;list-style:none;margin:0;font-size:9pt;line-height:1.45}
+.tj li{border-top:.6pt solid var(--linea);padding:.06in 0}
+.tj b{color:var(--naranja-texto);font-family:"Poppins"}
+.tj-crisis{background:var(--crema);font-size:8.4pt;padding:.07in .09in;margin:.06in 0 0}
+.check{list-style:none;padding:0;margin:0;font-size:8.8pt}
+.check li{padding:.04in 0 .04in .26in;position:relative;border-top:.6pt solid var(--linea)}
+.check li::before{content:"";position:absolute;left:0;top:.06in;width:.13in;height:.13in;border:1.2pt solid var(--noche);border-radius:2px}
+.tarjeta--nunca{border-color:#c0392b}
+.tarjeta--nunca h4{color:#a5281b}
+.tarjeta--nunca ul{margin:0;padding-left:1em;font-size:8.6pt}
+.rev6{display:grid;grid-template-columns:repeat(6,1fr);gap:.06in}
+.rev6>div{font-size:7.8pt;line-height:1.35;border-top:2.5pt solid var(--naranja);padding-top:.04in}
+.rev6 b{display:block;font-family:"Poppins";font-size:14pt;color:var(--noche)}
+.hoja-dyada{display:grid;grid-template-columns:1fr 1fr;gap:.1in .16in}
+.hd{border-top:1.5pt solid var(--noche);padding-top:.05in}
+.hd--full{grid-column:1/-1}
+.hd h5{font-family:"Poppins";font-size:9.6pt;color:var(--noche);margin:0 0 .03in}
+.hd p{font-size:8pt;line-height:1.42;margin:0 0 .04in}
+.hd-p{color:var(--gris)}
+.ln{display:block;border-bottom:.6pt solid #b8bccb;height:.21in}
+.registro{width:100%;border-collapse:collapse;font-size:7.6pt;margin:.03in 0}
+.registro th{background:var(--crema);text-align:left;padding:.03in .05in;font-weight:600;color:var(--noche)}
+.registro td{border-bottom:.6pt solid #b8bccb;height:.2in;padding:0 .05in}
+.registro td:first-child{width:.45in;color:var(--gris)}
+.politica{display:grid;grid-template-columns:1fr 1fr;gap:.12in .2in}
+.politica>div{border-top:1.5pt solid var(--noche);padding-top:.05in}
+.politica h5{font-family:"Poppins";font-size:9.8pt;color:var(--noche);margin:0 0 .03in}
+.politica p{font-size:8.2pt;line-height:1.45;margin:0}
+.firmas{display:grid;grid-template-columns:1fr 1fr;gap:.4in;margin-top:.45in;font-size:7.6pt;color:var(--gris)}
+.firmas span{display:block;border-bottom:.8pt solid var(--noche);height:.4in;margin-bottom:.04in}
+.combo{width:100%;border-collapse:collapse;font-size:8.3pt;margin-bottom:.1in}
+.combo th{background:var(--noche);color:#fff;text-align:left;padding:.05in .06in;font-weight:600}
+.combo td{border-bottom:.6pt solid var(--linea);padding:.06in .06in}
+.combo td:nth-child(n+3){text-align:center;font-size:11pt;width:.35in}
+.combo td:first-child{font-weight:600;color:var(--noche);width:1.25in}
+.tecnica{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.08in}
+.tecnica>div{background:var(--crema);border-top:2.5pt solid var(--teal);padding:.07in .08in;font-size:8.2pt;line-height:1.38}
+.tecnica b{display:block;font-family:"Poppins";color:var(--noche)}
+.formula{border:1.5pt solid var(--naranja);border-radius:6px;padding:.12in .14in;margin-bottom:.08in}
+.formula p{font-family:"Poppins";font-weight:700;font-size:11.5pt;color:var(--noche);margin:0 0 .14in;display:flex;gap:.08in;align-items:flex-end}
+.formula p:last-child{margin:0}
+.formula span{flex:1;border-bottom:.8pt solid var(--noche);height:.2in}
+.formula span.corta{flex:.7}
+.asinc{background:var(--noche);color:#fff;border-radius:6px;padding:.1in .14in;font-family:"Poppins";font-size:10pt}
+.asinc p{margin:0 0 .04in}
+.asinc b{color:var(--amarillo)}
+.guiones{display:grid;grid-template-columns:1fr 1fr;gap:.12in .2in}
+.gu{border-top:2.5pt solid var(--noche);padding-top:.06in}
+.gu h5{font-family:"Poppins";font-size:10pt;color:var(--noche);margin:0 0 .05in}
+.gu p,.gu li{font-size:8.2pt;line-height:1.42;margin:0 0 .05in;color:var(--navy)}
+.gu ol{padding-left:1.1em;margin:0}
+.gu--g{grid-row:span 2;border-top-color:var(--teal);background:var(--crema);padding:.08in .12in}
+.gu-ceo{border-top:.6pt solid var(--linea);padding-top:.05in;color:var(--tinta)!important}
+.calendario{width:100%;border-collapse:collapse;font-size:8pt}
+.calendario th{background:var(--noche);color:#fff;text-align:left;padding:.05in .06in;font-weight:600}
+.calendario td{border-bottom:.6pt solid #b8bccb;padding:.055in .06in}
+.calendario td:nth-child(3){width:1.35in}
+.calendario b{font-family:"Poppins";color:var(--naranja-texto)}
+.informe{margin:0;font-size:8.2pt;line-height:1.42}
+.informe dt{font-family:"Poppins";font-weight:700;color:var(--noche);border-top:.6pt solid var(--linea);padding-top:.04in}
+.informe dd{margin:0 0 .05in}
+
+/* ---------- Referencias ---------- */
+.referencias{column-count:2;column-gap:.28in;font-size:7.3pt;line-height:1.38;margin-top:.1in}
+.referencias p{margin:0 0 .5em;padding-left:1.4em;text-indent:-1.4em;break-inside:avoid}
+.referencias a{color:var(--navy);text-decoration:none;word-break:break-all}
+
+/* contraportada */
+.contraportada .cp-arte{opacity:.9}
+
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:.08in var(--gutter)}
+.faq>div{background:var(--crema);padding:.07in .1in}
+.faq h4{font-family:"Poppins";font-size:9.4pt;color:var(--noche);margin:0 0 .02in}
+.faq p{font-size:8.2pt;line-height:1.4;margin:0}
+
+/* ===== Informe CEO 10 páginas · capa sobre el sistema del dossier ===== */
+.portada-10 .pe-partitura{top:2.1in}
+.portada-10 h1{font-size:46pt}
+.pe-mapa{display:grid;grid-template-columns:repeat(3,1fr);gap:.05in .2in;margin-top:.26in;max-width:6.4in;border-top:.6pt solid rgba(255,255,255,.28);padding-top:.12in}
+.pe-mapa span{font-size:8.4pt;color:#dfe2ee;font-weight:500}
+.pe-mapa b{font-family:"Poppins";font-weight:800;color:var(--naranja);margin-right:.08in}
+.cornisa b{color:var(--naranja-texto)}
+.no-promete{margin:.12in 0 0;background:var(--crema);border-left:3pt solid var(--teal);padding:.08in .14in;font-size:8.6pt;line-height:1.45;color:var(--navy)}
+.no-promete b{color:var(--noche)}
+.hallazgos{list-style:none;padding:0;margin:0}
+.hallazgos li{border-top:.6pt solid var(--linea);padding:.08in 0;font-size:9.2pt;line-height:1.5}
+.hallazgos b{display:block;font-family:"Poppins";font-size:12pt;color:var(--noche);margin-bottom:.02in}
+.cita-cuento{margin:.14in 0 0;border-left:3pt solid var(--naranja);padding:.02in 0 .02in .18in}
+.cita-cuento blockquote{margin:0;font-family:"Poppins";font-weight:600;font-size:15pt;line-height:1.25;letter-spacing:-.02em;color:var(--noche)}
+.cita-cuento figcaption{margin-top:.07in;font-size:6.8pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.cita-cuento--sm blockquote{font-size:13pt}
+.h-12{margin-top:.16in}
+.pag .cifra-heroe .ch-num{font-size:74pt}
+.pag .cifra-heroe--sm .ch-num{font-size:50pt}
+.doble-rol li{padding-top:.04in;padding-bottom:.04in}
+.cuatro-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter)}
+.cuatro-mini>div{border-top:2.5pt solid var(--noche);padding-top:.05in}
+.cuatro-mini span{font-family:"Poppins";font-weight:800;font-size:20pt;line-height:1;color:var(--naranja-texto)}
+.cuatro-mini h4{font-family:"Poppins";font-size:9.2pt;line-height:1.2;color:var(--noche);margin:.03in 0 .03in}
+.cuatro-mini p{font-size:7.9pt;line-height:1.4;margin:0}
+.principios--7{margin:.08in 0 0;row-gap:.08in}
+.principios--7+h3{margin-top:.12in}
+.doble-rol{padding:.15in .2in;margin-top:.14in;grid-template-columns:2.2in 1fr}
+.doble-rol h4{font-size:12pt}
+.doble-rol li{font-size:8.2pt;line-height:1.36}
+.roles--mini{margin-bottom:0}
+.principios--7 p{font-size:7.7pt}
+.roles--mini .rol{font-size:7.7pt;line-height:1.38}
+.roles--mini .rol h4{min-height:0}
+.doble-rol{display:grid;grid-template-columns:2.35in 1fr;gap:.22in;background:var(--noche);color:#dfe2ee;margin:.16in calc(-1 * var(--margen-x)) 0;padding:.2in var(--margen-x)}
+.doble-rol .kicker{color:var(--amarillo)}
+.doble-rol h4{font-family:"Poppins";font-size:13pt;line-height:1.2;color:#fff;margin:0 0 .08in}
+.doble-rol .dr-cab p{font-size:8pt;line-height:1.45;margin:0;color:#c9cde0}
+.doble-rol .crit{color:#7fe0d1;border-color:#7fe0d1}
+.doble-rol ol{list-style:none;counter-reset:d;padding:0;margin:0}
+.doble-rol li{counter-increment:d;position:relative;padding:.05in 0 .05in .34in;border-top:.6pt solid rgba(255,255,255,.2);font-size:8.5pt;line-height:1.42}
+.doble-rol li:first-child{border-top:0}
+.doble-rol li::before{content:counter(d);position:absolute;left:0;top:.02in;font-family:"Poppins";font-weight:800;font-size:15pt;color:var(--naranja)}
+.doble-rol li b{color:#fff}
+.cadencia{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter);margin:.04in 0 .12in}
+.cadencia>div{border-top:2.5pt solid var(--teal);padding-top:.05in}
+.cadencia b{display:block;font-family:"Poppins";font-weight:800;font-size:40pt;line-height:.95;letter-spacing:-.04em;color:var(--noche)}
+.cadencia span{display:block;font-family:"Poppins";font-weight:700;font-size:10pt;color:var(--teal)}
+.cadencia p{font-size:7.8pt;line-height:1.35;color:var(--gris);margin:.02in 0 0}
+.ciclo-svg{max-width:3.1in}
+.banda-10{margin-top:.22in;margin-bottom:0;padding:.36in var(--margen-x) .3in 1.75in}
+.banda-10 blockquote{font-size:19pt}
+.banda-10 .cg-comilla{top:.02in}
+.tabla-mes{width:100%;border-collapse:collapse;font-size:7.9pt;line-height:1.36;margin-top:.04in}
+.tabla-mes thead th{font-family:"Poppins";font-weight:700;font-size:8.2pt;text-align:left;color:#fff;background:var(--noche);padding:.06in .07in}
+.tabla-mes td{vertical-align:top;padding:.085in .07in;border-bottom:.6pt solid var(--linea)}
+.tabla-mes td.t-n{font-family:"Poppins";font-weight:800;font-size:17pt;line-height:1;color:var(--naranja-texto);width:.42in;border-left:3pt solid transparent}
+.tabla-mes td b{display:block;font-family:"Poppins";font-size:8.4pt;color:var(--noche)}
+.tabla-mes td small{display:block;font-size:7pt;color:var(--gris)}
+.tabla-mes td:nth-child(2){width:1.3in}
+.tabla-mes td.t-pq{font-family:"Poppins";font-weight:500;color:var(--navy);width:1.85in}
+.tabla-mes tr.m-quin td.t-n{border-left-color:var(--naranja)}
+.tabla-mes tr.m-rev td{background:var(--crema)}
+.tabla-mes tr.m-rev td.t-n{color:var(--noche);border-left-color:var(--noche)}
+.tabla-mes tr.m-seg td.t-n{color:var(--teal);border-left-color:var(--teal)}
+.leyenda-mes{display:flex;align-items:center;gap:.06in;font-size:7.4pt;color:var(--gris);margin-top:.08in}
+.lm{display:inline-block;width:.16in;height:.12in;margin-left:.1in}
+.lm-quin{background:var(--naranja);margin-left:0}.lm-rev{background:var(--noche)}.lm-seg{background:var(--teal)}
+.crisis-4{grid-template-columns:repeat(4,1fr);margin:.02in 0 .14in}
+.dificiles-10{margin:0;font-size:8.8pt;line-height:1.42}
+.dificiles-10 dt{font-family:"Poppins";font-weight:700;font-size:9.6pt;color:var(--noche);border-top:.6pt solid var(--linea);padding-top:.06in}
+.dificiles-10 dd{margin:.02in 0 .07in}
+.minimos ol{padding-left:1.1em;margin:0}
+.nunca ul{font-size:8.3pt;line-height:1.42;margin:0}
+.nunca li{margin-bottom:.15em}
+.compacta-mini{display:grid;grid-template-columns:.95in 1fr;gap:.1in;align-items:center;background:var(--crema);border-top:3pt solid var(--naranja);padding:.08in .1in}
+.compacta-mini b{font-family:"Poppins";font-weight:800;font-size:32pt;letter-spacing:-.04em;color:var(--naranja-texto);line-height:1}
+.compacta-mini p{font-size:8pt;line-height:1.4;margin:0}
+.compacta-mini strong{color:var(--noche)}
+.momentos{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gutter);margin:.02in 0 .12in}
+.momentos>div{display:grid;grid-template-columns:auto 1fr;column-gap:.1in;align-items:baseline;border-top:2.5pt solid var(--navy);padding-top:.05in}
+.momentos b{grid-row:span 2;font-family:"Poppins";font-weight:800;font-size:34pt;line-height:1;color:var(--naranja-texto);letter-spacing:-.04em}
+.momentos span{font-family:"Poppins";font-weight:700;font-size:10pt;color:var(--noche)}
+.momentos p{font-size:7.6pt;color:var(--gris);margin:0;line-height:1.3}
+.tabla-med-10{font-size:8.2pt}
+.tabla-med-10 tbody th{width:1.9in}
+.senal-10{margin-top:.12in;align-items:start}
+.senal-10 .cifra-heroe{margin:0}
+.senal-10 .ch-num{font-size:70pt}
+.senal-10 .ch-texto{font-size:8.4pt;line-height:1.45}
+.senal-10 h3{margin-top:0}
+.senal-10 p{font-size:8.7pt;line-height:1.45}
+.cascada-10{display:grid;grid-template-columns:2.35in 1fr;gap:.22in;background:var(--teal);color:#fff;margin:.14in calc(-1 * var(--margen-x)) 0;padding:.17in var(--margen-x)}
+.cascada-10 .kicker{color:var(--noche)}
+.cascada-10 h4{font-family:"Poppins";font-size:12pt;line-height:1.22;margin:0;color:#fff}
+.cascada-10 p{font-size:8.5pt;line-height:1.45;margin:0;color:#fff}
+.check-10 li{font-size:8.9pt;line-height:1.42;padding:.06in 0 .06in .3in}
+.check-10 li::before{top:.08in}
+.check-10 b{color:var(--noche)}
+.cierre-banda{display:flex;align-items:center;gap:.25in;background:var(--noche);color:#fff;margin:.16in calc(-1 * var(--margen-x)) .12in;padding:.2in var(--margen-x)}
+.cierre-banda img{height:30px}
+.cierre-banda .lema{font-family:"Poppins";font-weight:800;font-size:19pt;letter-spacing:-.03em;margin:0;flex:1}
+.cierre-banda .lema em{font-style:normal;color:var(--naranja)}
+.cierre-banda .cb-t{font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:#c9cde0;margin:0;max-width:1.9in;text-align:right}
+.pag-cierre{display:flex;flex-direction:column;height:9.38in}
+.pag-cierre .refs-10{margin-top:.18in}
+.pag-cierre .cierre-banda{margin-top:auto;margin-bottom:0}
+.sesenta-10{margin-top:.14in}
+.sesenta-10 .kicker em{font-style:italic}
+.sesenta-10>div{column-count:2;column-gap:var(--gutter)}
+.sesenta-10 p{font-size:8.2pt}
+.h-rub{margin-top:.2in}
+.rubrica-10{list-style:none;counter-reset:r;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gutter)}
+.rubrica-10 li{counter-increment:r;border-top:2.5pt solid var(--naranja);padding-top:.04in;font-size:8pt;line-height:1.38}
+.rubrica-10 li::before{content:counter(r);display:block;font-family:"Poppins";font-weight:800;font-size:15pt;line-height:1.1;color:var(--naranja-texto)}
+.h-cinco{margin-top:.16in}
+.cinco-pq{list-style:none;counter-reset:q;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gutter)}
+.cinco-pq li{counter-increment:q;border-top:1.5pt solid var(--noche);padding-top:.04in;font-family:"Poppins";font-weight:500;font-size:8.2pt;line-height:1.3;color:var(--navy)}
+.cinco-pq li::before{content:counter(q);display:block;font-weight:800;font-size:13pt;color:var(--naranja-texto)}
+.mecanismos{margin:.1in 0 0;padding:.18in .2in}
+.doble-rol{margin:.16in 0 0;padding:.2in .22in}
+.cascada-10{margin:.14in 0 0;padding:.17in .22in}
+.cierre-banda{margin-left:0;margin-right:0;padding:.18in .22in}
+.cierre-banda{gap:.2in}
+.cierre-banda .lema{white-space:nowrap;font-size:15pt}
+.cierre-banda .cb-t{flex:0 0 1.5in;max-width:1.5in}
+.banda-10{margin-left:0;margin-right:0;padding:.32in .3in .28in 1.15in}
+.banda-10 .cg-comilla{left:.28in;top:.12in;font-size:105pt}
+.cita-p6{margin-top:.2in}
+.pag-cierre .cita-final+.cierre-banda{margin-top:0}
+.refs-cab{font-size:6.6pt;line-height:1.4;color:var(--gris);margin:0 0 .05in}
+.refs-cab b{color:var(--noche)}
+.referencias-10{column-count:3;column-gap:.18in;font-size:5.9pt;line-height:1.3;margin-top:0;color:#3a3f55}
+.referencias-10 p{margin:0 0 .32em;padding-left:1.1em;text-indent:-1.1em}
+
+</style>
+</head>
+<body>
+
+<section class="portada-editorial portada-ceo portada-10">
+  <div class="pe-arte" aria-hidden="true">
+    <svg viewBox="0 0 816 1056" preserveAspectRatio="xMidYMid slice">
+      <circle cx="700" cy="250" r="300" fill="#1A2E6E" fill-opacity=".55"/>
+      <circle cx="700" cy="250" r="380" fill="none" stroke="#fff" stroke-opacity=".07"/>
+      <circle cx="700" cy="250" r="460" fill="none" stroke="#fff" stroke-opacity=".05"/>
+    </svg>
+  </div>
+  <header class="pe-cabecera">
+    <img class="logo" src="{{LOGO_BLANCO}}" alt="Inside Consulting">
+    <span class="pe-edicion">Informe para CEOs<br>Edición privada · Diciembre de 2026</span>
+  </header>
+  <div class="pe-partitura"><svg viewBox="0 0 816 200" xmlns="http://www.w3.org/2000/svg" class="partitura" role="img" aria-label="Línea de tiempo de 12 meses: 6 sesiones quincenales en los meses 1 a 3, 9 mensuales en los meses 4 a 12 y seguimiento en el mes 15"><line x1="50" y1="78" x2="666.863309352518" y2="78" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/><line x1="50" y1="87" x2="666.863309352518" y2="87" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/><line x1="50" y1="96" x2="666.863309352518" y2="96" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/><line x1="50" y1="105" x2="666.863309352518" y2="105" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/><line x1="50" y1="114" x2="666.863309352518" y2="114" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1"/><line x1="670.863309352518" y1="96" x2="722.9640287769784" y2="96" stroke="#ffffff" stroke-opacity="0.37" stroke-dasharray="2 5"/><line x1="60.0" y1="70" x2="60.0" y2="122" stroke="#ffffff" stroke-opacity="0.32"/><text x="85.03597122302159" y="144" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="11" fill="#c9cde0">1</text><line x1="110.07194244604317" y1="70" x2="110.07194244604317" y2="122" stroke="#ffffff" stroke-opacity="0.32"/><text x="135.10791366906474" y="144" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="11" fill="#c9cde0">2</text><line x1="160.14388489208633" y1="70" x2="160.14388489208633" y2="122" stroke="#ffffff" stroke-opacity="0.32"/><text x="185.17985611510792" y="144" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="11" fill="#c9cde0">3</text><line x1="210.2158273381295" y1="70" x2="210.2158273381295" y2="122" stroke="#ffffff" stroke-opacity="0.32"/><text x="235.25179856115108" y="144" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="11" fill="#c9cde0">4</text><line x1="260.28776978417267" y1="70" x2="260.28776978417267" y2="122" stroke="#ffffff" stroke-opacity="0.32"/><text x="285.32374100719426" y="144" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="11" fill="#c9cde0">5</text><line x1="310.35971223021585" y1="70" x2="310.35971223021585" y2="122" stroke="#ffffff" stroke-opacity="0.32"/><text x="335.39568345323744" y="144" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="11" fill="#c9cde0">6</text><line x1="360.431654676259" y1="70" x2="360.431654676259" y2="122" stroke="#ffffff" stroke-opacity="0.32"/><text x="385.46762589928056" y="144" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="11" fill="#c9cde0">7</text><line x1="410.50359712230215" y1="70" x2="410.50359712230215" y2="122" stroke="#ffffff" stroke-opacity="0.32"/><text x="435.53956834532374" y="144" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="11" fill="#c9cde0">8</text><line x1="460.57553956834533" y1="70" x2="460.57553956834533" y2="122" stroke="#ffffff" stroke-opacity="0.32"/><text x="485.6115107913669" y="144" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="11" fill="#c9cde0">9</text><line x1="510.6474820143885" y1="70" x2="510.6474820143885" y2="122" stroke="#ffffff" stroke-opacity="0.32"/><text x="535.68345323741" y="144" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="11" fill="#c9cde0">10</text><line x1="560.7194244604317" y1="70" x2="560.7194244604317" y2="122" stroke="#ffffff" stroke-opacity="0.32"/><text x="585.7553956834532" y="144" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="11" fill="#c9cde0">11</text><line x1="610.7913669064749" y1="70" x2="610.7913669064749" y2="122" stroke="#ffffff" stroke-opacity="0.32"/><text x="635.8273381294964" y="144" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="11" fill="#c9cde0">12</text><line x1="660.863309352518" y1="70" x2="660.863309352518" y2="122" stroke="#ffffff" stroke-opacity="0.32"/><text x="730.9640287769784" y="144" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="11" fill="#c9cde0">15</text><circle cx="249.27194244604317" cy="96" r="3.0" fill="#ffffff" fill-opacity="0.6"/><circle cx="299.34388489208635" cy="96" r="3.0" fill="#ffffff" fill-opacity="0.6"/><circle cx="349.41582733812953" cy="96" r="3.0" fill="#ffffff" fill-opacity="0.6"/><circle cx="399.48776978417266" cy="96" r="3.0" fill="#ffffff" fill-opacity="0.6"/><circle cx="449.55971223021584" cy="96" r="3.0" fill="#ffffff" fill-opacity="0.6"/><circle cx="499.63165467625896" cy="96" r="3.0" fill="#ffffff" fill-opacity="0.6"/><circle cx="549.7035971223022" cy="96" r="3.0" fill="#ffffff" fill-opacity="0.6"/><circle cx="599.7755395683453" cy="96" r="3.0" fill="#ffffff" fill-opacity="0.6"/><circle cx="649.8474820143884" cy="96" r="3.0" fill="#ffffff" fill-opacity="0.6"/><circle cx="74.0201438848921" cy="96" r="8.75" fill="#F27405" opacity="1"/><circle cx="96.05179856115109" cy="96" r="8.75" fill="#F27405" opacity="1"/><circle cx="124.09208633093526" cy="96" r="8.75" fill="#F27405" opacity="1"/><circle cx="146.12374100719424" cy="96" r="8.75" fill="#F27405" opacity="1"/><circle cx="174.16402877697843" cy="96" r="8.75" fill="#F27405" opacity="1"/><circle cx="196.1956834532374" cy="96" r="16.25" fill="none" stroke="#F9AA05" stroke-width="2" opacity="1"/><circle cx="196.1956834532374" cy="96" r="10.625" fill="#F27405" opacity="1"/><circle cx="227.74100719424462" cy="96" r="8.75" fill="#F27405" opacity="1"/><circle cx="277.8129496402878" cy="96" r="8.75" fill="#F27405" opacity="1"/><circle cx="327.8848920863309" cy="96" r="16.25" fill="none" stroke="#F9AA05" stroke-width="2" opacity="1"/><circle cx="327.8848920863309" cy="96" r="10.625" fill="#F27405" opacity="1"/><circle cx="377.9568345323741" cy="96" r="8.75" fill="#F27405" opacity="1"/><circle cx="428.0287769784173" cy="96" r="8.75" fill="#F27405" opacity="1"/><circle cx="478.1007194244604" cy="96" r="16.25" fill="none" stroke="#F9AA05" stroke-width="2" opacity="1"/><circle cx="478.1007194244604" cy="96" r="10.625" fill="#F27405" opacity="1"/><circle cx="528.1726618705036" cy="96" r="8.75" fill="#F27405" opacity="1"/><circle cx="578.2446043165468" cy="96" r="8.75" fill="#F27405" opacity="1"/><circle cx="628.31654676259" cy="96" r="16.25" fill="none" stroke="#F9AA05" stroke-width="2" opacity="1"/><circle cx="628.31654676259" cy="96" r="10.625" fill="#F27405" opacity="1"/><circle cx="730.9640287769784" cy="96" r="8.75" fill="none" stroke="#F27405" stroke-width="2.4" opacity="1"/></svg>
+    <p class="pe-leyenda">El año en una línea: 6 conversaciones quincenales, 9 mensuales, revisiones de 90 minutos en los meses 3, 6, 9 y 12, y un seguimiento en el mes 15.</p>
+  </div>
+  <div class="pe-cuerpo">
+    <p class="kicker">Mentoría Desde Adentro · Modelo de desarrollo directivo del CEO</p>
+    <h1>Un año para desarrollar a <em>una persona</em> de su equipo</h1>
+    <p class="pe-bajada">El modelo completo en diez páginas y quince minutos de lectura: la promesa, la evidencia, el año, la conversación, los momentos difíciles, la medición y su primera semana.</p>
+    <div class="pe-mapa">
+      <span><b>02</b>En una página</span><span><b>03</b>Por qué funciona</span><span><b>04</b>El modelo</span>
+      <span><b>05</b>El año</span><span><b>06</b>La conversación</span><span><b>07</b>Mes a mes</span>
+      <span><b>08</b>Cuando se complica</span><span><b>09</b>Medir y cerrar</span><span><b>10</b>Su primera semana</span>
+    </div>
+  </div>
+  <footer class="pe-pie"><span>Preparado exclusivamente para CEOs</span><span class="lema">Hackeamos la cultura desde adentro</span></footer>
+</section>
+
+<section class="pag">
+  <div class="cornisa"><b>02</b> En una página</div>
+  <h2 class="titular">Un año, un directivo y 2,3 horas al mes: lo que se le pide y lo que se gana</h2>
+  <p class="entradilla">Mentoría Desde Adentro es su forma de desarrollar a una persona de su equipo directivo durante 12 meses: 15 conversaciones de desarrollo, quincenales en los meses 1 a 3 y mensuales en los meses 4 a 12, separadas de la evaluación. Cada una termina en una conducta que él practica antes del siguiente encuentro. Funciona sin consultor.</p>
+  <div class="cifras4">
+    <div><b>12</b><span>meses</span><p>y un seguimiento de 45 minutos en el mes 15</p></div>
+    <div><b>15</b><span>conversaciones</span><p>11 de 60 minutos y 4 de 90 (meses 3, 6, 9 y 12)</p></div>
+    <div><b>2,3</b><span>horas al mes</span><p>unos 32 minutos por semana; 5,3 h en el mes 1, el más alto</p></div>
+    <div><b>27,9</b><span>horas en el año</span><p>28,8 con el mes 15. Su directivo dedica unas 2,2 h al mes</p></div>
+  </div>
+  <p class="destacada">Lo difícil no son las horas, son los bloques: 15 sesiones, 1 seguimiento, 5 módulos cortos de formación (4 h), 4 conversaciones de 15 minutos con el garante y 9 respuestas de 5 minutos. Por eso el calendario completo se crea en el mes 1.</p>
+  <div class="reticula">
+    <div class="s4 gana"><h4>Lo que gana usted</h4><p>Practica, con método, dos hábitos que se notan en toda su agenda: preguntar antes de aconsejar y soltar el control. Se mide en una conducta suya: las horas semanales que dedica a temas operativos delegables.</p></div>
+    <div class="s4 gana"><h4>Lo que gana su directivo</h4><p>Dos conductas foco practicadas en escenarios de dificultad creciente, una red de desarrollo más allá de usted y, al final, la capacidad de conducir su propio desarrollo. No se promete ascenso ni sucesión.</p></div>
+    <div class="s4 gana"><h4>Lo que gana la empresa</h4><p>Un modelo de desarrollo directivo probado en casa, con datos propios, antes de extenderlo. En el mes 12, un informe de una página dice qué funcionó, qué costó y qué ajustar.</p></div>
+  </div>
+  <h3 class="h-reglas">Las cinco reglas de oro</h3>
+  <ol class="reglas">
+    <li><b>Él pone la agenda; usted pregunta dos veces antes de aconsejar.</b> En los primeros meses, el jefe con mucho poder tiende a decidir por el otro.</li>
+    <li><b>Ningún encuentro termina sin un plan si-entonces escrito por él.</b> “Si pasa X, entonces haré Y, el día Z.”</li>
+    <li><b>Lo que oye aquí nunca entra en evaluación, compensación ni sucesión.</b> Lo vigila un garante fuera de la línea, no su buena fe.</li>
+    <li><b>La sesión se mueve; no se cancela.</b> Ventana de 10 días hábiles, 30 minutos en semana roja, virtual válida.</li>
+    <li><b>Desde el mes 9, suelte el control sin alejarse.</b> Él conduce; usted pregunta más, aconseja menos y sostiene la cadencia hasta el cierre.</li>
+  </ol>
+</section>
+
+<section class="pag">
+  <div class="cornisa"><b>03</b> Por qué funciona</div>
+  <h2 class="titular titular--md">La mentoría ayuda poco a la carrera y mucho a la relación: su forma decide</h2>
+  <div class="reticula">
+    <div class="s7">
+      <ul class="hallazgos">
+        <li><b>Poco en lo objetivo.</b> Los efectos sobre salario y ascensos son pequeños o inestables (Allen et al., 2004), y la mentoría no es patrocinio (Ibarra et al., 2010).</li>
+        <li><b>Más en lo actitudinal.</b> Compromiso, satisfacción y menor intención de irse: un efecto global mediano sobre la intención de rotación (Choi et al., 2023).</li>
+        <li><b>El diseño decide.</b> Los protegidos de mentoría formal no se diferenciaron de quienes no tuvieron mentor en estudios clásicos (Ragins y Cotton, 1999); programas con formación, duración definida y objetivos sí mostraron efectos (Crystello Junior, 2024).</li>
+      </ul>
+    </div>
+    <div class="s5">
+      <div class="cifra-heroe"><span class="ch-num">.54</span><span class="ch-unidad">calidad de la relación</span><p class="ch-texto">El correlato más fuerte del capital social del mentorado (ρ = .54).</p><p class="ch-fuente">Eby et al., 2013 · N1, meta-análisis</p></div>
+      <div class="cifra-heroe cifra-heroe--sm"><span class="ch-num">0,414</span><span class="ch-unidad">sobre la intención de irse</span><p class="ch-fuente">Choi et al., 2023 · N1, meta-análisis</p></div>
+    </div>
+  </div>
+  <div class="mecanismos">
+    <div><b>d = 0,65</b><p>Los planes si-entonces mejoraron el logro de metas.</p><small>Gollwitzer y Sheeran, 2006 · N1</small></div>
+    <div><b>d = 0,34</b><p>Fijar metas de conducta tiene un efecto pequeño y positivo.</p><small>Epton et al., 2017 · N1</small></div>
+    <div><b>d = 0,41</b><p>La retroalimentación ayuda en promedio, pero más de un tercio de las veces empeora cuando apunta a la persona.</p><small>Kluger y DeNisi, 1996 · N1</small></div>
+    <div><b>g = 0,74</b><p>El coaching mostró su efecto más alto en autorregulación dirigida a metas.</p><small>Theeboom et al., 2014 · N1, comparador</small></div>
+  </div>
+  <h3 class="h-12">Por qué doce meses: ningún estudio prueba que 12 rindan más que 6</h3>
+  <div class="cuatro-mini">
+    <div><span>1</span><h4>Lo que se pierde es la continuidad</h4><p>Los efectos se desvanecieron cuando se disolvieron las parejas (Brooks et al., 2018, por analogía).</p></div>
+    <div><span>2</span><h4>La frecuencia se asocia con el apoyo</h4><p>Apoyo psicosocial y frecuencia de interacción, ρ = .25 (Eby et al., 2013).</p></div>
+    <div><span>3</span><h4>Hay programas de un año con comparación</h4><p>Mentoría interna de 12 meses (Crystello Junior, 2024); grupos de pares durante un año (Cai y Szeidl, 2017).</p></div>
+    <div><span>4</span><h4>La conducta necesita tiempo</h4><p>El modelado conductual se sostiene con práctica sobre escenarios propios (Taylor et al., 2005).</p></div>
+  </div>
+  <p class="nota">N1: meta-análisis. Las cuatro cifras de la franja vienen de fuera de la mentoría y se trasladan a cada encuentro. Ningún estudio observa a una CEO que mentorea a su directivo; la duración de 12 meses es <span class="crit">criterio Inside</span>.</p>
+</section>
+
+<section class="pag">
+  <div class="cornisa"><b>04</b> El modelo en una imagen</div>
+  <h2 class="titular titular--md">Cuatro fases, siete principios y cinco papeles que protegen a su directivo</h2>
+  <div class="fig-ancha"><svg viewBox="0 0 672 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Las cuatro fases del año"><rect x="1.0" y="0" width="54.0" height="60" rx="4" fill="#1A2E6E"/><text x="28.0" y="35" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="10" fill="#fff">Insight</text><text x="28.0" y="76" text-anchor="middle" font-family="Inter" font-size="8" fill="#1d2233">preparar</text><text x="28.0" y="87" text-anchor="middle" font-family="Inter" font-size="8" fill="#1d2233">y conocer</text><rect x="57.0" y="0" width="54.0" height="60" rx="4" fill="#0F8E7C"/><text x="84.0" y="35" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="10" fill="#fff">Structure</text><text x="84.0" y="76" text-anchor="middle" font-family="Inter" font-size="8" fill="#1d2233">acordar</text><text x="84.0" y="87" text-anchor="middle" font-family="Inter" font-size="8" fill="#1d2233">el foco</text><rect x="113.0" y="0" width="502.0" height="60" rx="4" fill="#C4580A"/><text x="125.0" y="27" font-family="Poppins" font-weight="800" font-size="17" fill="#fff">Develop</text><text x="125.0" y="46" font-family="Inter" font-size="9" fill="#fff">practicar y transferir: intensiva · consolidación · transferencia · autonomía</text><rect x="617.0" y="0" width="54.0" height="60" rx="4" fill="#101A3F"/><text x="644.0" y="35" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="10" fill="#fff">Evaluate</text><text x="644.0" y="76" text-anchor="middle" font-family="Inter" font-size="8" fill="#1d2233">cerrar</text><text x="644.0" y="87" text-anchor="middle" font-family="Inter" font-size="8" fill="#1d2233">y decidir</text><text x="28.0" y="108" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="9" fill="#5d6278">1</text><text x="84.0" y="108" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="9" fill="#5d6278">2</text><text x="140.0" y="108" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="9" fill="#5d6278">3</text><text x="196.0" y="108" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="9" fill="#5d6278">4</text><text x="252.0" y="108" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="9" fill="#5d6278">5</text><text x="308.0" y="108" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="9" fill="#5d6278">6</text><text x="364.0" y="108" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="9" fill="#5d6278">7</text><text x="420.0" y="108" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="9" fill="#5d6278">8</text><text x="476.0" y="108" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="9" fill="#5d6278">9</text><text x="532.0" y="108" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="9" fill="#5d6278">10</text><text x="588.0" y="108" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="9" fill="#5d6278">11</text><text x="644.0" y="108" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="9" fill="#5d6278">12</text><circle cx="140.0" cy="70" r="4" fill="#C4580A"/><circle cx="308.0" cy="70" r="4" fill="#C4580A"/><circle cx="476.0" cy="70" r="4" fill="#C4580A"/><text x="149.0" y="73" font-family="Inter" font-size="7.8" fill="#1d2233">revisiones de los meses 3, 6 y 9</text></svg></div>
+  <div class="principios principios--7"><div><span>P1</span><h4>Intensidad al inicio, continuidad todo el año</h4><p>Quincenal mientras se construye, mensual mientras se practica; al final él toma el control.</p></div><div><span>P2</span><h4>Su tiempo es restricción dura</h4><p>Calendario de 12 meses, virtual válida, modo crisis y versión compacta.</p></div><div><span>P3</span><h4>Una sola díada, sin heredero implícito</h4><p>La elección se explica, la sucesión no se toca y el resto del equipo tiene ruta con fecha.</p></div><div><span>P4</span><h4>Desarrollar y evaluar van por carriles separados</h4><p>No comparten espacio, documento ni información; lo vigila un garante.</p></div><div><span>P5</span><h4>La voz del directivo se diseña</h4><p>Sin anonimato fingido: tres grados de protección.</p></div><div><span>P6</span><h4>Cada sesión termina en una conducta practicada</h4><p>Y usted también practica la suya, con una formación corta.</p></div><div><span>P7</span><h4>Se mide para aprender, no para probar</h4><p>Con una díada, el primer uso es un estudio de caso de factibilidad.</p></div>
+    <div class="pr-nota"><p>Insight: condiciones y línea base. Structure: dos conductas foco. Develop: practicar y transferir. Evaluate: medir y cerrar.</p></div>
+  </div>
+  <h3>Cinco papeles: ninguno de los que protegen a su directivo depende de usted</h3>
+  <div class="roles roles--mini"><div class="rol rol--nar"><h4>Usted, CEO mentora</h4><p>Conduce con la estructura fija, protege el tiempo, hace 5 módulos (4 h).</p></div><div class="rol rol--noche"><h4>Su directivo</h4><p>Pone la agenda, escribe sus planes, es dueño de su hoja y de sus datos.</p></div><div class="rol rol--teal"><h4>Segundo desarrollador</h4><p>Par o mentor que él escoge; alternativa a usted si él la prefiere.</p></div><div class="rol rol--teal"><h4>Garante</h4><p>Fuera de la línea y sin voto en su evaluación. Escucha cada trimestre. Unas 4 h al año.</p></div><div class="rol rol--gris"><h4>Custodio logístico</h4><p>Agenda y recordatorios, 30 min al mes. Nunca ve contenido.</p></div></div>
+  <div class="doble-rol">
+    <div class="dr-cab"><p class="kicker">Jefa y mentora a la vez</p><h4>Las reglas del doble rol nunca se suspenden, ni en crisis</h4>
+      <p>Concentrar jefe, coach y mentor en una persona puede volver negativo el efecto (Woo, 2017): es el riesgo principal. Cómo separarlos es <span class="crit">criterio Inside</span>.</p></div>
+    <ol>
+      <li><b>Lo que oye no se usa.</b> Nunca entra en evaluación, compensación ni sucesión.</li>
+      <li><b>La hoja es de él.</b> Usted no guarda notas de contenido; solo fechas.</li>
+      <li><b>Semáforo de temas.</b> Verde se trabaja; amarillo pasa a gestión solo con fuente de gestión previa; rojo, fuera.</li>
+      <li><b>Si no hay acuerdo,</b> el tema sigue en verde y el garante decide en dos semanas.</li>
+      <li><b>Salida sin costo.</b> En los meses 3 y 6 él elige ante el garante: seguir, pasar a su segundo desarrollador o pausar.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pag">
+  <div class="cornisa"><b>05</b> El año en una línea</div>
+  <h2 class="titular titular--md">Notas apretadas al inicio, espaciadas al final: el año cabe en una línea</h2>
+  <div class="cadencia">
+    <div><b>6</b><span>quincenales</span><p>meses 1 a 3</p></div>
+    <div><b>9</b><span>mensuales</span><p>meses 4 a 12, con una línea asincrónica a mitad de mes</p></div>
+    <div><b>4</b><span>de 90 minutos</span><p>revisiones en los meses 3, 6 y 9; cierre en el 12</p></div>
+    <div><b>45′</b><span>en el mes 15</span><p>seguimiento: qué se sostuvo sin la estructura</p></div>
+  </div>
+  <div class="fig-ancha tl-wrap"><svg viewBox="0 0 672 392" xmlns="http://www.w3.org/2000/svg" class="tl" role="img" aria-label="Línea de tiempo del año de mentoría"><rect x="35.0" y="20" width="42.460431654676256" height="22" rx="3" fill="#1A2E6E"/><text x="56.23021582733813" y="35" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="7.2" fill="#fff">Insight</text><rect x="79.46043165467626" y="20" width="42.460431654676256" height="22" rx="3" fill="#0F8E7C"/><text x="100.69064748201438" y="35" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="7.2" fill="#fff">Structure</text><rect x="123.92086330935251" y="20" width="398.14388489208625" height="22" rx="3" fill="#C4580A"/><text x="322.99280575539564" y="35" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="10" fill="#fff">Develop</text><rect x="524.0647482014388" y="20" width="42.46043165467631" height="22" rx="3" fill="#101A3F"/><text x="545.2949640287769" y="35" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="7.2" fill="#fff">Evaluate</text><rect x="607.5395683453237" y="20" width="44.46043165467631" height="22" rx="3" fill="none" stroke="#101A3F" stroke-dasharray="3 3"/><text x="629.7697841726618" y="35" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="9" fill="#101A3F">Seguir</text><line x1="123.92086330935251" y1="52" x2="166.38129496402877" y2="52" stroke="#C4580A" stroke-width="1.2"/><line x1="123.92086330935251" y1="48" x2="123.92086330935251" y2="56" stroke="#C4580A" stroke-width="1.2"/><line x1="166.38129496402877" y1="48" x2="166.38129496402877" y2="56" stroke="#C4580A" stroke-width="1.2"/><text x="145.15107913669064" y="68" text-anchor="middle" font-family="Inter" font-weight="500" font-size="8.6" fill="#1d2233">intensiva</text><line x1="168.38129496402877" y1="52" x2="299.76258992805754" y2="52" stroke="#C4580A" stroke-width="1.2"/><line x1="168.38129496402877" y1="48" x2="168.38129496402877" y2="56" stroke="#C4580A" stroke-width="1.2"/><line x1="299.76258992805754" y1="48" x2="299.76258992805754" y2="56" stroke="#C4580A" stroke-width="1.2"/><text x="234.07194244604315" y="68" text-anchor="middle" font-family="Inter" font-weight="500" font-size="8.6" fill="#1d2233">consolidación</text><line x1="301.76258992805754" y1="52" x2="433.1438848920863" y2="52" stroke="#C4580A" stroke-width="1.2"/><line x1="301.76258992805754" y1="48" x2="301.76258992805754" y2="56" stroke="#C4580A" stroke-width="1.2"/><line x1="433.1438848920863" y1="48" x2="433.1438848920863" y2="56" stroke="#C4580A" stroke-width="1.2"/><text x="367.4532374100719" y="68" text-anchor="middle" font-family="Inter" font-weight="500" font-size="8.6" fill="#1d2233">transferencia</text><line x1="435.1438848920863" y1="52" x2="522.0647482014388" y2="52" stroke="#C4580A" stroke-width="1.2"/><line x1="435.1438848920863" y1="48" x2="435.1438848920863" y2="56" stroke="#C4580A" stroke-width="1.2"/><line x1="522.0647482014388" y1="48" x2="522.0647482014388" y2="56" stroke="#C4580A" stroke-width="1.2"/><text x="478.60431654676256" y="68" text-anchor="middle" font-family="Inter" font-weight="500" font-size="8.6" fill="#1d2233">autonomía</text><rect x="34.0" y="92" width="133.38129496402877" height="150" fill="#F27405" fill-opacity=".08"/><text x="100.69064748201438" y="106" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9" fill="#C4580A" letter-spacing=".6">QUINCENAL · 6 SESIONES</text><text x="367.4532374100719" y="106" text-anchor="middle" font-family="Inter" font-weight="700" font-size="9" fill="#5d6278" letter-spacing=".6">MENSUAL · 9 SESIONES + UNA LÍNEA ASINCRÓNICA A MITAD DE MES</text><line x1="34" y1="154" x2="567.5251798561151" y2="154" stroke="#101A3F" stroke-opacity=".13"/><line x1="34" y1="162" x2="567.5251798561151" y2="162" stroke="#101A3F" stroke-opacity=".13"/><line x1="34" y1="170" x2="567.5251798561151" y2="170" stroke="#101A3F" stroke-opacity=".13"/><line x1="34" y1="178" x2="567.5251798561151" y2="178" stroke="#101A3F" stroke-opacity=".13"/><line x1="34" y1="186" x2="567.5251798561151" y2="186" stroke="#101A3F" stroke-opacity=".13"/><line x1="571.5251798561151" y1="170" x2="620.7697841726618" y2="170" stroke="#101A3F" stroke-opacity=".35" stroke-dasharray="2 4"/><line x1="34.0" y1="140" x2="34.0" y2="200" stroke="#101A3F" stroke-opacity=".22"/><line x1="78.46043165467626" y1="140" x2="78.46043165467626" y2="200" stroke="#101A3F" stroke-opacity=".22"/><line x1="122.92086330935251" y1="140" x2="122.92086330935251" y2="200" stroke="#101A3F" stroke-opacity=".22"/><line x1="167.38129496402877" y1="140" x2="167.38129496402877" y2="200" stroke="#101A3F" stroke-opacity=".22"/><line x1="211.84172661870502" y1="140" x2="211.84172661870502" y2="200" stroke="#101A3F" stroke-opacity=".22"/><line x1="256.3021582733813" y1="140" x2="256.3021582733813" y2="200" stroke="#101A3F" stroke-opacity=".22"/><line x1="300.76258992805754" y1="140" x2="300.76258992805754" y2="200" stroke="#101A3F" stroke-opacity=".22"/><line x1="345.2230215827338" y1="140" x2="345.2230215827338" y2="200" stroke="#101A3F" stroke-opacity=".22"/><line x1="389.68345323741005" y1="140" x2="389.68345323741005" y2="200" stroke="#101A3F" stroke-opacity=".22"/><line x1="434.1438848920863" y1="140" x2="434.1438848920863" y2="200" stroke="#101A3F" stroke-opacity=".22"/><line x1="478.60431654676256" y1="140" x2="478.60431654676256" y2="200" stroke="#101A3F" stroke-opacity=".22"/><line x1="523.0647482014388" y1="140" x2="523.0647482014388" y2="200" stroke="#101A3F" stroke-opacity=".22"/><line x1="567.5251798561151" y1="140" x2="567.5251798561151" y2="200" stroke="#101A3F" stroke-opacity=".22"/><text x="56.23021582733813" y="222" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#101A3F">1</text><text x="100.69064748201438" y="222" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#101A3F">2</text><text x="145.15107913669064" y="222" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#101A3F">3</text><text x="189.6115107913669" y="222" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#101A3F">4</text><text x="234.07194244604315" y="222" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#101A3F">5</text><text x="278.5323741007194" y="222" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#101A3F">6</text><text x="322.9928057553957" y="222" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#101A3F">7</text><text x="367.4532374100719" y="222" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#101A3F">8</text><text x="411.9136690647482" y="222" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#101A3F">9</text><text x="456.3741007194244" y="222" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#101A3F">10</text><text x="500.8345323741007" y="222" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#101A3F">11</text><text x="545.2949640287769" y="222" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#101A3F">12</text><text x="629.7697841726618" y="222" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="13" fill="#101A3F">15</text><text x="30" y="222" text-anchor="end" font-family="Inter" font-size="7.5" fill="#5d6278">mes</text><circle cx="202.06043165467625" cy="170" r="2.6" fill="#101A3F" fill-opacity=".55"/><circle cx="246.5208633093525" cy="170" r="2.6" fill="#101A3F" fill-opacity=".55"/><circle cx="290.9812949640288" cy="170" r="2.6" fill="#101A3F" fill-opacity=".55"/><circle cx="335.44172661870505" cy="170" r="2.6" fill="#101A3F" fill-opacity=".55"/><circle cx="379.9021582733813" cy="170" r="2.6" fill="#101A3F" fill-opacity=".55"/><circle cx="424.3625899280575" cy="170" r="2.6" fill="#101A3F" fill-opacity=".55"/><circle cx="468.82302158273376" cy="170" r="2.6" fill="#101A3F" fill-opacity=".55"/><circle cx="513.28345323741" cy="170" r="2.6" fill="#101A3F" fill-opacity=".55"/><circle cx="557.7438848920863" cy="170" r="2.6" fill="#101A3F" fill-opacity=".55"/><circle cx="46.448920863309354" cy="170" r="7" fill="#F27405"/><text x="46.448920863309354" y="150" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S1</text><circle cx="66.0115107913669" cy="170" r="7" fill="#F27405"/><text x="66.0115107913669" y="150" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S2</text><circle cx="90.90935251798561" cy="170" r="7" fill="#F27405"/><text x="90.90935251798561" y="150" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S3</text><circle cx="110.47194244604316" cy="170" r="7" fill="#F27405"/><text x="110.47194244604316" y="150" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S4</text><circle cx="135.36978417266187" cy="170" r="7" fill="#F27405"/><text x="135.36978417266187" y="150" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S5</text><circle cx="154.93237410071941" cy="170" r="13" fill="#fff" stroke="#101A3F" stroke-width="2"/><circle cx="154.93237410071941" cy="170" r="8.5" fill="#F27405"/><text x="154.93237410071941" y="149" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S6</text><circle cx="182.94244604316546" cy="170" r="7" fill="#F27405"/><text x="182.94244604316546" y="150" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S7</text><circle cx="227.4028776978417" cy="170" r="7" fill="#F27405"/><text x="227.4028776978417" y="150" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S8</text><circle cx="271.86330935251794" cy="170" r="13" fill="#fff" stroke="#101A3F" stroke-width="2"/><circle cx="271.86330935251794" cy="170" r="8.5" fill="#F27405"/><text x="271.86330935251794" y="149" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S9</text><circle cx="316.3237410071942" cy="170" r="7" fill="#F27405"/><text x="316.3237410071942" y="150" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S10</text><circle cx="360.78417266187046" cy="170" r="7" fill="#F27405"/><text x="360.78417266187046" y="150" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S11</text><circle cx="405.2446043165467" cy="170" r="13" fill="#fff" stroke="#101A3F" stroke-width="2"/><circle cx="405.2446043165467" cy="170" r="8.5" fill="#F27405"/><text x="405.2446043165467" y="149" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S12</text><circle cx="449.70503597122297" cy="170" r="7" fill="#F27405"/><text x="449.70503597122297" y="150" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S13</text><circle cx="494.1654676258992" cy="170" r="7" fill="#F27405"/><text x="494.1654676258992" y="150" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S14</text><circle cx="538.6258992805755" cy="170" r="13" fill="#fff" stroke="#101A3F" stroke-width="2"/><circle cx="538.6258992805755" cy="170" r="8.5" fill="#F27405"/><text x="538.6258992805755" y="149" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">S15</text><circle cx="629.7697841726618" cy="170" r="7" fill="#fff" stroke="#F27405" stroke-width="2.4"/><text x="629.7697841726618" y="150" text-anchor="middle" font-family="Inter" font-weight="600" font-size="7.6" fill="#1d2233">45′</text><text x="34" y="248" font-family="Inter" font-weight="700" font-size="7.6" fill="#5d6278" letter-spacing=".6">GARANTE CON ÉL (20′) Y CON USTED (15′)</text><rect x="149.93237410071941" y="257" width="10" height="10" transform="rotate(45 154.93237410071941 262)" fill="#0F8E7C"/><text x="164.93237410071941" y="265.5" font-family="Inter" font-size="7.6" fill="#1d2233">elección 1</text><rect x="266.86330935251794" y="257" width="10" height="10" transform="rotate(45 271.86330935251794 262)" fill="#0F8E7C"/><text x="281.86330935251794" y="265.5" font-family="Inter" font-size="7.6" fill="#1d2233">elección 2</text><rect x="400.2446043165467" y="257" width="10" height="10" transform="rotate(45 405.2446043165467 262)" fill="#0F8E7C"/><text x="415.2446043165467" y="265.5" font-family="Inter" font-size="7.6" fill="#1d2233">confirma</text><rect x="533.6258992805755" y="257" width="10" height="10" transform="rotate(45 538.6258992805755 262)" fill="#0F8E7C"/><text x="548.6258992805755" y="265.5" font-family="Inter" font-size="7.6" fill="#1d2233">confirma</text><text x="34" y="282" font-family="Inter" font-weight="700" font-size="7.6" fill="#5d6278" letter-spacing=".6">MEDICIÓN (INSTRUMENTO DE 15′ Y OBSERVADORES)</text><rect x="34.83525179856115" y="294" width="9" height="9" fill="#1A2E6E"/><text x="48.33525179856115" y="302" text-anchor="start" font-family="Inter" font-size="7.6" fill="#1d2233">línea base</text><rect x="267.36330935251794" y="294" width="9" height="9" fill="#1A2E6E"/><text x="280.86330935251794" y="302" text-anchor="start" font-family="Inter" font-size="7.6" fill="#1d2233">mitad</text><rect x="534.1258992805755" y="294" width="9" height="9" fill="#1A2E6E"/><text x="530.6258992805755" y="302" text-anchor="end" font-family="Inter" font-size="7.6" fill="#1d2233">cierre</text><rect x="625.2697841726618" y="294" width="9" height="9" fill="#1A2E6E"/><text x="621.7697841726618" y="302" text-anchor="end" font-family="Inter" font-size="7.6" fill="#1d2233">seguimiento</text><text x="34" y="330" font-family="Inter" font-weight="700" font-size="7.6" fill="#5d6278" letter-spacing=".6">SU FORMACIÓN (5 MÓDULOS, 4 H)</text><rect x="35.223021582733814" y="338" width="27.565467625899277" height="9" rx="2" fill="#F9AA05"/><text x="36.223021582733814" y="358" font-family="Inter" font-size="7.4" fill="#1d2233">M1 · 2 h</text><rect x="86.35251798561151" y="338" width="15.116546762589929" height="9" rx="2" fill="#F9AA05"/><text x="87.35251798561151" y="358" font-family="Inter" font-size="7.4" fill="#1d2233">M2</text><rect x="104.13669064748201" y="338" width="15.116546762589929" height="9" rx="2" fill="#F9AA05"/><text x="105.13669064748201" y="358" font-family="Inter" font-size="7.4" fill="#1d2233">M4</text><rect x="130.81294964028777" y="338" width="15.116546762589929" height="9" rx="2" fill="#F9AA05"/><text x="131.81294964028777" y="358" font-family="Inter" font-size="7.4" fill="#1d2233">M3</text><rect x="259.7482014388489" y="338" width="15.116546762589929" height="9" rx="2" fill="#F9AA05"/><text x="260.7482014388489" y="358" font-family="Inter" font-size="7.4" fill="#1d2233">M5</text><text x="300.76258992805754" y="346" font-family="Inter" font-size="7.6" fill="#1d2233">Cascada opcional: se abre en el mes 6 y arranca entre los meses 7 y 9, si él lo decide ante el garante</text><line x1="300.76258992805754" y1="351" x2="434.1438848920863" y2="351" stroke="#0F8E7C" stroke-width="2" stroke-dasharray="4 3"/><circle cx="40" cy="380" r="6" fill="#F27405"/><text x="52" y="383" font-family="Inter" font-size="8.4" fill="#1d2233">Sesión de 60 min</text><circle cx="155.6" cy="380" r="10" fill="#fff" stroke="#101A3F" stroke-width="1.6"/><circle cx="155.6" cy="380" r="6.5" fill="#F27405"/><text x="169.6" y="383" font-family="Inter" font-size="8.4" fill="#1d2233">Revisión o cierre de 90 min</text><circle cx="321.79999999999995" cy="380" r="2.6" fill="#101A3F" fill-opacity=".55"/><text x="333.79999999999995" y="383" font-family="Inter" font-size="8.4" fill="#1d2233">Línea asincrónica (5 min)</text><circle cx="476.79999999999995" cy="380" r="6" fill="#fff" stroke="#F27405" stroke-width="2.2"/><text x="488.79999999999995" y="383" font-family="Inter" font-size="8.4" fill="#1d2233">Seguimiento de 45 min</text></svg></div>
+  <h3>Los escalones del año: la misma conducta, en escenarios cada vez más difíciles</h3>
+  <div class="fig-ancha"><svg viewBox="0 0 672 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Escalones del año por trimestre"><rect x="1.0" y="108" width="166.0" height="58" rx="3" fill="#F9AA05"/><text x="10.0" y="128" font-family="Poppins" font-weight="800" font-size="13" fill="#101A3F">Trimestre 1</text><text x="10.0" y="144" font-family="Inter" font-size="9" fill="#101A3F">Conducta 1 en el escenario más</text><text x="10.0" y="156" font-family="Inter" font-size="9" fill="#101A3F">fácil</text><rect x="169.0" y="74" width="166.0" height="92" rx="3" fill="#F27405"/><text x="178.0" y="94" font-family="Poppins" font-weight="800" font-size="13" fill="#fff">Trimestre 2</text><text x="178.0" y="110" font-family="Inter" font-size="9" fill="#fff">Conducta 1 en escenarios</text><text x="178.0" y="122" font-family="Inter" font-size="9" fill="#fff">difíciles y arranque de la</text><text x="178.0" y="134" font-family="Inter" font-size="9" fill="#fff">conducta 2</text><rect x="337.0" y="40" width="166.0" height="126" rx="3" fill="#C4580A"/><text x="346.0" y="60" font-family="Poppins" font-weight="800" font-size="13" fill="#fff">Trimestre 3</text><text x="346.0" y="76" font-family="Inter" font-size="9" fill="#fff">Ambas conductas en escenarios</text><text x="346.0" y="88" font-family="Inter" font-size="9" fill="#fff">de mayor alcance: junta,</text><text x="346.0" y="100" font-family="Inter" font-size="9" fill="#fff">cliente global, negociación,</text><text x="346.0" y="112" font-family="Inter" font-size="9" fill="#fff">crisis</text><rect x="505.0" y="6" width="166.0" height="160" rx="3" fill="#101A3F"/><text x="514.0" y="26" font-family="Poppins" font-weight="800" font-size="13" fill="#fff">Trimestre 4</text><text x="514.0" y="42" font-family="Inter" font-size="9" fill="#fff">Él conduce su propio</text><text x="514.0" y="54" font-family="Inter" font-size="9" fill="#fff">desarrollo; usted acompaña</text></svg></div>
+  <p class="nota">Si la agenda se rompe, la línea de tiempo se estira hasta 3 meses (el año puede durar hasta 15) en lugar de reiniciarse. Ninguna fuente compara cadencias quincenales con mensuales, ni 12 meses con 6: todo el patrón es <span class="crit">criterio Inside</span>.</p>
+</section>
+
+<section class="pag">
+  <div class="cornisa"><b>06</b> La conversación</div>
+  <h2 class="titular titular--md">Cada encuentro tiene la misma forma: cinco bloques y un plan al salir</h2>
+  <div class="reticula ciclo-wrap">
+    <div class="s5"><div class="ciclo-svg"><svg viewBox="0 0 330 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="La sesión de 60 minutos en cinco bloques"><path d="M167.0,25.0 A140,140 0 0 1 285.3,93.3 L244.0,117.9 A92,92 0 0 0 166.3,73.0 Z" fill="#101A3F" fill-opacity=".9"/><text x="223.0" y="62.5" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="17" fill="#fff">1</text><text x="223.0" y="75.5" text-anchor="middle" font-family="Inter" font-weight="600" font-size="8.5" fill="#fff">10′</text><path d="M287.2,96.7 A140,140 0 0 1 44.7,236.7 L86.0,212.1 A92,92 0 0 0 245.3,120.1 Z" fill="#F27405" fill-opacity=".9"/><text x="223.0" y="263.5" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="17" fill="#fff">2</text><text x="223.0" y="276.5" text-anchor="middle" font-family="Inter" font-weight="600" font-size="8.5" fill="#fff">30′</text><path d="M42.8,233.3 A140,140 0 0 1 42.8,96.7 L84.7,120.1 A92,92 0 0 0 84.7,209.9 Z" fill="#F9AA05" /><text x="49.0" y="163.0" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="17" fill="#101A3F">3</text><text x="49.0" y="176.0" text-anchor="middle" font-family="Inter" font-weight="600" font-size="8.5" fill="#101A3F">10′</text><path d="M44.7,93.3 A140,140 0 0 1 93.3,44.7 L117.9,86.0 A92,92 0 0 0 86.0,117.9 Z" fill="#0F8E7C" fill-opacity=".9"/><text x="83.0" y="81.0" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="13" fill="#fff">4</text><text x="83.0" y="94.0" text-anchor="middle" font-family="Inter" font-weight="600" font-size="8.5" fill="#fff">5′</text><path d="M96.7,42.8 A140,140 0 0 1 163.0,25.0 L163.7,73.0 A92,92 0 0 0 120.1,84.7 Z" fill="#1A2E6E" fill-opacity=".9"/><text x="135.0" y="51.0" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="13" fill="#fff">5</text><text x="135.0" y="64.0" text-anchor="middle" font-family="Inter" font-weight="600" font-size="8.5" fill="#fff">5′</text><text x="165" y="161" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="40" fill="#101A3F" letter-spacing="-1.5">60′</text><text x="165" y="181" text-anchor="middle" font-family="Inter" font-weight="500" font-size="9" fill="#5d6278">un plan al salir</text></svg></div>
+      <p class="nota">La forma fija le ahorra preparación: 10 minutos bastan. Lo que varía es el tema, que siempre trae él.</p></div>
+    <div class="s7">
+      <ol class="bloques"><li><span class="bl-n bl-1">1</span><div><h4>Marcador <em>10′</em></h4><p>Él cuenta si hizo su plan y qué aprendió. Desde el mes 9 lo conduce él.</p></div></li><li><span class="bl-n bl-2">2</span><div><h4>Tema del directivo <em>30′</em></h4><p>Usted hace al menos dos preguntas abiertas antes de cualquier consejo; si sirve, un caso propio en 3 minutos.</p></div></li><li><span class="bl-n bl-3">3</span><div><h4>Ensayo, opcional <em>10′</em></h4><p>Ensayan una conversación real próxima, solo si los dos quieren.</p></div></li><li><span class="bl-n bl-4">4</span><div><h4>Espacio de desacuerdo <em>5′</em></h4><p>Una pregunta del menú, la línea escrita “Lo que no te he dicho”, o “paso”, sin costo.</p></div></li><li><span class="bl-n bl-5">5</span><div><h4>Cierre <em>5′</em></h4><p>Él escribe su plan si-entonces; usted da retroalimentación sobre una conducta, nunca sobre la persona.</p></div></li></ol>
+    </div>
+  </div>
+  <div class="preguntas">
+    <div class="pq pq--abrir"><h4>Para abrir y entender</h4>
+      <p>“¿Qué opciones ves?”</p>
+      <p>Desde el mes 9: “Tú llevas el marcador hoy.” · “¿Qué te dirías tú?”</p></div>
+    <div class="pq pq--des"><h4>Para el desacuerdo</h4>
+      <p class="pq-sub">Meses 1 a 3, sobre el proceso</p>
+      <p>“¿Qué cambiarías de cómo hacemos estas sesiones?”</p>
+      <p class="pq-sub">Desde el mes 4, sobre sus decisiones</p>
+      <p>“¿Qué crees que yo no estoy viendo?”</p></div>
+    <div class="pq pq--cerrar"><h4>Para cerrar</h4>
+      <p>“En [situación], cuando hiciste [conducta], el efecto fue [impacto].”</p>
+      <p>Desde el mes 9: “¿Qué retroalimentación te das tú primero?”</p></div>
+  </div>
+  <figure class="cita-gigante cita-gigante--banda banda-10"><span class="cg-comilla">“</span><blockquote>Ante el desacuerdo: agradecer, preguntar más si él quiere, <em>no rebatir nunca</em> y, si algo cambia, contarlo después.</blockquote><figcaption>La respuesta de la mentora · en semana roja, la sesión baja a 30 minutos: 5 de marcador, 15 de tema, 10 de plan</figcaption></figure>
+  <figure class="cita-cuento cita-p6"><blockquote>Dos preguntas antes del consejo. Y después, el silencio que deja que el otro termine.</blockquote><figcaption>El café que se enfría · el cuento del modelo, capítulo 7: lo que quedó después de doce meses</figcaption></figure>
+
+</section>
+
+<section class="pag">
+  <div class="cornisa"><b>07</b> Mes a mes</div>
+  <h2 class="titular">Mes a mes: un foco, una pregunta y una señal de que avanza</h2>
+  <table class="tabla-mes">
+    <thead><tr><th>Mes</th><th>Fase y encuentro</th><th>Foco del mes</th><th>Pregunta del mes</th><th>Señal de avance</th></tr></thead>
+    <tbody><tr class="m-quin"><td class="t-n">1</td><td><b>Insight</b><small>S1 y S2 · 60′</small></td><td>Conocerlo: historia, aspiración y lo que otros ven</td><td class="t-pq">“¿Qué quieres poder hacer dentro de doce meses que hoy no haces?”</td><td>Línea base aplicada; calendario de 12 meses creado; hoja de la díada leída</td></tr><tr class="m-quin"><td class="t-n">2</td><td><b>Structure</b><small>S3 y S4 · 60′</small></td><td>Dos conductas foco, barreras y escalones</td><td class="t-pq">“Escribe tu plan: si pasa…, entonces vas a…”</td><td>Plan de desarrollo escrito por él; primer plan ejecutado o intentado</td></tr><tr class="m-quin"><td class="t-n">3</td><td><b>Práctica intensiva</b><small>S5 · 60′ y S6 · 90′</small></td><td>Conducta 1 en el escenario más fácil; primera revisión</td><td class="t-pq">“¿Qué cambiarías de cómo hacemos estas sesiones?”</td><td>Elección por defecto 1 ante el garante</td></tr><tr class="m-"><td class="t-n">4</td><td><b>Consolidación</b><small>S7 · 60′</small></td><td>Conducta 1 en escenarios más difíciles</td><td class="t-pq">“¿Qué decisión mía te está costando en tu área?”</td><td>Un uso de la conducta 1 en un escenario difícil</td></tr><tr class="m-"><td class="t-n">5</td><td><b>Consolidación</b><small>S8 · 60′</small></td><td>Arrancar la conducta 2; aprender por observación</td><td class="t-pq">“Te cuento algo que me pasó…” (solo si sirve)</td><td>Conducta 2 con su primer plan ejecutado</td></tr><tr class="m-rev"><td class="t-n">6</td><td><b>Revisión de mitad</b><small>S9 · 90′ + medición</small></td><td>Medir la mitad y renovar el acuerdo</td><td class="t-pq">“¿Qué crees que yo no estoy viendo?”</td><td>Elección 2; acuerdo renovado; él decide si abre la cascada</td></tr><tr class="m-"><td class="t-n">7</td><td><b>Transferencia</b><small>S10 · 60′</small></td><td>Escenarios de alto alcance: junta, cliente global, crisis</td><td class="t-pq">“¿Ensayamos la reunión del jueves?”</td><td>Primer uso de una conducta foco en alto alcance</td></tr><tr class="m-"><td class="t-n">8</td><td><b>Transferencia</b><small>S11 · 60′</small></td><td>Ampliar su red; carrera sin tocar sucesión</td><td class="t-pq">“¿Qué de tu carrera quieres trabajar aquí?”</td><td>Una relación de desarrollo nueva o reactivada</td></tr><tr class="m-rev"><td class="t-n">9</td><td><b>Revisión</b><small>S12 · 90′</small></td><td>Ver qué ya es hábito y pasarle la conducción</td><td class="t-pq">“Tú llevas el marcador hoy.”</td><td>Él conduce el marcador y el cierre de la revisión</td></tr><tr class="m-"><td class="t-n">10</td><td><b>Autonomía</b><small>S13 · 60′</small></td><td>Él conduce la sesión; usted acompaña</td><td class="t-pq">“¿Qué te dirías tú?”</td><td>Plan formulado sin preguntas guía suyas</td></tr><tr class="m-"><td class="t-n">11</td><td><b>Preparar el cierre</b><small>S14 · 60′</small></td><td>Cómo se sostiene lo ganado sin la estructura</td><td class="t-pq">“¿Qué retroalimentación te das tú primero?”</td><td>Plan de sostenimiento escrito</td></tr><tr class="m-rev"><td class="t-n">12</td><td><b>Evaluate</b><small>S15 · 90′ + medición</small></td><td>Medir, cerrar sin graduación y decidir qué sigue</td><td class="t-pq">“¿Qué se volvió hábito y qué sigue?”</td><td>Informe de una página; decisión sobre lo que sigue</td></tr><tr class="m-seg"><td class="t-n">15</td><td><b>Seguimiento</b><small>45′ + medición</small></td><td>Ver qué se sostuvo sin la estructura</td><td class="t-pq">“¿Qué se sostuvo, qué se cayó y qué necesita el entorno?”</td><td>Caídas identificadas, con un ajuste del entorno</td></tr></tbody>
+  </table>
+  <div class="leyenda-mes"><span class="lm lm-quin"></span>Fase quincenal (mínimo 5 de 6 sesiones) <span class="lm lm-rev"></span>Revisión o cierre de 90 minutos, con conversación del garante <span class="lm lm-seg"></span>Seguimiento</div>
+  <p class="nota">Meses 4 a 12, a mitad de mes, él envía una línea (“Plan: hecho / a medias / no. Obstáculo: … Ajuste: …”) y usted responde en 5 minutos con una pregunta o un reconocimiento. Desde el mes 9, el apoyo se retira: él conduce, usted pregunta más, aconseja menos y no se aleja.</p>
+</section>
+
+<section class="pag">
+  <div class="cornisa"><b>08</b> Cuando se complica</div>
+  <h2 class="titular titular--md">El modelo se estira antes de romperse: en semana roja se encoge, pero no se cae</h2>
+  <div class="crisis-reglas crisis-4">
+    <div><b>30′</b><p>Sesión compacta, virtual o por teléfono: marcador, tema y plan.</p></div>
+    <div><b>10</b><p>días hábiles para mover una sesión sin que cuente como cancelación.</p></div>
+    <div><b>2</b><p>pausas al año, de máximo 6 semanas cada una (10 en total).</p></div>
+    <div><b>15</b><p>meses como máximo: la línea se estira, no se reinicia.</p></div>
+  </div>
+  <div class="reticula">
+    <div class="s7">
+      <h3>Situaciones difíciles, en una línea</h3>
+      <dl class="dificiles-10">
+        <dt>Un tema de desempeño aparece en la sesión</dt><dd>Solo pasa a gestión si ya existe en una fuente de gestión previa. Nómbrela, pida acuerdo, trátelo en su reunión de gestión y vuelva solo a la parte de desarrollo.</dd>
+        <dt>Se abre una sucesión con él como candidato</dt><dd>La díada sigue; el garante informa a la junta y usted declara por escrito que no usa nada de la mentoría.</dd>
+        <dt>Él prefiere a su segundo desarrollador</dt><dd>Agradezca y no pregunte por qué. Es una opción del diseño, no un mensaje personal.</dd>
+        <dt>Aparece un tema clínico o legal</dt><dd>No es su rol: escuche, ofrezca los canales profesionales o formales y avísele antes. Si hay riesgo para la vida, ruta de emergencia de inmediato.</dd>
+        <dt>El resto del comité pregunta “¿por qué él?”</dt><dd>Qué es, qué no es, cómo se eligió (nunca por potencial) y qué sigue para los demás, con fecha.</dd>
+      </dl>
+      <figure class="cita-cuento cita-cuento--sm"><blockquote>“El entorno eres tú. En el comité me interrumpes. Delante de mi equipo.”</blockquote><figcaption>El café que se enfría · capítulo 5, mes 6</figcaption></figure>
+    </div>
+    <div class="s5">
+      <aside class="lateral lateral--noche minimos">
+        <p class="kicker">Mínimos no negociables</p>
+        <ol>
+          <li><b>12 de 15 sesiones</b>, de ellas 9 completas.</li>
+          <li><b>5 de 6</b> en la fase quincenal.</li>
+          <li><b>Revisiones de los meses 6 y 12</b> hechas; nunca compactas.</li>
+          <li>Ninguna brecha de más de <b>6 semanas</b>.</li>
+          <li>Línea base, mitad y cierre <b>medidos</b>.</li>
+        </ol>
+        <p class="lat-pie">Por debajo, el ciclo se declara pausado y se reanuda desde la fase en que iba. No es un fracaso de nadie.</p>
+      </aside>
+      <aside class="lateral lateral--alerta nunca">
+        <p class="kicker">Lo que nunca hace</p>
+        <ul>
+          <li>Usar lo que oye para evaluar, ascender, retirar o escoger sucesor.</li>
+          <li>Pasar a desempeño algo que él trajo como desarrollo.</li>
+          <li>Preguntar por qué declinó, cambió de mentor o pausó.</li>
+          <li>Insinuar algo sobre cargos.</li>
+          <li>Pedirle que mentoree a su equipo: la cascada la decide él.</li>
+        </ul>
+      </aside>
+      <div class="compacta-mini"><b>2,05</b><p><strong>Versión compacta:</strong> mensual desde el mes 1, 12 sesiones (8 de 60 y 4 de 90 min), unas 2,05 h/mes y 24,6 h al año. Se elige en el mes 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pag">
+  <div class="cornisa"><b>09</b> Medir y cerrar</div>
+  <h2 class="titular titular--md">Sin prueba de causa posible: se mide para aprender y se cierra sin aplausos</h2>
+  <div class="momentos">
+    <div><b>1</b><span>Línea base</span><p>antes de su formación</p></div>
+    <div><b>6</b><span>Mitad</span><p>instrumento y observadores</p></div>
+    <div><b>12</b><span>Cierre</span><p>informe de una página</p></div>
+    <div><b>15</b><span>Seguimiento</span><p>qué se sostuvo</p></div>
+  </div>
+  <table class="tabla-medicion tabla-med-10">
+    <thead><tr><th>Qué se mide</th><th>Cómo</th><th>Quién lo ve</th></tr></thead>
+    <tbody>
+      <tr><th>Proceso</th><td>Sesiones hechas, compactas y virtuales; mínimos cumplidos; módulos</td><td>Usted; a la junta, agregado</td></tr>
+      <tr><th>Su conducta como mentora</th><td>Rúbrica de 5 puntos, sí o no, y retroalimentación voluntaria de él</td><td>Solo usted</td></tr>
+      <tr><th>Conductas foco de él</th><td>Dos observadores que él escoge, escala de 1 a 5</td><td>Solo él; decide qué comparte</td></tr>
+      <tr><th>Relación, seguridad, autoeficacia, compromiso</th><td>Instrumento de 15 minutos, en su dispositivo</td><td>Solo él</td></tr>
+      <tr><th>Su agenda</th><td>Horas semanales en temas operativos que podría delegar</td><td>Usted; a la junta si quiere</td></tr>
+    </tbody>
+  </table>
+  <div class="reticula senal-10">
+    <div class="s5"><div class="cifra-heroe"><span class="ch-num">0,5</span><span class="ch-unidad">punto en la escala de 1 a 5</span><p class="ch-texto">La señal de cambio: medio punto entre la línea base y el cierre, sostenido en el mes 15 y visto por al menos una fuente externa. Es señal, no prueba. <span class="crit">criterio Inside</span></p></div></div>
+    <div class="s7">
+      <h3>Cierre del mes 12: sin graduación</h3>
+      <p>Usted reconoce en privado conductas, no rasgos, y cuenta qué cambió usted por lo que le dijeron en el año. Él revisa qué se volvió hábito. Se decide qué sigue: cierre, mantenimiento trimestral opcional o cascada. Los cambios de conducta de líderes se vieron sobre todo según sus subordinados (Larsson et al., 2016).</p>
+      <p class="nota">El informe de una página reporta proceso, su conducta y sus horas; los datos de él, solo con su consentimiento escrito. No aísla el efecto ni convierte beneficios en dinero.</p>
+    </div>
+  </div>
+  <div class="cascada-10">
+    <div class="cs-cab"><p class="kicker">La cascada · hipótesis</p><h4>Que él mentoree a otros es opcional desde el mes 7, y lo decide él, no usted</h4></div>
+    <div class="cs-c">
+      <p>Se abre en la revisión del mes 6 si el proceso va al día, no hay reclamos ante el garante, él lo quiere y su tiempo se reconoce como carga de trabajo: hasta <b>2 personas</b>, en versión compacta, unas <b>2,5 h/mes</b>. Un programa de 8 meses aumentó el sentido de trabajo significativo también en los subordinados de los mentorados (Farago, 2018, tesis): no se promete.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pag pag-cierre">
+  <div class="cornisa"><b>10</b> Su primera semana</div>
+  <h2 class="titular">Su primera semana: siete casillas antes de la primera conversación</h2>
+  <div class="reticula">
+    <div class="s7">
+      <ul class="check check-10">
+        <li><b>Defina al garante</b> (fuera de la línea, sin voto en la evaluación de él) y al <b>custodio</b>. Arranque de 30 minutos con los dos.</li>
+        <li><b>Firme la política de una página:</b> lo que se separa de la evaluación y la consecuencia si se incumple.</li>
+        <li><b>Elija versión:</b> completa (15 sesiones) o compacta (12).</li>
+        <li><b>El garante invita</b> a su directivo con tres opciones: con usted, con su segundo desarrollador o este año no. Usted conoce la respuesta, nunca los motivos.</li>
+        <li><b>Él responde la línea base</b> (15 minutos), antes de su formación.</li>
+        <li><b>Cree el calendario de 12 meses</b> con quien maneja su agenda: 15 sesiones, el mes 15 y las 4 conversaciones del garante, cruzadas con juntas, resultados y viajes.</li>
+        <li><b>Agende el módulo 1</b> (2 h, con un par de práctica), el <b>anuncio al comité</b> (15 min) y la <b>sesión 1</b>, presencial si coinciden.</li>
+      </ul>
+    </div>
+    <div class="s5">
+      <aside class="lateral lateral--alerta">
+        <p class="kicker">No inicie si…</p>
+        <ul>
+          <li>Una sucesión con él como candidato se decide en los próximos 3 meses.</li>
+          <li>Hay una reestructuración, venta o fusión que pueda afectar su cargo.</li>
+          <li>No hay garante fuera de la línea.</li>
+          <li>Hay un conflicto grave y abierto entre ustedes.</li>
+          <li>No puede reservar ni la versión compacta.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+  <div class="refs-10">
+    <p class="refs-cab"><b>Referencias clave (APA 7).</b> Tomadas de la matriz de evidencia de Inside (189 fuentes verificadas en resumen o metadatos). Lo marcado como criterio Inside es diseño propio que este primer uso pone a prueba. El cuento citado es ficción.</p>
+    <div class="referencias referencias-10"><p>Allen, T. D., Eby, L. T., Poteet, M. L., Lentz, E., &amp; Lima, L. (2004). Career benefits associated with mentoring for protégés: A meta-analysis. <i>Journal of Applied Psychology</i>, <i>89</i>(1), 127–136. <a href="https://doi.org/10.1037/0021-9010.89.1.127">https://doi.org/10.1037/0021-9010.89.1.127</a></p><p>Brooks, W., Donovan, K., &amp; Johnson, T. R. (2018). Mentors or Teachers? Microenterprise Training in Kenya. <i>American Economic Journal: Applied Economics</i>, <i>10</i>(4), 196–221. <a href="https://doi.org/10.1257/app.20170042">https://doi.org/10.1257/app.20170042</a></p><p>Cai, J., &amp; Szeidl, A. (2017). Interfirm Relationships and Business Performance. <i>The Quarterly Journal of Economics</i>, <i>133</i>(3), 1229–1282. <a href="https://doi.org/10.1093/qje/qjx049">https://doi.org/10.1093/qje/qjx049</a></p><p>Choi, J., Choi, J., &amp; Cho, D. (2023). A Meta-Analysis on Mentoring Functions and Turnover Intention. <i>Korean Society for Learning and Performance (KSLP)</i>, <i>25</i>(2), 99–128. <a href="https://doi.org/10.46260/kslp.25.2.4">https://doi.org/10.46260/kslp.25.2.4</a></p><p>Crystello Junior, J. F. (2024). O Programa de Mentoria para servidores no INSS: resultados em relação à produtividade. <a href="https://doi.org/10.29327/9786527208945.923676">https://doi.org/10.29327/9786527208945.923676</a></p><p>Eby, L. T. D. T., Allen, T. D., Hoffman, B. J., Baranik, L. E., Sauer, J. B., Baldwin, S., Morrison, M. A., Kinkade, K. M., Maher, C. P., Curtis, S., &amp; Evans, S. C. (2013). An interdisciplinary meta-analysis of the potential antecedents, correlates, and consequences of protégé perceptions of mentoring. <i>Psychological Bulletin</i>, <i>139</i>(2), 441–476. <a href="https://doi.org/10.1037/a0029279">https://doi.org/10.1037/a0029279</a></p><p>Epton, T., Currie, S., &amp; Armitage, C. J. (2017). Unique effects of setting goals on behavior change: Systematic review and meta-analysis. <i>Journal of Consulting and Clinical Psychology</i>, <i>85</i>(12), 1182–1198. <a href="https://doi.org/10.1037/ccp0000260">https://doi.org/10.1037/ccp0000260</a></p><p>Farago, P. (2018). <i>Caring for caregivers: Mentoring and its effects on affective and behavioral outcomes</i> [Tesis doctoral, Clemson University]. <a href="https://tigerprints.clemson.edu/cgi/viewcontent.cgi?article=3226&amp;context=all_dissertations">https://tigerprints.clemson.edu/cgi/viewcontent.cgi?article=3226&amp;context=all_dissertations</a></p><p>Gollwitzer, P. M., &amp; Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. <a href="https://doi.org/10.1016/s0065-2601(06)38002-1">https://doi.org/10.1016/s0065-2601(06)38002-1</a></p><p>Ibarra, H., Carter, N. M., &amp; Silva, C. (2010). Why men still get more promotions than women. <a href="https://hbr.org/2010/09/why-men-still-get-more-promotions-than-women">https://hbr.org/2010/09/why-men-still-get-more-promotions-than-women</a></p><p>Kluger, A. N., &amp; DeNisi, A. (1996). Effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory. <i>Psychological Bulletin</i>, <i>119</i>(2), 254–284. <a href="https://doi.org/10.1037/0033-2909.119.2.254">https://doi.org/10.1037/0033-2909.119.2.254</a></p><p>Larsson, G., Sandahl, C., Söderhjelm, T. M., Sjøvold, E., &amp; Zander, A. (2016). Leadership behavior changes following a theory-based leadership development intervention: A longitudinal study of subordinates’ and leaders’ evaluations. <a href="https://doi.org/10.1111/sjop.12337">https://doi.org/10.1111/sjop.12337</a></p><p>Ragins, B. R., &amp; Cotton, J. L. (1999). Mentor functions and outcomes: A comparison of men and women in formal and informal mentoring relationships. <i>Journal of Applied Psychology</i>, <i>84</i>(4), 529–550. <a href="https://doi.org/10.1037/0021-9010.84.4.529">https://doi.org/10.1037/0021-9010.84.4.529</a></p><p>Taylor, P. J., Russ-Eft, D. F., &amp; Chan, D. W. L. (2005). A meta-analytic review of behavior modeling training. <i>Journal of Applied Psychology</i>, <i>90</i>(4), 692–709. <a href="https://doi.org/10.1037/0021-9010.90.4.692">https://doi.org/10.1037/0021-9010.90.4.692</a></p><p>Theeboom, T., Beersma, B., &amp; Van Vianen, A. E. M. (2014). Does coaching work? A meta-analysis on the effects of coaching on individual level outcomes in an organizational context. <a href="https://doi.org/10.1080/17439760.2013.837499">https://doi.org/10.1080/17439760.2013.837499</a></p><p>Woo, H. (2017). Exploratory Study Examining the Joint Impacts of Mentoring and Managerial Coaching on Organizational Commitment. <i>Sustainability</i>, <i>9</i>(2), 181. <a href="https://doi.org/10.3390/su9020181">https://doi.org/10.3390/su9020181</a></p></div>
+  </div>
+  <div class="cierre-banda">
+    <img src="{{LOGO_BLANCO}}" alt="Inside Consulting">
+    <p class="lema">Hackeamos la cultura <em>desde adentro</em></p>
+    <p class="cb-t">Mentoría Desde Adentro · Modelo de desarrollo directivo del CEO</p>
+  </div>
+</section>
+</body>
+</html>
