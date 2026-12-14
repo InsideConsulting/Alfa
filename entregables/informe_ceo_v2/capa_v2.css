@@ -1,0 +1,361 @@
+/* ===== Informe CEO v2 · capa sobre base_dossier.css y capa_v1.css =====
+   Sistema: retícula de 12 columnas en caja de 7 in; titulares-conclusión Poppins 800;
+   exhibits numerados (Figura n) con fuente y nota; callouts; mucho blanco. */
+body{font-size:9.4pt;line-height:1.55}
+.pag{break-before:page;position:relative}
+.cornisa{margin-bottom:.2in}
+.cornisa b{color:var(--naranja-texto)}
+.titular{font-size:25pt;line-height:1.06;max-width:6.7in;margin-bottom:.12in}
+.titular--lg{font-size:30pt}
+.titular--sm{font-size:21pt}
+.entradilla{font-size:10.8pt;line-height:1.5;max-width:6.4in;margin-bottom:.16in}
+h3{font-size:11.5pt;margin:.18in 0 .07in}
+.cuerpo-texto p{font-size:9.3pt;line-height:1.58;max-width:6.4in}
+.nota{font-size:7.2pt;line-height:1.45;color:var(--gris)}
+.crit{font-size:6.2pt}
+
+/* ---------- Portada v2 ---------- */
+.portada-v2{background:var(--noche)}
+.portada-v2 .pe-partitura{position:absolute;left:0;right:0;top:2.2in;z-index:2}
+.portada-v2 .pe-partitura svg{width:100%;height:auto;display:block}
+.portada-v2 .pe-cuerpo{max-width:6.55in}
+.portada-v2 .pv-ante{font-family:"Inter";font-weight:500;font-size:10pt;line-height:1.4;color:var(--amarillo);margin:0 0 .16in;max-width:5.2in}
+.portada-v2 h1{font-size:43pt;line-height:1.0;letter-spacing:-.04em;margin:0 0 .24in}
+.portada-v2 .pv-sub{font-family:"Poppins";font-weight:500;font-size:15pt;line-height:1.3;color:#fff;margin:0 0 .32in;max-width:5.4in;border-left:3pt solid var(--naranja);padding-left:.18in}
+.portada-v2 .pv-modelo{font-size:8.6pt;font-weight:600;letter-spacing:.06em;color:#c9cde0;margin:0;padding-top:.14in;border-top:.6pt solid rgba(255,255,255,.28);max-width:5.4in}
+.portada-v2 .pv-modelo b{color:#fff;font-weight:700}
+
+/* ---------- Índice ---------- */
+.indice{list-style:none;padding:0;margin:.06in 0 0;border-top:2.5pt solid var(--noche)}
+.indice li.parte{display:grid;grid-template-columns:.5in 1fr .45in;align-items:baseline;padding:.1in 0 .04in;border-bottom:.6pt solid var(--linea)}
+.indice li.parte .ip-n{font-family:"Poppins";font-weight:800;font-size:15pt;color:var(--naranja-texto)}
+.indice li.parte .ip-t{font-family:"Poppins";font-weight:700;font-size:11.5pt;color:var(--noche)}
+.indice li.parte .ip-p{font-family:"Poppins";font-weight:700;font-size:10pt;text-align:right;color:var(--noche)}
+.indice li.sec{display:grid;grid-template-columns:.5in 1fr .45in;align-items:baseline;padding:.035in 0;border-bottom:.6pt dotted var(--linea);font-size:8.9pt;color:var(--tinta)}
+.indice li.sec .ip-p{text-align:right;font-weight:600;color:var(--gris)}
+.indice li.sec .ip-t small{color:var(--gris)}
+.lectura{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);margin-top:.22in}
+.lectura>div{background:var(--crema);padding:.12in .14in;border-top:2.5pt solid var(--teal)}
+.lectura h4{font-family:"Poppins";font-size:9.6pt;color:var(--noche);margin:0 0 .04in}
+.lectura p{font-size:8pt;line-height:1.45;margin:0}
+
+/* ---------- Hallazgos clave ---------- */
+.hallazgos-clave{list-style:none;padding:0;margin:.04in 0 0;counter-reset:h}
+.hallazgos-clave li{counter-increment:h;display:grid;grid-template-columns:.62in 1fr;column-gap:.12in;padding:.1in 0 .1in;border-top:.6pt solid var(--linea)}
+.hallazgos-clave li:first-child{border-top:2.5pt solid var(--noche)}
+.hallazgos-clave li::before{content:counter(h,decimal-leading-zero);font-family:"Poppins";font-weight:800;font-size:24pt;line-height:1;color:var(--naranja-texto);letter-spacing:-.03em}
+.hallazgos-clave h4{font-family:"Poppins";font-weight:700;font-size:11.6pt;line-height:1.22;color:var(--noche);margin:0 0 .04in}
+.hallazgos-clave p{font-size:8.5pt;line-height:1.45;margin:0;color:var(--tinta)}
+.hallazgos-clave p.hc-ev{font-size:7pt;color:var(--gris);margin-top:.03in}
+.limite{margin-top:.14in;background:var(--noche);color:#fff;padding:.14in .2in;display:grid;grid-template-columns:1.55in 1fr;gap:.2in;align-items:center}
+.limite h4{font-family:"Poppins";font-size:11pt;color:#fff;margin:0;line-height:1.2}
+.limite p{font-size:8.3pt;line-height:1.5;margin:0;color:#dfe2ee}
+
+/* ---------- Exhibits ---------- */
+.ex{margin:.14in 0 .1in;padding:0;break-inside:avoid}
+.ex-cab{display:flex;gap:.1in;align-items:baseline;border-top:2.5pt solid var(--noche);padding-top:.06in;margin-bottom:.1in}
+.ex-cab span{font-family:"Inter";font-weight:700;font-size:7.4pt;color:var(--naranja-texto);white-space:nowrap}
+.ex-cab b{font-family:"Poppins";font-weight:700;font-size:10.4pt;line-height:1.25;color:var(--noche)}
+.ex-pie{margin:.08in 0 0;padding-top:.05in;border-top:.6pt solid var(--linea);font-size:6.9pt;line-height:1.45;color:var(--gris)}
+.ex-pie b{color:var(--noche);font-weight:600}
+.ex svg{width:100%;height:auto;display:block}
+
+/* Figura 1 · qué es y qué no es */
+.vs{width:100%;border-collapse:separate;border-spacing:.06in 0;font-size:8pt;line-height:1.4;margin:0 -.06in}
+.vs th{text-align:left;font-family:"Poppins";font-weight:700;font-size:9.4pt;padding:.08in .1in;color:#fff;background:var(--gris);vertical-align:bottom}
+.vs th.vs-si{background:var(--naranja-texto)}
+.vs th small{display:block;font-family:"Inter";font-weight:500;font-size:7pt;opacity:.92}
+.vs th.vs-fila{background:none;color:var(--gris);font-family:"Inter";font-size:7pt;width:1.05in}
+.vs td{vertical-align:top;padding:.07in .1in;border-bottom:.6pt solid var(--linea);background:#fff}
+.vs td.vs-si{background:#fdf1e6;color:var(--noche);font-weight:500}
+.vs td.vs-k{font-family:"Poppins";font-weight:600;font-size:8pt;color:var(--noche);background:none;padding-left:0}
+.no-es{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);margin-top:.16in}
+.no-es>div{border-top:2.5pt solid var(--gris);padding-top:.06in}
+.no-es h4{font-family:"Poppins";font-size:10pt;margin:0 0 .04in;color:var(--noche)}
+.no-es p{font-size:8.3pt;line-height:1.45;margin:0}
+.no-es p.ej{margin-top:.05in;color:var(--navy);font-style:italic}
+
+/* Figura 2 · qué cambia */
+.cambia{display:grid;grid-template-columns:1fr;gap:0}
+.cm-fila{display:grid;grid-template-columns:2.05in 1.9in 1fr;gap:.14in;align-items:center;padding:.075in 0;border-bottom:.6pt solid var(--linea)}
+.cm-fila h4{font-family:"Poppins";font-size:9pt;margin:0;color:var(--noche);line-height:1.25}
+.cm-barra{height:.15in;background:#eceef3;border-radius:2px;position:relative}
+.cm-barra i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--teal)}
+.cm-barra i.medio{background:#3aa596}
+.cm-barra i.poco{background:#9aa0b4}
+.cm-fila p{font-size:8.2pt;line-height:1.38;margin:0}
+.cm-fila p b{color:var(--noche)}
+.cm-escala{display:grid;grid-template-columns:2.05in 1.9in 1fr;gap:.14in;font-size:6.8pt;color:var(--gris);padding-bottom:.03in}
+.cm-escala span{display:flex;justify-content:space-between}
+
+/* Diseño decide */
+.decide{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);margin-top:.06in}
+.decide>div{padding:.1in .12in;background:var(--crema)}
+.decide>div.mal{background:#f1f2f5}
+.decide h4{font-family:"Poppins";font-size:9.4pt;margin:0 0 .04in;color:var(--noche)}
+.decide p{font-size:8.1pt;line-height:1.45;margin:0}
+.decide .etq{display:inline-block;font-size:6.6pt;font-weight:700;padding:1px 6px;border-radius:2px;margin-bottom:.05in;color:#fff;background:var(--teal)}
+.decide .mal .etq{background:var(--gris)}
+
+/* Figura 3 · bucle */
+.bucle{display:grid;grid-template-columns:repeat(4,1fr);gap:.26in;position:relative}
+.bucle>div{position:relative;border-top:3pt solid var(--naranja);padding-top:.06in}
+.bucle>div:not(:last-child)::after{content:"";position:absolute;right:-.2in;top:-.075in;border-left:.11in solid var(--naranja);border-top:.07in solid transparent;border-bottom:.07in solid transparent}
+.bucle b{display:block;font-family:"Poppins";font-weight:800;font-size:15pt;color:var(--naranja-texto);line-height:1}
+.bucle h4{font-family:"Poppins";font-size:9.6pt;margin:.04in 0 .03in;color:var(--noche);line-height:1.2}
+.bucle p{font-size:8pt;line-height:1.42;margin:0}
+.bucle .ev-mini{display:block;margin-top:.05in;font-size:6.8pt;color:var(--gris);line-height:1.35}
+.vuelta{margin-top:.08in;font-size:7.6pt;color:var(--navy);display:flex;align-items:center;gap:.08in}
+.vuelta::before{content:"";flex:0 0 .9in;height:0;border-top:1.4pt dashed var(--naranja)}
+
+/* Figura 4 · por qué 12 meses */
+.doce{display:grid;grid-template-columns:repeat(4,1fr) .9in;gap:.08in;margin-top:.04in}
+.doce>div{padding:.09in .1in .1in;color:#fff}
+.doce>div:nth-child(1){background:var(--amarillo);color:var(--noche)}
+.doce>div:nth-child(2){background:var(--naranja-texto)}
+.doce>div:nth-child(3){background:var(--navy)}
+.doce>div:nth-child(4){background:var(--noche)}
+.doce>div:nth-child(5){background:#fff;color:var(--noche);border:1.2pt dashed var(--noche)}
+.doce small{display:block;font-size:6.8pt;font-weight:600;letter-spacing:.04em;opacity:.9}
+.doce h4{font-family:"Poppins";font-size:12pt;margin:.02in 0 .03in;color:inherit}
+.doce p{font-size:7.8pt;line-height:1.4;margin:0}
+
+/* Figura 5 · por qué una CEO */
+.ceo-2{display:grid;grid-template-columns:1fr 1fr;gap:.22in}
+.ceo-2 h4.col{font-family:"Poppins";font-size:10.4pt;margin:0 0 .04in;padding-bottom:.04in;border-bottom:2.5pt solid var(--teal);color:var(--noche)}
+.ceo-2 .riesgo h4.col{border-color:var(--naranja-texto)}
+.ceo-2 dl{margin:0}
+.ceo-2 dt{font-family:"Poppins";font-weight:600;font-size:9pt;color:var(--noche);margin-top:.08in;line-height:1.3}
+.ceo-2 dd{margin:.02in 0 0;font-size:8.1pt;line-height:1.45}
+.ceo-2 dd .ev{font-size:6.9pt}
+.ceo-2 dd.cura{margin-top:.03in;padding-left:.12in;border-left:2pt solid var(--teal);color:var(--navy)}
+.gana-ceo{display:grid;grid-template-columns:1.5in 1fr;gap:.2in;margin-top:.16in;padding:.14in .18in;background:var(--crema);border-left:3pt solid var(--naranja)}
+.gana-ceo h4{font-family:"Poppins";font-size:11pt;margin:0;color:var(--noche);line-height:1.2}
+.gana-ceo p{font-size:8.5pt;line-height:1.5;margin:0}
+
+/* Figura 6 · lo que el mundo ya probó */
+.probo{width:100%;border-collapse:collapse;font-size:7.9pt;line-height:1.4}
+.probo thead th{text-align:left;font-family:"Inter";font-weight:700;font-size:7pt;color:var(--gris);padding:0 .1in .05in 0;border-bottom:1.2pt solid var(--noche)}
+.probo td{vertical-align:top;padding:.075in .12in .075in 0;border-bottom:.6pt solid var(--linea)}
+.probo td.pr-n{width:.32in;font-family:"Poppins";font-weight:800;font-size:15pt;line-height:1;color:var(--naranja-texto)}
+.probo td.pr-t{width:1.55in}
+.probo td.pr-t h4{font-family:"Poppins";font-size:9.3pt;line-height:1.22;margin:0;color:var(--noche)}
+.probo td.pr-ev{width:2.35in}
+.probo td.pr-in{width:2.55in;background:#fdf1e6;padding-left:.1in;color:var(--noche)}
+.probo td.pr-in b{display:block;font-family:"Poppins";font-size:8pt;font-weight:700;color:var(--naranja-texto);margin-bottom:.02in}
+.probo .ev{font-size:6.8pt}
+
+/* Figura 7 · marco */
+.marco{display:grid;grid-template-columns:repeat(4,1fr);gap:.05in}
+.chev{position:relative;color:#fff;padding:.12in .3in .12in .22in;clip-path:polygon(0 0,calc(100% - .18in) 0,100% 50%,calc(100% - .18in) 100%,0 100%,.18in 50%);min-height:.9in}
+.chev:first-child{clip-path:polygon(0 0,calc(100% - .18in) 0,100% 50%,calc(100% - .18in) 100%,0 100%);padding-left:.14in}
+.chev small{display:block;font-size:6.8pt;font-weight:600;opacity:.88}
+.chev h4{font-family:"Poppins";font-weight:800;font-size:15pt;margin:.01in 0 0;color:#fff;line-height:1.05}
+.chev p{font-size:8.2pt;margin:.02in 0 0;color:#fff;font-weight:500}
+.chev.c1{background:var(--navy)} .chev.c2{background:var(--teal)} .chev.c3{background:var(--naranja-texto)} .chev.c4{background:var(--noche)}
+.marco-det{display:grid;grid-template-columns:repeat(4,1fr);gap:.05in;margin-top:.06in}
+.marco-det>div{padding:.06in .1in .08in .1in;border-left:.6pt solid var(--linea)}
+.marco-det h5{font-family:"Inter";font-weight:700;font-size:6.8pt;color:var(--gris);margin:.04in 0 .01in}
+.marco-det p{font-size:7.9pt;line-height:1.38;margin:0}
+.motor{margin-top:.12in;display:grid;grid-template-columns:1.55in 1fr;gap:.16in;align-items:center;background:var(--crema);padding:.12in .16in}
+.motor h4{font-family:"Poppins";font-size:10.2pt;margin:0;color:var(--noche);line-height:1.2}
+.motor-bl{display:flex;gap:.04in}
+.motor-bl span{flex:var(--m) 1 0;font-size:7.4pt;font-weight:600;color:#fff;padding:.07in .06in;line-height:1.2}
+.motor-bl span em{display:block;font-style:normal;font-weight:400;opacity:.9}
+.cimientos{margin-top:.1in;display:grid;grid-template-columns:repeat(7,1fr);gap:.04in}
+.cimientos>div{background:var(--noche);color:#fff;padding:.07in .07in .08in;font-size:7.4pt;line-height:1.28;font-weight:600}
+.cimientos>div b{display:block;font-family:"Poppins";font-weight:800;font-size:11pt;color:var(--amarillo);line-height:1}
+.cim-cab{display:flex;justify-content:space-between;margin-top:.1in;font-size:7pt;font-weight:700;color:var(--gris)}
+.protec{margin-top:.1in;display:grid;grid-template-columns:repeat(3,1fr);gap:.05in}
+.protec>div{border:1pt solid var(--teal);padding:.06in .1in;font-size:7.8pt;line-height:1.35}
+.protec b{display:block;font-family:"Poppins";font-size:8.4pt;color:#0b6e61}
+
+/* Principios */
+.princ{list-style:none;padding:0;margin:0;counter-reset:p}
+.princ li{counter-increment:p;display:grid;grid-template-columns:.46in 2.3in 1fr;column-gap:.14in;padding:.085in 0;border-top:.6pt solid var(--linea);align-items:start}
+.princ li:first-child{border-top:2.5pt solid var(--noche)}
+.princ li::before{content:counter(p);font-family:"Poppins";font-weight:800;font-size:22pt;line-height:1;color:var(--naranja-texto)}
+.princ h4{font-family:"Poppins";font-weight:700;font-size:11pt;line-height:1.2;margin:0;color:var(--noche)}
+.princ .para{font-size:8.6pt;line-height:1.45;margin:0}
+.princ .para b{display:block;font-size:6.9pt;color:#0b6e61;font-weight:700;margin-bottom:.01in}
+.princ .por{display:block;font-size:7pt;line-height:1.4;color:var(--gris);margin-top:.03in}
+
+/* Papeles */
+.papeles-svg svg{width:100%;height:auto;display:block}
+.pap{display:grid;grid-template-columns:repeat(5,1fr);gap:.07in;margin-top:.08in}
+.pap>div{border-top:3pt solid var(--gris);padding-top:.05in}
+.pap h4{font-family:"Poppins";font-size:8.8pt;line-height:1.2;margin:0 0 .03in;color:var(--noche)}
+.pap p{font-size:7.5pt;line-height:1.38;margin:0 0 .04in}
+.pap p.nunca{color:var(--naranja-texto);font-weight:600}
+.pap .p-us{border-color:var(--naranja)} .pap .p-el{border-color:var(--noche)} .pap .p-seg{border-color:var(--teal)}
+.pap .p-conf{border-color:var(--navy)} .pap .p-reg{border-color:var(--gris)}
+
+/* Doble rol */
+.doble{list-style:none;padding:0;margin:0;counter-reset:d}
+.doble li{counter-increment:d;display:grid;grid-template-columns:.4in 2.05in 1fr;column-gap:.12in;padding:.075in 0;border-top:.6pt solid var(--linea)}
+.doble li:first-child{border-top:2.5pt solid var(--noche)}
+.doble li::before{content:counter(d);font-family:"Poppins";font-weight:800;font-size:17pt;line-height:1;color:var(--naranja-texto)}
+.doble h4{font-family:"Poppins";font-size:9.6pt;line-height:1.25;margin:0;color:var(--noche)}
+.doble p{font-size:8.2pt;line-height:1.42;margin:0}
+.doble p.ej{margin-top:.03in;color:var(--navy)}
+.doble p.ej b{color:#0b6e61;font-weight:700}
+.semaforo{display:grid;grid-template-columns:repeat(3,1fr);gap:.07in}
+.semaforo>div{padding:.08in .11in .1in;border-top:5pt solid}
+.semaforo .verde{border-color:var(--teal);background:#e8f4f2}
+.semaforo .amar{border-color:var(--amarillo);background:#fef5e1}
+.semaforo .rojo{border-color:var(--naranja-texto);background:#fbece3}
+.semaforo h4{font-family:"Poppins";font-size:10pt;margin:0 0 .03in;color:var(--noche)}
+.semaforo p{font-size:7.9pt;line-height:1.4;margin:0 0 .04in}
+.semaforo p.ej{color:var(--navy);font-style:italic}
+
+/* Partes (aperturas) */
+.apertura .ap-num{font-size:250pt;top:.25in;left:.6in}
+.apertura .ap-texto{right:.9in;bottom:1.1in}
+.apertura h2{font-size:36pt;line-height:1.03}
+.ap-lista{list-style:none;padding:0;margin:.26in 0 0;border-top:.6pt solid rgba(255,255,255,.3)}
+.ap-lista li{display:grid;grid-template-columns:.45in 1fr;padding:.06in 0;border-bottom:.6pt solid rgba(255,255,255,.18);font-size:9.6pt;color:#dfe2ee}
+.ap-lista li b{font-family:"Poppins";color:var(--amarillo)}
+.apertura--crema .ap-lista{border-color:var(--linea)} .apertura--crema .ap-lista li{color:var(--navy);border-color:var(--linea)}
+.apertura--crema .ap-lista li b{color:var(--naranja-texto)}
+.apertura--teal .ap-lista li b{color:var(--noche)}
+.apertura .ap-pie img{height:15px}
+
+/* Cuando se complica */
+.si{width:100%;border-collapse:collapse;font-size:8pt;line-height:1.4}
+.si thead th{text-align:left;font-family:"Poppins";font-weight:700;font-size:8.4pt;color:#fff;background:var(--noche);padding:.06in .09in}
+.si thead th:nth-child(2){background:var(--navy)} .si thead th:nth-child(3){background:var(--naranja-texto)}
+.si td{vertical-align:top;padding:.065in .09in;border-bottom:.6pt solid var(--linea)}
+.si td:first-child{width:1.95in;font-family:"Poppins";font-weight:600;color:var(--noche);font-size:8.2pt}
+.si td:nth-child(2){width:2.35in}
+.si td:nth-child(3){color:var(--navy);font-family:"Poppins";font-weight:500;background:#fdf6ef;font-size:7.9pt}
+.si tr.grupo td{background:none;font-family:"Inter";font-weight:700;font-size:7pt;color:var(--naranja-texto);padding:.1in 0 .03in;border-bottom:1.2pt solid var(--noche)}
+.complica-pie{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);margin-top:.14in}
+.complica-pie .lateral{margin:0}
+
+/* Fichas de sesión */
+.guia-intro{display:grid;grid-template-columns:1fr 2.4in;gap:.2in;align-items:start}
+.ficha{border-top:2.5pt solid var(--noche);padding-top:.07in;margin-bottom:.15in;break-inside:avoid}
+.ficha.f90{border-top-color:var(--naranja)}
+.ficha.fseg{border-top-color:var(--teal)}
+.fi-cab{display:grid;grid-template-columns:.62in 1fr auto;column-gap:.12in;align-items:start}
+.fi-n{font-family:"Poppins";font-weight:800;font-size:23pt;line-height:.95;color:var(--noche);letter-spacing:-.03em}
+.f90 .fi-n{color:var(--naranja-texto)} .fseg .fi-n{color:#0b6e61;font-size:17pt}
+.fi-meta{font-size:7pt;font-weight:600;color:var(--gris);margin:0}
+.fi-cab h3{font-family:"Poppins";font-weight:700;font-size:10.6pt;line-height:1.22;margin:.01in 0 0;color:var(--noche)}
+.fi-barra{display:flex;gap:2px;width:1.7in;margin-top:.05in}
+.fi-barra span{height:.11in;flex:var(--m) 1 0;border-radius:1px}
+.fi-cuerpo{display:grid;grid-template-columns:3.55in 1fr;column-gap:.18in;margin-top:.06in}
+.fi-cuerpo h5,.fi-pie h5{font-family:"Inter";font-weight:700;font-size:6.8pt;color:var(--naranja-texto);margin:0 0 .02in}
+.fi-guion{list-style:none;padding:0;margin:0}
+.fi-guion li{display:grid;grid-template-columns:.34in 1fr;font-size:7.7pt;line-height:1.36;padding:.018in 0;border-bottom:.5pt dotted var(--linea)}
+.fi-guion li b{font-family:"Poppins";font-weight:700;color:var(--noche)}
+.fi-guion li strong{font-weight:600;color:var(--noche)}
+.fi-voz p{font-size:7.7pt;line-height:1.36;margin:0 0 .03in}
+.fi-voz p.pq{font-family:"Poppins";font-weight:500;color:var(--navy)}
+.fi-voz p.suena{background:var(--crema);padding:.04in .07in;margin-top:.04in;font-size:7.5pt;border-left:2pt solid var(--teal)}
+.fi-pie{display:grid;grid-template-columns:3.55in 1fr;column-gap:.18in;margin-top:.05in}
+.fi-pie p{font-size:7.6pt;line-height:1.36;margin:0}
+.leyenda-fi{display:flex;flex-wrap:wrap;gap:.04in .14in;font-size:7pt;color:var(--gris);margin:.06in 0 .12in}
+.leyenda-fi i{display:inline-block;width:.18in;height:.09in;margin-right:.04in;vertical-align:-1px}
+
+/* Varios */
+.callout{background:var(--crema);border-left:3pt solid var(--teal);padding:.11in .16in;margin:.12in 0}
+.callout p{font-size:8.6pt;line-height:1.5;margin:0}
+.callout b{color:var(--noche)}
+.frase-viva{font-family:"Poppins";font-weight:600;font-size:13.5pt;line-height:1.3;color:var(--noche);margin:.06in 0 .08in;max-width:6.3in;letter-spacing:-.01em}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:.22in}
+.cifras3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter);margin:.04in 0 .06in}
+.cifras3>div{border-top:2.5pt solid var(--noche);padding-top:.06in}
+.cifras3 b{display:block;font-family:"Poppins";font-weight:800;font-size:46pt;line-height:.95;letter-spacing:-.05em;color:var(--naranja-texto)}
+.cifras3 b small{font-size:22pt;letter-spacing:-.02em}
+.cifras3 span{display:block;font-family:"Poppins";font-weight:700;font-size:11pt;color:var(--noche);margin:.03in 0 .03in}
+.cifras3 p{font-size:8pt;line-height:1.4;color:var(--gris);margin:0}
+.refs-v2{column-count:2;column-gap:.26in;font-size:7.2pt;line-height:1.38;color:#2a2f45}
+.refs-v2 p{margin:0 0 .38em;padding-left:1.2em;text-indent:-1.2em;break-inside:avoid}
+.refs-v2 a{color:inherit;text-decoration:none}
+
+/* ===== Ajustes tras la primera revisión ===== */
+/* Índice compacto */
+.indice li.parte{padding:.06in 0 .02in}
+.indice li.parte .ip-n{font-size:13pt}
+.indice li.parte .ip-t{font-size:10.6pt}
+.indice li.sec{padding:.02in 0;font-size:8.5pt}
+.lectura{margin-top:.16in}
+.lectura>div{padding:.09in .12in}
+/* Aperturas */
+.apertura .ap-num{font-size:150pt;top:.5in;left:.68in;line-height:1;letter-spacing:-.04em}
+.apertura .ap-partitura{top:2.7in}
+.apertura .ap-texto{bottom:1in;right:.9in}
+.apertura h2{font-size:34pt}
+.apertura--naranja .ap-lista{border-color:rgba(16,26,63,.35)}
+.apertura--naranja .ap-lista li{color:var(--noche);border-color:rgba(16,26,63,.25)}
+.apertura--naranja .ap-lista li b{color:#fff}
+.apertura--naranja .ap-pie img{filter:none}
+.apertura--teal .ap-lista li{color:#fff;border-color:rgba(255,255,255,.3)}
+/* Figura 4 */
+.doce{grid-template-columns:repeat(4,1fr) 1.05in}
+/* Año */
+.pag .tl-wrap svg{width:100%}
+.cadencia{margin-bottom:.02in}
+/* Mes a mes */
+.tabla-mes td{padding:.055in .07in}
+.tabla-mes td.t-n{font-size:15pt}
+/* Cuando se complica */
+.si{font-size:7.8pt;line-height:1.36}
+.si td{padding:.05in .08in}
+.si td:first-child{font-size:8pt}
+.si td:nth-child(3){font-size:7.7pt}
+.complica-pie .lateral{padding:.12in .16in}
+.complica-pie .lateral li{font-size:7.9pt;line-height:1.4}
+/* Fichas */
+.ficha{margin-bottom:.17in}
+.fi-antes{font-size:8pt;line-height:1.4;margin:.06in 0 0;color:var(--tinta);background:var(--crema);padding:.04in .08in}
+.fi-antes b,.fi-tarea b{color:var(--noche);font-weight:700}
+.fi-tarea{font-size:8pt;line-height:1.4;margin:.06in 0 0;padding-top:.04in;border-top:.6pt solid var(--linea)}
+.fi-guion li{font-size:8pt;line-height:1.38;padding:.025in 0}
+.fi-voz p.fi-pq{font-family:"Poppins";font-weight:500;font-size:8.1pt;line-height:1.32;color:var(--navy);margin:0 0 .04in}
+.fi-voz p.suena{font-size:7.9pt;line-height:1.4}
+.fi-cuerpo{margin-top:.07in}
+.pag .tl-wrap svg{width:90%;margin:0 auto}
+.cadencia b{font-size:40pt}
+.ficha{margin-bottom:.13in}
+.fi-guion li{font-size:7.9pt}
+.leyenda-fi{margin:0 0 .1in}
+.pag .tl-wrap svg{width:84%}
+.motor-bl span{min-width:.66in}
+.doce>div:nth-child(5) h4{font-size:10.5pt}
+/* Fichas: más legibles (hay aire de sobra con tres por página) */
+.ficha{margin-bottom:.2in;padding-top:.09in}
+.fi-cab h3{font-size:12pt}
+.fi-meta{font-size:7.6pt}
+.fi-n{font-size:26pt}
+.fi-antes,.fi-tarea{font-size:8.7pt;line-height:1.42}
+.fi-antes{margin-top:.08in;padding:.05in .09in}
+.fi-guion li{font-size:8.6pt;line-height:1.4;padding:.03in 0;grid-template-columns:.38in 1fr}
+.fi-voz p.fi-pq{font-size:8.7pt;margin-bottom:.05in}
+.fi-voz p.suena{font-size:8.5pt;line-height:1.42}
+.fi-cuerpo{grid-template-columns:3.6in 1fr;column-gap:.22in;margin-top:.08in}
+.fi-cuerpo h5{font-size:7.2pt;margin-bottom:.03in}
+.fi-barra{width:1.9in}
+.ficha{margin-bottom:.32in}
+.fi-guion li{font-size:9pt}
+.fi-voz p.fi-pq{font-size:9pt}
+.fi-voz p.suena{font-size:8.8pt}
+.fi-antes,.fi-tarea{font-size:9pt}
+.fi-cab h3{font-size:12.6pt}
+.refs-v2 p{overflow-wrap:anywhere}
+.vs{margin:0;border-spacing:.05in 0;width:100%}
+/* Corrección: tamaños reales (la página de referencias forzaba un reescalado del grupo) */
+.ficha{margin-bottom:.13in;padding-top:.06in}
+.fi-guion li{font-size:7.9pt;line-height:1.34;padding:.015in 0;grid-template-columns:.32in 1fr}
+.fi-voz p.fi-pq{font-size:8pt;margin-bottom:.03in}
+.fi-voz p.suena{font-size:7.8pt;line-height:1.36}
+.fi-antes,.fi-tarea{font-size:7.9pt;line-height:1.36}
+.fi-antes{margin-top:.05in;padding:.03in .08in}
+.fi-tarea{margin-top:.04in;padding-top:.03in}
+.fi-cab h3{font-size:10.8pt}
+.fi-n{font-size:22pt}
+.fi-meta{font-size:7pt}
+.fi-cuerpo{grid-template-columns:3.55in 1fr;column-gap:.18in;margin-top:.05in}
+.refs-pag .refs-v2{column-fill:balance}
+.motor-bl span{min-width:.72in;font-size:7.2pt;padding:.07in .05in}
