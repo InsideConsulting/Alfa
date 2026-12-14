@@ -30,7 +30,11 @@ def head(d):
 <meta property="og:site_name" content="Inside Consulting">
 <meta property="og:title" content="{t}">
 <meta property="og:description" content="{ds}">
-<meta property="og:image" content="og.jpg">
+<link rel="canonical" href="https://sst.insideconsulting.co/">
+<meta property="og:url" content="https://sst.insideconsulting.co/">
+<meta property="og:image" content="https://sst.insideconsulting.co/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">'''
 
 def build(name):

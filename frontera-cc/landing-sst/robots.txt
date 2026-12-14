@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://sst.insideconsulting.co/sitemap.xml
