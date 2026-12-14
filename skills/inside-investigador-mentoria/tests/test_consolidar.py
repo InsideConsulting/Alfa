@@ -18,3 +18,11 @@ def test_consolida_deduplica_y_excluye_no_verificadas(tmp_path):
     assert enc[:3] == ["id", "referencia_apa7", "doi_url"]
     fila = {enc[i]: c.value for i, c in enumerate(ws[2])}
     assert fila["pregunta"] == "2, 3" and fila["verificado"] == "sí" and fila["id"] == "M001"
+
+
+def test_prefijo_de_ids(tmp_path):
+    f = tmp_path / "a.jsonl"
+    f.write_text(json.dumps({"titulo": "Coaching X", "anio": 2020, "autores": ["A"], "doi": "10.1/c", "verificado": True, "pregunta": "1", "nivel_evidencia": 1}))
+    consolidar([f], tmp_path / "m.xlsx", prefijo="C")
+    ws = load_workbook(tmp_path / "m.xlsx")["Matriz"]
+    assert ws.cell(row=2, column=1).value == "C001"

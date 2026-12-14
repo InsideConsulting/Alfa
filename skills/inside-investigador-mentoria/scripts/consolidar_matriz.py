@@ -2,7 +2,7 @@
 
 Deduplica por DOI (sin mayúsculas) o por título normalizado + año. Une las preguntas.
 Solo entran filas con verificado=True; las demás se devuelven como excluidas.
-CLI: python consolidar_matriz.py salida.xlsx verificadas_A.jsonl verificadas_B.jsonl ...
+CLI: python consolidar_matriz.py [--prefijo=C] salida.xlsx verificadas_A.jsonl verificadas_B.jsonl ...
 """
 import json, re, sys, unicodedata
 from pathlib import Path
@@ -27,7 +27,7 @@ def _apa(r):
     return f"{a} ({r.get('anio', 's. f.')}). {r.get('titulo', '').rstrip('.')}.{rev}".strip()
 
 
-def consolidar(entradas, salida):
+def consolidar(entradas, salida, prefijo="M"):
     vistos, excluidas = {}, []
     for e in entradas:
         for line in Path(e).read_text(encoding="utf-8").splitlines():
@@ -49,7 +49,7 @@ def consolidar(entradas, salida):
     wb = Workbook(); ws = wb.active; ws.title = "Matriz"; ws.append(COLS)
     for i, r in enumerate(filas, 1):
         doi = r.get("doi_confirmado") or r.get("doi")
-        ws.append([f"M{i:03d}", r.get("referencia_apa7") or _apa(r), f"https://doi.org/{doi}" if doi else r.get("url", ""),
+        ws.append([f"{prefijo}{i:03d}", r.get("referencia_apa7") or _apa(r), f"https://doi.org/{doi}" if doi else r.get("url", ""),
                    r.get("tipo", ""), r.get("anio"), r.get("pais_region", ""), r.get("muestra", ""), r.get("diseno", ""),
                    r.get("nivel_evidencia"), r.get("hallazgo_clave", ""), r.get("tamano_efecto", ""), r["pregunta"],
                    r.get("lectura", ""), "sí", r.get("uso_en_modelo", "")])
@@ -70,5 +70,9 @@ def consolidar(entradas, salida):
 
 
 if __name__ == "__main__":
-    n, ex = consolidar(sys.argv[2:], sys.argv[1])
+    args = sys.argv[1:]
+    prefijo = "M"
+    if args and args[0].startswith("--prefijo="):
+        prefijo = args.pop(0).split("=", 1)[1]
+    n, ex = consolidar(args[1:], args[0], prefijo)
     print(f"{n} filas en la matriz, {len(ex)} excluidas por no verificarse")

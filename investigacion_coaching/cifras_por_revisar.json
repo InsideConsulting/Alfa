@@ -1,0 +1,183 @@
+[
+ {
+  "g": "A",
+  "anio": 2023,
+  "titulo": "The effects of executive coaching on behaviors, attitudes, and persona",
+  "doi": "10.3389/fpsyg.2023.1089797",
+  "te": "Global g = 0.43 (IC 95% 0.35–0.50); conductas g = 0.73; actitudes g = 0.34; características personales g = 0.51; autoefi",
+  "falta": [
+   "0.43",
+   "0.35",
+   "0.50",
+   "0.73",
+   "0.34",
+   "0.51",
+   "0.31",
+   "0.32",
+   "0.83",
+   "0.57"
+  ],
+  "lectura": "completo",
+  "hay_resumen": true
+ },
+ {
+  "g": "A",
+  "anio": 2023,
+  "titulo": "Workplace coaching: a meta-analysis and recommendations for advancing ",
+  "doi": "10.3389/fpsyg.2023.1204166",
+  "te": "Proceso g = 0.45 vs resultado g = 0.48 (aprox., ver texto); presencial g = 0.48, virtual g = 0.35; calificado por jefe g",
+  "falta": [
+   "0.45",
+   "0.48",
+   "0.48",
+   "0.35",
+   "0.50",
+   "0.41"
+  ],
+  "lectura": "completo",
+  "hay_resumen": true
+ },
+ {
+  "g": "A",
+  "anio": 2006,
+  "titulo": "Implementation intentions and goal achievement: A meta-analysis of eff",
+  "doi": "10.1016/S0065-2601(06)38002-1",
+  "te": "d = .65",
+  "falta": [
+   ".65"
+  ],
+  "lectura": "resumen",
+  "hay_resumen": false
+ },
+ {
+  "g": "B",
+  "anio": 2023,
+  "titulo": "Workplace coaching: a meta-analysis and recommendations for advancing ",
+  "doi": "10.3389/fpsyg.2023.1204166",
+  "te": "Proceso g = 0,45 vs resultados g = 0,39; habilidades g = 0,72; afectivos g = 0,41; presencial g = 0,48 vs virtual g = 0,",
+  "falta": [
+   "0,45",
+   "0,39",
+   "0,72",
+   "0,41",
+   "0,48",
+   "0,35",
+   "0,67"
+  ],
+  "lectura": "completo",
+  "hay_resumen": true
+ },
+ {
+  "g": "B",
+  "anio": 2023,
+  "titulo": "The effects of executive coaching on behaviors, attitudes, and persona",
+  "doi": "10.3389/fpsyg.2023.1089797",
+  "te": "Global g = 0,43 (IC95% 0,35–0,50); conductas g = 0,73; actitudes g = 0,34; características personales g = 0,51",
+  "falta": [
+   "0,43",
+   "0,35",
+   "0,50",
+   "0,73",
+   "0,34",
+   "0,51"
+  ],
+  "lectura": "completo",
+  "hay_resumen": true
+ },
+ {
+  "g": "B",
+  "anio": 2020,
+  "titulo": "Coaching-Based Leadership Intervention Program: A Controlled Trial Stu",
+  "doi": "10.3389/fpsyg.2019.03066",
+  "te": "Habilidades evaluadas por jefes: interacción ηp² = 0,054; por colaboradores (grupo experimental pre-post) d = 0,33",
+  "falta": [
+   "0,054",
+   "0,33"
+  ],
+  "lectura": "completo",
+  "hay_resumen": true
+ },
+ {
+  "g": "B",
+  "anio": 2016,
+  "titulo": "Comparing the Effectiveness of Individual Coaching, Self-Coaching, and",
+  "doi": "10.3389/fpsyg.2016.00629",
+  "te": "Logro de metas: F(3,80) = 2,79; η² = 0,10",
+  "falta": [
+   "3,80",
+   "2,79",
+   "0,10"
+  ],
+  "lectura": "completo",
+  "hay_resumen": true
+ },
+ {
+  "g": "B",
+  "anio": 2016,
+  "titulo": "Building the Case for Executive Coaching",
+  "doi": "10.35613/ccl.2016.1051",
+  "te": "61% progreso sustancial; 11% metas completadas (2.821 evaluaciones de 347 metas)",
+  "falta": [
+   "2.821"
+  ],
+  "lectura": "completo",
+  "hay_resumen": true
+ },
+ {
+  "g": "C",
+  "anio": 2023,
+  "titulo": "The effects of executive coaching on behaviors, attitudes, and persona",
+  "doi": "10.3389/fpsyg.2023.1089797",
+  "te": "Global g = 0,43 (IC95% 0,35–0,50; IP −0,05 a 0,92); conductas g = 0,73; actitudes g = 0,34; características personales g",
+  "falta": [
+   "0,43",
+   "0,35",
+   "0,50",
+   "0,05",
+   "0,92",
+   "0,73",
+   "0,34",
+   "0,51",
+   "0,44",
+   "0,07",
+   "0,82",
+   "1,28",
+   "0,83",
+   "0,57",
+   "0,31",
+   "0,32"
+  ],
+  "lectura": "completo",
+  "hay_resumen": true
+ },
+ {
+  "g": "C",
+  "anio": 2023,
+  "titulo": "Workplace coaching: a meta-analysis and recommendations for advancing ",
+  "doi": "10.3389/fpsyg.2023.1204166",
+  "te": "g = 0,43 (IC95% 0,30–0,56; IP 0,17–0,69); presencial g = 0,48; virtual g = 0,35",
+  "falta": [
+   "0,43",
+   "0,30",
+   "0,56",
+   "0,17",
+   "0,69",
+   "0,48",
+   "0,35"
+  ],
+  "lectura": "completo",
+  "hay_resumen": true
+ },
+ {
+  "g": "D",
+  "anio": 2011,
+  "titulo": "El coaching ejecutivo en América Latina",
+  "doi": null,
+  "te": "84,6% de difusión (resumen)",
+  "falta": [
+   "84,6"
+  ],
+  "lectura": "resumen",
+  "hay_resumen": false
+ }
+]
