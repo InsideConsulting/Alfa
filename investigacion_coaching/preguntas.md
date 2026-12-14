@@ -1,0 +1,10 @@
+# Preguntas de investigación · Coaching de liderazgo para cambiar conductas
+
+Se usan con `skills/inside-investigador-mentoria/SKILL.md` (mismo protocolo; cambian solo las preguntas). Fecha: 14-dic-2026.
+
+1. **Concepto y teoría.** ¿Qué es el coaching de liderazgo y ejecutivo, y en qué se diferencia de la mentoría, la consultoría, la formación y la terapia? ¿Qué teorías lo explican (coaching cognitivo-conductual, centrado en soluciones, teoría de metas y autorregulación, psicología positiva, desarrollo adulto, aprendizaje experiencial)?
+2. **Modelos y enfoques con evidencia de aplicación.** GROW y variantes, cognitivo-conductual (CBC), centrado en soluciones, ACT, coaching basado en 360 y en stakeholders, coaching conductual, el jefe como coach (manager as coach), coaching de equipos, coaching grupal, coaching digital o con IA. Modelos de firmas y consultoras solo como "con evidencia" si hay evidencia publicada de aplicación.
+3. **Resultados y fallas.** ¿Qué produce el coaching de liderazgo (conducta, desempeño, bienestar, autoeficacia, resultados del equipo y de la organización)? ¿Qué tamaños de efecto reportan los meta-análisis? ¿Cuáles son los ingredientes activos (alianza de trabajo, número de sesiones, coach interno o externo, 360)? ¿Cuándo falla o hace daño (efectos negativos del coaching)?
+4. **Cambio de conducta del líder y su sostenimiento.** ¿Qué evidencia hay de que el coaching cambie conductas observables del líder (medidas por otros, no autorreporte)? ¿Cómo se logra la transferencia al trabajo y el sostenimiento después del coaching? ¿Qué papel cumplen el jefe, los pares, los colaboradores y el contexto?
+5. **Contexto.** ¿Cómo cambia el coaching de liderazgo en América Latina y en culturas de alta distancia de poder, como Colombia?
+6. **Mecanismos conductuales.** ¿Qué técnicas de cambio de conducta (taxonomía BCT) y qué mecanismos (metas, intenciones de implementación, retroalimentación, autoeficacia, formación de hábitos, práctica deliberada, seguridad psicológica, autorregulación) explican el efecto del coaching? ¿Qué afirmaciones populares (p. ej., "neurocoaching") no tienen evidencia?
