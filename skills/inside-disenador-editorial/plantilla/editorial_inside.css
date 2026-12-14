@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Inside Consulting · Plantilla editorial (carta 8.5 x 11 in)
+   Para dossiers, informes y publicaciones para CEOs. Se imprime con
+   scripts/html_a_pdf_editorial.py: las páginas a sangre (.portada-editorial,
+   .apertura, .contraportada, .sangre) salen sin márgenes ni pie; el flujo
+   lleva márgenes de 0.7 / 0.75 / 0.85 in y pie con logo y folio.
+   Las fuentes se copian a fuentes/ junto al HTML al imprimir.
+   ========================================================================== */
+@font-face{font-family:"Poppins";font-weight:400;src:url("fuentes/Poppins-Regular.ttf")}
+@font-face{font-family:"Poppins";font-weight:500;src:url("fuentes/Poppins-Medium.ttf")}
+@font-face{font-family:"Poppins";font-weight:600;src:url("fuentes/Poppins-SemiBold.ttf")}
+@font-face{font-family:"Poppins";font-weight:700;src:url("fuentes/Poppins-Bold.ttf")}
+@font-face{font-family:"Poppins";font-weight:800;src:url("fuentes/Poppins-ExtraBold.ttf")}
+@font-face{font-family:"Inter";font-weight:400;src:url("fuentes/Inter-Regular.ttf")}
+@font-face{font-family:"Inter";font-weight:500;src:url("fuentes/Inter-Medium.ttf")}
+@font-face{font-family:"Inter";font-weight:600;src:url("fuentes/Inter-SemiBold.ttf")}
+@font-face{font-family:"Inter";font-weight:700;src:url("fuentes/Inter-Bold.ttf")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:400;src:url("fuentes/Inter-Italic.ttf")}
+
+:root{
+  --noche:#101A3F; --navy:#1A2E6E; --naranja:#F27405; --naranja-texto:#C4580A;
+  --teal:#0F8E7C; --amarillo:#F9AA05; --crema:#F7F5F0; --tinta:#1d2233; --gris:#5d6278;
+  --linea:#d9dbe3; --gutter:.17in;
+  /* página de flujo: 8.5in - 2 x .75in = 7in de caja */
+  --caja:7in; --margen-x:.75in; --margen-sup:.7in; --margen-inf:.85in;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Inter",sans-serif;font-size:9.8pt;line-height:1.62;color:var(--tinta);margin:0;
+     font-kerning:normal;text-rendering:geometricPrecision}
+img{max-width:100%}
+p{margin:0 0 .75em;orphans:3;widows:3}
+strong{font-weight:600;color:var(--noche)}
+h1,h2,h3,h4{font-family:"Poppins",sans-serif;color:var(--noche);letter-spacing:-.025em;line-height:1.05;margin:0 0 .45em;break-after:avoid}
+h2{font-size:26pt;font-weight:800}
+h3{font-size:14pt;font-weight:700;letter-spacing:-.015em;line-height:1.2;margin-top:1.1em}
+h4{font-size:10pt;font-weight:600;letter-spacing:0;color:var(--navy)}
+
+/* ---------- Utilidades de paginación ---------- */
+.salto{break-before:page}
+.no-cortar{break-inside:avoid}
+.hoja{min-height:9.4in;display:flex;flex-direction:column}   /* página de flujo que se compone completa */
+.hoja>.empuja{margin-top:auto}
+
+/* ---------- Retícula de 12 columnas ---------- */
+.reticula{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:.18in;align-items:start}
+.s1{grid-column:span 1}.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}
+.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}
+.s9{grid-column:span 9}.s10{grid-column:span 10}.s11{grid-column:span 11}.s12{grid-column:1/-1}
+.i2{grid-column-start:2}.i3{grid-column-start:3}.i4{grid-column-start:4}.i5{grid-column-start:5}
+.i6{grid-column-start:6}.i7{grid-column-start:7}.i8{grid-column-start:8}.i9{grid-column-start:9}
+.centro-v{align-self:center}.abajo{align-self:end}
+
+/* ---------- Jerarquía tipográfica ---------- */
+.kicker{font-family:"Inter";font-weight:600;font-size:7.2pt;letter-spacing:.2em;text-transform:uppercase;color:var(--naranja-texto);margin:0 0 .9em}
+.titular{font-family:"Poppins";font-weight:800;font-size:34pt;line-height:1.02;letter-spacing:-.035em;color:var(--noche);margin:0 0 .35em}
+.titular em{font-style:normal;color:var(--naranja-texto)}
+.entradilla{font-family:"Inter";font-weight:400;font-size:12.5pt;line-height:1.48;color:var(--navy);margin-bottom:1.1em}
+.nota{font-size:7.6pt;line-height:1.45;color:var(--gris)}
+.regla{height:0;border:0;border-top:.6pt solid var(--linea);margin:.2in 0}
+.regla--fuerte{border-top:2.5pt solid var(--noche)}
+.cornisa{display:flex;align-items:center;gap:10px;font-size:6.8pt;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);margin-bottom:.32in}
+.cornisa::after{content:"";flex:1;border-top:.6pt solid var(--linea)}
+.cornisa b{color:var(--naranja-texto);font-weight:700}
+.dos-columnas{column-count:2;column-gap:var(--gutter)}
+.dos-columnas p{break-inside:avoid-column}
+.destacada{font-family:"Poppins";font-weight:600;font-size:14pt;line-height:1.28;letter-spacing:-.01em;color:var(--noche);
+  border-top:2.5pt solid var(--naranja);border-bottom:.6pt solid var(--linea);padding:.16in 0 .18in;margin:.22in 0;break-inside:avoid}
+
+/* ==========================================================================
+   PORTADA EDITORIAL (a sangre)
+   ========================================================================== */
+.portada-editorial{width:8.5in;height:11in;overflow:hidden;position:relative;background:var(--noche);color:#fff;
+  padding:.62in .75in .6in;display:flex;flex-direction:column}
+.portada-editorial .pe-cabecera{display:flex;justify-content:space-between;align-items:center;
+  border-bottom:.6pt solid rgba(255,255,255,.28);padding-bottom:.16in;position:relative;z-index:2}
+.portada-editorial .logo{height:40px}
+.portada-editorial .pe-edicion{font-size:7pt;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#c9cde0;text-align:right;line-height:1.6}
+.portada-editorial .pe-arte{position:absolute;inset:0;z-index:1}
+.portada-editorial .pe-arte svg{width:100%;height:100%;display:block}
+.portada-editorial .pe-cuerpo{margin-top:auto;position:relative;z-index:2;max-width:6.3in}
+.portada-editorial .kicker{color:var(--amarillo)}
+.portada-editorial h1{font-family:"Poppins";font-weight:800;font-size:56pt;line-height:.98;letter-spacing:-.045em;color:#fff;margin:0 0 .22in}
+.portada-editorial h1 em{font-style:normal;color:var(--naranja)}
+.portada-editorial .pe-bajada{font-size:13pt;line-height:1.45;color:#dfe2ee;max-width:5in;margin:0}
+.portada-editorial .pe-pie{position:relative;z-index:2;margin-top:.55in;padding-top:.16in;border-top:.6pt solid rgba(255,255,255,.28);
+  display:flex;justify-content:space-between;font-size:7.4pt;letter-spacing:.14em;text-transform:uppercase;color:#c9cde0}
+.portada-editorial .pe-pie .lema{color:var(--amarillo);font-weight:600}
+
+/* ==========================================================================
+   APERTURA DE CAPÍTULO (página a sangre con número gigante)
+   Variantes: --noche (por defecto), --naranja, --crema
+   ========================================================================== */
+.apertura{width:8.5in;height:11in;overflow:hidden;position:relative;background:var(--noche);color:#fff;padding:.62in .75in}
+.apertura .ap-num{position:absolute;top:.15in;left:.5in;font-family:"Poppins";font-weight:800;font-size:330pt;line-height:1;
+  letter-spacing:-.06em;color:var(--naranja)}
+.apertura .ap-arte{position:absolute;inset:0}
+.apertura .ap-arte svg{width:100%;height:100%;display:block}
+.apertura .ap-texto{position:absolute;left:.75in;right:1.6in;bottom:1.45in}
+.apertura .kicker{color:var(--amarillo)}
+.apertura h2{font-size:44pt;line-height:1;letter-spacing:-.04em;color:#fff;margin:0 0 .2in}
+.apertura .ap-bajada{font-size:12.5pt;line-height:1.5;color:#dfe2ee;max-width:4.9in;margin:0}
+.apertura .ap-pie{position:absolute;left:.75in;right:.75in;bottom:.5in;display:flex;justify-content:space-between;align-items:center;
+  border-top:.6pt solid rgba(255,255,255,.28);padding-top:.14in;font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:#c9cde0}
+.apertura .ap-pie img{height:15px}
+.apertura--naranja{background:var(--naranja);color:var(--noche)}
+.apertura--naranja .ap-num{color:var(--noche)}
+.apertura--naranja h2,.apertura--naranja .ap-bajada,.apertura--naranja .kicker,.apertura--naranja .ap-pie{color:var(--noche)}
+.apertura--naranja .ap-pie{border-color:rgba(16,26,63,.35)}
+.apertura--crema{background:var(--crema);color:var(--noche)}
+.apertura--crema .ap-num{color:var(--naranja-texto)}
+.apertura--crema h2{color:var(--noche)} .apertura--crema .ap-bajada{color:var(--navy)}
+.apertura--crema .kicker{color:var(--naranja-texto)} .apertura--crema .ap-pie{color:var(--gris);border-color:var(--linea)}
+
+/* ==========================================================================
+   CUENTO (relato para leer en voz alta)
+   ========================================================================== */
+.cuento{width:4.85in;margin:0 auto;font-family:"Inter";font-size:11.2pt;line-height:1.78;color:#20253a}
+.cuento .cuento-cabecera{text-align:center;margin-bottom:.34in}
+.cuento .cuento-cabecera .kicker{margin-bottom:.6em}
+.cuento .cuento-cabecera h2{font-size:30pt;letter-spacing:-.035em;margin-bottom:.12in}
+.cuento .cuento-lectura{font-size:7.4pt;letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
+.cuento .cuento-lectura::before,.cuento .cuento-lectura::after{content:"";display:inline-block;width:.35in;border-top:.6pt solid var(--naranja);vertical-align:middle;margin:0 .1in}
+.cuento p{margin:0;text-indent:1.4em}
+.cuento p.capitular,.cuento .pausa+p,.cuento h3+p{text-indent:0}
+.cuento p.capitular::first-letter{float:left;font-family:"Poppins";font-weight:800;font-size:60pt;line-height:.86;
+  color:var(--naranja);padding:.05in .1in 0 0;margin-top:.02in}
+.cuento p.capitular::first-line{font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:9.6pt;color:var(--noche)}
+.cuento .pausa{border:0;height:auto;text-align:center;margin:.22in 0 .2in;color:var(--naranja);font-family:"Poppins";font-weight:700;letter-spacing:.6em;font-size:10pt}
+.cuento .pausa::before{content:"• • •"}
+.cuento .eco{font-family:"Poppins";font-weight:600;font-size:15pt;line-height:1.35;letter-spacing:-.01em;color:var(--noche);
+  text-indent:0;text-align:center;margin:.2in .2in}
+.cuento .fin{text-indent:0;text-align:center;margin-top:.24in;font-family:"Poppins";font-weight:700;font-size:8pt;letter-spacing:.3em;color:var(--naranja-texto)}
+/* Versión de lectura: marcas para quien lee en voz alta (ocultas en la versión impresa) */
+.cuento .ml{display:none}
+.cuento--lectura .ml{display:inline;font-family:"Poppins";font-weight:700;color:var(--teal);font-size:.8em;margin:0 .15em}
+.cuento--lectura .enfasis{font-weight:600;color:var(--noche);text-decoration:underline;text-decoration-color:var(--naranja);text-underline-offset:3px}
+.cuento .enfasis{font-style:normal}
+.leyenda-lectura{font-size:7.6pt;color:var(--gris);border:.6pt solid var(--linea);padding:.08in .12in;margin:.2in 0}
+
+/* ==========================================================================
+   CIFRA HÉROE
+   ========================================================================== */
+.cifra-heroe{break-inside:avoid;border-top:2.5pt solid var(--noche);padding-top:.14in}
+.cifra-heroe .ch-num{display:block;font-family:"Poppins";font-weight:800;font-size:118pt;line-height:.9;letter-spacing:-.06em;color:var(--naranja-texto)}
+.cifra-heroe .ch-unidad{display:block;font-family:"Poppins";font-weight:700;font-size:17pt;letter-spacing:-.02em;color:var(--noche);margin:.06in 0 .1in}
+.cifra-heroe .ch-texto{font-size:10pt;line-height:1.5;color:var(--tinta);margin:0 0 .08in}
+.cifra-heroe .ch-fuente{font-size:7pt;color:var(--gris);margin:0}
+.cifra-heroe--oscura{background:var(--noche);border:0;padding:.28in .3in}
+.cifra-heroe--oscura .ch-num{color:var(--naranja)} .cifra-heroe--oscura .ch-unidad{color:#fff}
+.cifra-heroe--oscura .ch-texto{color:#dfe2ee} .cifra-heroe--oscura .ch-fuente{color:#aab0c8}
+
+/* ==========================================================================
+   CITA GIGANTE
+   ========================================================================== */
+.cita-gigante{margin:.25in 0;position:relative;break-inside:avoid;padding-left:.95in}
+.cita-gigante .cg-comilla{position:absolute;left:-.04in;top:-.38in;font-family:"Poppins";font-weight:800;font-size:150pt;line-height:1;color:var(--naranja)}
+.cita-gigante blockquote{margin:0;font-family:"Poppins";font-weight:600;font-size:25pt;line-height:1.16;letter-spacing:-.03em;color:var(--noche)}
+.cita-gigante blockquote em{font-style:normal;color:var(--naranja-texto)}
+.cita-gigante figcaption{margin-top:.16in;font-size:7.4pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gris)}
+.cita-gigante figcaption::before{content:"";display:inline-block;width:.3in;border-top:1.5pt solid var(--naranja);vertical-align:middle;margin-right:.1in}
+/* banda oscura que toca los bordes de la hoja */
+.cita-gigante--banda{background:var(--noche);margin:.3in calc(-1 * var(--margen-x));padding:.55in var(--margen-x) .5in 1.7in}
+.cita-gigante--banda .cg-comilla{left:.7in;top:.15in}
+.cita-gigante--banda blockquote{color:#fff}
+.cita-gigante--banda blockquote em{color:var(--amarillo)}
+.cita-gigante--banda figcaption{color:#c9cde0}
+
+/* ==========================================================================
+   LATERAL (barra lateral)
+   ========================================================================== */
+.lateral{background:var(--crema);border-top:3pt solid var(--teal);padding:.2in .2in .14in;font-size:8.6pt;line-height:1.5;break-inside:avoid}
+.lateral .kicker{color:#0b6e61;margin-bottom:.6em}
+.lateral h4{font-family:"Poppins";font-size:12pt;font-weight:700;letter-spacing:-.015em;line-height:1.2;color:var(--noche);margin:0 0 .5em}
+.lateral ol,.lateral ul{margin:0;padding-left:1.1em}
+.lateral li{margin-bottom:.35em}
+.lateral li::marker{color:var(--naranja-texto);font-weight:700}
+.lateral--noche{background:var(--noche);color:#dfe2ee;border-top-color:var(--naranja)}
+.lateral--noche h4{color:#fff} .lateral--noche .kicker{color:var(--amarillo)}
+
+/* ==========================================================================
+   LÍNEA DE TIEMPO / CICLO / MATRIZ (SVG nativo)
+   ========================================================================== */
+.linea-tiempo,.ciclo,.matriz{break-inside:avoid;margin:.2in 0}
+.linea-tiempo svg,.ciclo svg,.matriz svg{width:100%;height:auto;display:block;overflow:visible}
+.infografia text{font-family:"Inter";font-size:10px;fill:var(--tinta)}
+.infografia .t-titulo{font-family:"Poppins";font-weight:700;font-size:13px;fill:var(--noche);letter-spacing:-.2px}
+.infografia .t-num{font-family:"Poppins";font-weight:800;font-size:15px;fill:#fff}
+.infografia .t-kicker{font-family:"Inter";font-weight:600;font-size:7.5px;letter-spacing:1.6px;fill:var(--naranja-texto)}
+.infografia .t-cuerpo{font-size:9.5px;fill:#3a3f55}
+.infografia .eje{stroke:var(--noche);stroke-width:2}
+.infografia .eje-suave{stroke:var(--linea);stroke-width:1}
+.infografia .hito{fill:var(--noche)}
+.infografia .hito--naranja{fill:var(--naranja)}
+.infografia .hito--teal{fill:var(--teal)}
+.infografia .hito--amarillo{fill:var(--amarillo)}
+.infografia .halo{fill:none;stroke:var(--naranja);stroke-width:1.2;stroke-dasharray:2 3}
+.infografia figcaption,.pie-figura{font-size:7.4pt;color:var(--gris);margin-top:.08in}
+.pie-figura b{color:var(--noche)}
+
+/* ==========================================================================
+   FICHA (ficha técnica)
+   ========================================================================== */
+.ficha{border-top:2.5pt solid var(--noche);break-inside:avoid;margin:0}
+.ficha .fi-titulo{font-family:"Poppins";font-weight:700;font-size:10.5pt;color:var(--noche);padding:.1in 0 .06in;margin:0}
+.ficha dl{display:grid;grid-template-columns:1.15in 1fr;margin:0}
+.ficha dt,.ficha dd{border-top:.6pt solid var(--linea);padding:.07in 0;margin:0;font-size:8.4pt;line-height:1.4}
+.ficha dt{font-weight:600;font-size:6.8pt;letter-spacing:.16em;text-transform:uppercase;color:var(--naranja-texto);padding-top:.09in}
+.ficha dd{color:var(--tinta)}
+
+/* ==========================================================================
+   CONTRAPORTADA (a sangre)
+   ========================================================================== */
+.contraportada{width:8.5in;height:11in;overflow:hidden;position:relative;background:var(--noche);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1in}
+.contraportada .cp-arte{position:absolute;inset:0}
+.contraportada .cp-arte svg{width:100%;height:100%;display:block}
+.contraportada .logo{height:78px;position:relative;margin-bottom:.4in}
+.contraportada .lema{position:relative;font-family:"Poppins";font-weight:700;font-size:24pt;line-height:1.15;letter-spacing:-.03em;max-width:4.6in;margin:0 0 .3in}
+.contraportada .lema em{font-style:normal;color:var(--naranja)}
+.contraportada .cp-datos{position:relative;font-size:7.6pt;letter-spacing:.18em;text-transform:uppercase;color:#c9cde0;line-height:2}
+.contraportada .cp-legal{position:absolute;bottom:.5in;left:.75in;right:.75in;font-size:6.8pt;color:#8f95b0;line-height:1.5}
+
+/* Página a sangre libre (imagen o color completo, doble página, etc.) */
+.sangre{width:8.5in;height:11in;overflow:hidden;position:relative}
