@@ -9,7 +9,7 @@ const SEG = {
   calc:[['n', 'Trabajadores', 500], ['a', 'Accidentes por cada 100 trabajadores al año', 4], ['c', 'Costo real promedio por accidente ($)', 8000000]],
   stairQ:'¿Dónde está hoy la seguridad de su empresa? Elija con honestidad: nadie más lo ve.',
   indTo:'', nextT:'Su siguiente paso: tres indicadores para empezar.', pickQ:'¿Qué tres indicadores quiere mover primero en su empresa?',
-  close:'La seguridad que se cumple protege el papel. La que se vuelve conducta protege a su gente.'},
+  close:'La seguridad que se cumple protege el papel. La que se vuelve cultura protege a su gente.'},
  arl:{lead0:'Para ARL y corredores que quieren bajar la siniestralidad de sus afiliadas con una intervención que se pueda medir.',
   q1:'Piense en el último accidente grave en una de sus empresas afiliadas.',
   so2:'El accidente casi nunca ocurre por no saber la norma: ocurre en piloto automático. Por eso la capacitación sola no baja la siniestralidad de sus afiliadas.',

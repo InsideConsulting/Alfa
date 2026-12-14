@@ -12,7 +12,7 @@ DECKS = {
                 desc='Presentación inmersiva de Inside Consulting sobre seguridad y salud en el trabajo, para empresas y ARL. Un universo de partículas en 3D cambia de forma en cada lámina: iceberg del costo oculto de los accidentes, escalera del mínimo al máximo, cuatro líneas de servicio, resultados medidos, indicadores, Modelo Inside, clientes y siguiente paso.'),
     'global': dict(title='Inside Transformación Cultural Global', key='inglb-',
                    desc='Presentación inmersiva de Inside Consulting con todo el portafolio: transformación cultural, los servicios de seguridad y salud en el trabajo, formación, diseño avanzado e IA aplicada. Un universo de partículas en 3D cambia de forma en cada lámina con resultados, sectores, clientes, Modelo Inside y una ruta por años.'),
-    'landing': dict(title='Inside Consulting · La seguridad no se cumple, se vuelve conducta', key='inlnd-', js='sst', web=True,
+    'landing': dict(title='Inside Consulting · La seguridad no se cumple, se vuelve cultura', key='inlnd-', js='sst', web=True,
                     out='landing-sst/index.html',
                     desc='Inside Consulting diseña conducta segura con ciencias del comportamiento para empresas que ya cumplen la norma y para ARL y corredores: transformación cultural en SST, confiabilidad humana, liderazgo y bienestar productivo. Más de 100 organizaciones y 5.000 líderes.'),
 }
