@@ -10,6 +10,13 @@ const SEG = {
   stairQ:'¿Dónde está hoy la seguridad de su empresa? Elija con honestidad: nadie más lo ve.',
   indTo:'', nextT:'Su siguiente paso: tres indicadores para empezar.', pickQ:'¿Qué tres indicadores quiere mover primero en su empresa?',
   close:'La seguridad que se cumple protege el papel. La que se vuelve cultura protege a su gente.'},
+ todos:{lead0:'Para organizaciones que ya cumplen la norma y quieren que la seguridad se sostenga cuando nadie mira.',
+  q1:'Piense en el último accidente grave que conoció de cerca.',
+  so2:'El accidente casi nunca ocurre por no saber la norma: ocurre en piloto automático. Por eso Inside interviene el contexto donde la gente decide, no solo lo que sabe.',
+  so3:'El costo real de un accidente incluye días perdidos, reemplazos, reprocesos, clima y reputación. La pregunta no es cuánto cuesta intervenir, sino cuánto cuesta seguir igual.',
+  stairQ:'¿Dónde está hoy la seguridad de su organización? Elija con honestidad: nadie más lo ve.',
+  indTo:'', nextT:'El siguiente paso: tres indicadores para empezar.', pickQ:'¿Qué tres indicadores quiere mover primero?',
+  close:'La seguridad que se cumple protege el papel. La que se vuelve cultura protege a su gente.'},
  arl:{lead0:'Para ARL y corredores que quieren bajar la siniestralidad de sus afiliadas con una intervención que se pueda medir.',
   q1:'Piense en el último accidente grave en una de sus empresas afiliadas.',
   so2:'El accidente casi nunca ocurre por no saber la norma: ocurre en piloto automático. Por eso la capacitación sola no baja la siniestralidad de sus afiliadas.',
@@ -21,7 +28,7 @@ const SEG = {
   indTo:' y a la ARL', nextT:'Compromisos de aliado y un piloto medible en tres afiliadas.', pickQ:'¿Qué tres indicadores quiere mover primero en sus afiliadas?',
   close:'Un piloto en tres afiliadas, con línea base y reporte trimestral. Decidimos escalar con datos.'}
 };
-let seg = store.get('seg', 'empresa'); if (!SEG[seg]) seg = 'empresa';
+let seg = typeof ONE_SEG !== 'undefined' ? ONE_SEG : store.get('seg', 'empresa'); if (!SEG[seg]) seg = 'empresa';
 
 const STAIRS = [['Cumplir', 'Norma y sistema de gestión al día'], ['Gestionar', 'Indicadores, inspecciones y planes'], ['Transformar', 'La seguridad es forma de trabajar'], ['Impactar', 'Menos accidentes, más productividad']];
 const LINES = [

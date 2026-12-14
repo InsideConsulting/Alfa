@@ -40,7 +40,7 @@ def build(name):
     if d.get('web'): css += (HERE / 'landing.css').read_text()
     body = (HERE / f'{name}.body.html').read_text()
     if d.get('web'): body = body.replace('<main>', '<main id="contenido">')
-    js = f"const KEY = '{d['key']}';\n" + (HERE / 'engine.js').read_text() + (HERE / f"{d.get('js', name)}.js").read_text() + '\nboot();\n'
+    js = f"const KEY = '{d['key']}';\n" + ("const ONE_SEG = 'todos';\n" if d.get('web') else '') + (HERE / 'engine.js').read_text() + (HERE / f"{d.get('js', name)}.js").read_text() + '\nboot();\n'
     js = js.replace('__LOGO__', logo).replace('__PHOTO__', base64.b64encode((HERE / 'camilo.jpg').read_bytes()).decode())
     html = f'''<!DOCTYPE html>
 <html lang="es">
