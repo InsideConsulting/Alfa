@@ -1,0 +1,175 @@
+<a class="skip" href="#inicio">Ir al contenido</a>
+<header class="top">
+  <a href="#inicio" aria-label="Inside Consulting, inicio"><img data-logo alt="Inside Consulting"></a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#lineas">Qué hacemos</a><a href="#resultados">Resultados</a><a href="#clientes">Clientes</a><a href="#modelo">Modelo</a>
+  </nav>
+  <span class="sp"></span>
+  <div class="seg" role="group" aria-label="Tipo de visitante">
+    <button data-seg="empresa" aria-pressed="true">Empresa</button>
+    <button data-seg="arl" aria-pressed="false">ARL<span class="lg"> o corredor</span></button>
+  </div>
+  <a class="btn cta" href="https://calendly.com/camilo-rico-inside-consulting" target="_blank" rel="noopener">Agendar<span class="lg"> conversación</span></a>
+</header>
+<nav class="dots" aria-label="Láminas"></nav>
+
+<main>
+<section class="s f" id="inicio" data-name="Inicio">
+  <div class="col">
+    <p class="eyebrow rv">Inside Consulting · Seguridad y Salud en el Trabajo</p>
+    <h1 class="rv">La seguridad no se cumple. Se vuelve conducta.</h1>
+    <p class="lead rv" data-t="lead0"></p>
+    <p class="rv" style="margin-top:26px;font-weight:600">¿Desde dónde nos visita?</p>
+    <div class="chips rv" role="group" aria-label="Elija su punto de vista">
+      <button class="chip" data-seg="empresa" aria-pressed="true">Soy empresa: cuido a la gente de mi organización</button>
+      <button class="chip" data-seg="arl" aria-pressed="false">Soy ARL o corredor: acompaño empresas afiliadas</button>
+    </div>
+    <div class="hint rv"><kbd>↓</kbd> Desplácese para descubrir cómo lo hacemos</div>
+  </div>
+</section>
+
+<section class="s f" id="pregunta" data-name="La pregunta">
+  <div class="col">
+    <h2 class="rv" data-t="q1"></h2>
+    <p class="lead rv">Una sola pregunta: ¿la persona conocía el procedimiento?</p>
+    <div class="chips rv" role="group" aria-label="Respuesta">
+      <button class="chip" data-know="si" aria-pressed="false">Sí, lo conocía</button>
+      <button class="chip" data-know="no" aria-pressed="false">No lo conocía</button>
+      <button class="chip" data-know="ns" aria-pressed="false">No lo sé</button>
+    </div>
+    <div class="fb hide" id="knowFb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="s f" id="sistemas" data-name="Saber no es hacer">
+  <div class="col">
+    <h2 class="rv">Saber no es hacer. Compruébelo en tres segundos.</h2>
+    <p class="lead rv">Un casco y unos guantes cuestan <b>$110.000</b>. El casco cuesta <b>$100.000 más</b> que los guantes. ¿Cuánto cuestan los guantes?</p>
+    <div class="chips rv" role="group" aria-label="Respuesta">
+      <button class="chip" data-ans="10" aria-pressed="false">$10.000</button>
+      <button class="chip" data-ans="5" aria-pressed="false">$5.000</button>
+    </div>
+    <div class="fb hide" id="crtFb" aria-live="polite"></div>
+    <p class="so hide" id="crtSo" data-t="so2"></p>
+  </div>
+</section>
+
+<section class="s f" id="iceberg" data-name="Lo que no se ve">
+  <div class="col">
+    <p class="eyebrow rv">Caso real · sector eléctrico · más de 600 trabajadores</p>
+    <h2 class="rv">En libros, 31 accidentes costaban $63 M. ¿Cuánto costaban de verdad?</h2>
+    <button class="btn rv" id="iceBtn">Ver el costo real</button>
+    <div class="hide" id="iceAns">
+      <div class="cmpline">
+        <div class="a"><b>$63 M</b><span>lo que se veía en libros</span></div>
+        <div class="z"><b id="iceNum">$0</b><span>costo real estimado</span></div>
+      </div>
+      <p class="lead">Lo visible era apenas cerca del 0,1 % del costo real. Después de la intervención, la accidentalidad bajó <b style="color:var(--or)">42 %</b>.</p>
+      <p class="so" data-t="so3"></p>
+    </div>
+  </div>
+</section>
+
+
+<section class="s f" id="escalera" data-name="Mínimo y máximo">
+  <div class="col">
+    <h2 class="rv">Del mínimo necesario al máximo posible.</h2>
+    <p class="lead rv" data-t="stairQ"></p>
+    <div class="steps rv" role="group" aria-label="Nivel actual" id="steps"></div>
+    <p class="so rv" id="stairOut">Elija un nivel.</p>
+  </div>
+</section>
+
+<section class="s f" id="lineas" data-name="Cuatro líneas">
+  <div class="col w">
+    <p class="eyebrow rv">Lo que hacemos</p>
+    <h2 class="rv">Cuatro líneas para que la seguridad se vuelva conducta.</h2>
+    <div class="tabs rv" role="group" aria-label="Líneas de SST" id="lineTabs"></div>
+    <div class="card rv" id="lineCard" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="s f" id="resultados" data-name="Resultados">
+  <div class="col w">
+    <p class="eyebrow rv">Resultados medidos</p>
+    <h2 class="rv">Medimos conducta y resultado, no horas de formación.</h2>
+    <div class="kpis rv" id="kpis"></div>
+    <div class="tabs rv" role="group" aria-label="Casos" id="caseTabs"></div>
+    <div class="card rv" id="caseCard" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="s f" id="indicadores" data-name="Indicadores">
+  <div class="col w">
+    <h2 class="rv">Los indicadores que movemos.</h2>
+    <p class="lead rv">Los indicadores reactivos cuentan lo que ya pasó. Los proactivos muestran la conducta antes del accidente. Medimos los dos.</p>
+    <div class="chips rv" role="group" aria-label="Tipo de indicador">
+      <button class="chip" data-ind="r" aria-pressed="true">Reactivos</button>
+      <button class="chip" data-ind="p" aria-pressed="false">Proactivos</button>
+    </div>
+    <div class="ind rv" id="indList"></div>
+    <p class="so rv">Línea base al inicio, tablero de seguimiento y reporte trimestral a la dirección<span data-t="indTo"></span>.</p>
+  </div>
+</section>
+
+<section class="s f" id="modelo" data-name="Modelo Inside">
+  <div class="col">
+    <p class="eyebrow rv">Cómo lo hacemos</p>
+    <h2 class="rv">El Modelo Inside: cuatro fases y una consultoría de inmersión.</h2>
+    <div class="phase rv" role="group" aria-label="Fases del Modelo Inside" id="phases"></div>
+    <div class="pcard rv" id="pcard" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="s f" id="clientes" data-name="Clientes">
+  <div class="col w">
+    <p class="eyebrow rv">Quién ya confió</p>
+    <h2 class="rv">Más de 100 organizaciones. Más de 5.000 líderes.</h2>
+    <div class="logos rv" id="logos"></div>
+    <div class="stories rv" id="stories"></div>
+    <p class="src rv">Presencia en Antioquia, Bogotá, Bucaramanga, Cali, la costa norte y Casanare. Sedes en Medellín y Bogotá.</p>
+  </div>
+</section>
+
+<section class="s f" id="siguiente" data-name="Siguiente paso">
+  <div class="col panel rv">
+    <h2 data-t="nextT"></h2>
+    <div class="segonly arl">
+      <p class="lead">La ARL pone la marca y la relación. Inside pone la transformación medible.</p>
+      <div class="pilot">
+        <div>Elegimos juntos tres empresas afiliadas con siniestralidad relevante.</div>
+        <div>Levantamos la línea base de indicadores reactivos y proactivos.</div>
+        <div>Intervenimos con el Modelo Inside, en campo, con los líderes.</div>
+        <div>Reporte trimestral y decisión de escalar con datos, no con percepción.</div>
+      </div>
+    </div>
+    <p style="font-weight:600;margin:14px 0 0" data-t="pickQ"></p>
+    <div class="chips" role="group" aria-label="Indicadores prioritarios" id="levers"></div>
+    <p id="routeOut" class="so">Elija hasta tres.</p>
+  </div>
+</section>
+
+<section class="s f" id="cierre" data-name="Cierre">
+  <div class="col">
+    <h2 class="kin" id="kin">Hackeamos la cultura desde adentro.</h2>
+    <p class="lead"><span data-t="close"></span> <span class="myroute" id="myRoute"></span></p>
+    <div class="who">
+      <div class="ph"><img alt="Camilo Rico Guzmán, fundador y director general de Inside Consulting" data-photo width="112" height="112"></div>
+      <div><b>Camilo Rico Guzmán</b><br><span class="src">Fundador y Director General · Inside Consulting</span><q>La transformación real no se decreta, se diseña.</q></div>
+    </div>
+    <div class="ctas">
+      <a class="btn" href="https://calendly.com/camilo-rico-inside-consulting" target="_blank" rel="noopener">Agendar en Calendly</a>
+      <a class="btn wa" href="https://wa.me/573006362244?text=Hola%20Camilo%2C%20vi%20la%20p%C3%A1gina%20de%20Inside%20Consulting%20y%20quiero%20conversar%20sobre%20seguridad%20y%20salud%20en%20el%20trabajo." target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Escribir por WhatsApp</a>
+    </div>
+    <p class="src" style="margin-top:14px">O escríbanos a <a href="mailto:administrativo@insideconsulting.co" style="color:var(--ink)">administrativo@insideconsulting.co</a></p>
+  </div>
+</section>
+</main>
+<footer class="ft2">
+  <div class="fcols">
+    <div><img data-logo alt="Inside Consulting" style="height:30px;filter:brightness(0) invert(1)"><p>Hackeamos la cultura desde adentro. Transformación cultural, seguridad y salud en el trabajo, liderazgo y bienestar con ciencias del comportamiento.</p></div>
+    <div><b>Contacto</b><a href="https://calendly.com/camilo-rico-inside-consulting" target="_blank" rel="noopener">Agendar en Calendly</a><a href="https://wa.me/573006362244?text=Hola%20Camilo%2C%20vi%20la%20p%C3%A1gina%20de%20Inside%20Consulting%20y%20quiero%20conversar%20sobre%20seguridad%20y%20salud%20en%20el%20trabajo." target="_blank" rel="noopener">WhatsApp +57 300 636 2244</a><a href="mailto:administrativo@insideconsulting.co">administrativo@insideconsulting.co</a><span>Medellín · Bogotá · cobertura nacional</span></div>
+    <div><b>Tratamiento de datos personales</b><p>Este sitio no tiene formularios ni cookies de seguimiento. Si nos escribe por WhatsApp, correo o Calendly, usamos sus datos solo para responderle y agendar la conversación, conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013. Puede conocer, actualizar o suprimir sus datos escribiendo a administrativo@insideconsulting.co.</p></div>
+  </div>
+  <p class="legal">© 2026 Sapiens Strategy S.A.S. · INSIDE CONSULTING® · NIT 901.806.827-2</p>
+</footer>

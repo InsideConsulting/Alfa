@@ -627,22 +627,23 @@ function boot(){
   addEventListener('scroll', () => { const h = document.documentElement; $('#bar').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%'; }, {passive:true});
   const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), {threshold:.15});
   $$('.rv').forEach((el, i) => { el.style.transitionDelay = ((i % 5) * 70) + 'ms'; rio.observe(el); });
-  function togglePres(){ const on = document.body.classList.toggle('pres'); $('#presBtn').setAttribute('aria-pressed', on); }
-  $('#presBtn').onclick = togglePres;
+  function togglePres(){ const b = $('#presBtn'); if (!b) return; const on = document.body.classList.toggle('pres'); b.setAttribute('aria-pressed', on); }
+  if ($('#presBtn')) $('#presBtn').onclick = togglePres;
+  document.querySelectorAll('[data-photo]').forEach(im => im.src = PHOTO);
   /* cierre */
-  const kin = $('#kin'); kin.innerHTML = kin.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
+  const kin = $('#kin') || document.createElement('p'); kin.innerHTML = kin.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
   const kw = [...kin.children];
   addEventListener('pointermove', e => { if (RM || st.id !== 'cierre') return; kw.forEach(s => { const r = s.getBoundingClientRect(), dx = r.left + r.width / 2 - e.clientX, dy = r.top + r.height / 2 - e.clientY, d = Math.hypot(dx, dy), k = Math.max(0, 1 - d / 260); s.style.transform = `translate(${dx / (d + 1) * k * 16}px,${dy / (d + 1) * k * 16 - k * 6}px)`; s.style.color = k > .25 ? 'var(--ye)' : ''; }); }, {passive:true});
   const phIn = $('#phIn'), ph = $('#ph');
-  const savedPh = store.get('photo', null) || PHOTO; ph.innerHTML = `<img alt="Camilo Rico Guzmán" src="${savedPh}">`;
-  phIn.onchange = () => { const fl = phIn.files[0]; if (!fl) return; const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'), s = 360; c.width = c.height = s; const g = c.getContext('2d'), m = Math.min(im.width, im.height); g.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, s, s); const u = c.toDataURL('image/jpeg', .86); ph.innerHTML = `<img alt="Camilo Rico Guzmán" src="${u}">`; store.set('photo', u); }; im.src = rd.result; }; rd.readAsDataURL(fl); };
+  const savedPh = store.get('photo', null) || PHOTO; if (ph) ph.innerHTML = `<img alt="Camilo Rico Guzmán" src="${savedPh}">`;
+  if (phIn) phIn.onchange = () => { const fl = phIn.files[0]; if (!fl) return; const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'), s = 360; c.width = c.height = s; const g = c.getContext('2d'), m = Math.min(im.width, im.height); g.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, s, s); const u = c.toDataURL('image/jpeg', .86); ph.innerHTML = `<img alt="Camilo Rico Guzmán" src="${u}">`; store.set('photo', u); }; im.src = rd.result; }; rd.readAsDataURL(fl); };
   const hold = $('#hold'); let hT = 0, hRaf = 0, hP = 0;
   const hStop = () => { cancelAnimationFrame(hRaf); if (hP < 1) { hP = 0; hold.style.setProperty('--p', 0); } };
-  hold.addEventListener('pointerdown', e => { e.preventDefault(); hT = performance.now() - hP * 1600; const run = n => { hP = Math.min(1, (n - hT) / 1600); hold.style.setProperty('--p', hP); if (hP < 1) hRaf = requestAnimationFrame(run); else commit(); }; hRaf = requestAnimationFrame(run); });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => hold.addEventListener(ev, hStop));
-  hold.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); commit(); } });
-  function commit(){ hold.querySelector('span').textContent = 'Listo. Abrimos la agenda de Camilo.'; $('#done').classList.remove('hide'); try { window.open(CAL, '_blank', 'noopener'); } catch (e) {} if (st.id === 'cierre') recolor('cierre'); }
-  $('#copy').onclick = () => { navigator.clipboard?.writeText('administrativo@insideconsulting.co').then(() => $('#copy').textContent = 'Copiado', () => $('#copy').textContent = 'Seleccione y copie el correo'); };
+  if (hold) hold.addEventListener('pointerdown', e => { e.preventDefault(); hT = performance.now() - hP * 1600; const run = n => { hP = Math.min(1, (n - hT) / 1600); hold.style.setProperty('--p', hP); if (hP < 1) hRaf = requestAnimationFrame(run); else commit(); }; hRaf = requestAnimationFrame(run); });
+  if (hold) ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => hold.addEventListener(ev, hStop));
+  if (hold) hold.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); commit(); } });
+  function commit(){ if (!hold) return; hold.querySelector('span').textContent = 'Listo. Abrimos la agenda de Camilo.'; $('#done').classList.remove('hide'); try { window.open(CAL, '_blank', 'noopener'); } catch (e) {} if (st.id === 'cierre') recolor('cierre'); }
+  if ($('#copy')) $('#copy').onclick = () => { navigator.clipboard?.writeText('administrativo@insideconsulting.co').then(() => $('#copy').textContent = 'Copiado', () => $('#copy').textContent = 'Seleccione y copie el correo'); };
   if (!ok) document.body.classList.add('nogl');
 }
 /* ===== Inside Frontera Conductual · SST: contenido y láminas ===== */
